@@ -14,6 +14,8 @@
       try {
         var t = localStorage.getItem("our_family_theme");
         if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        var z = parseFloat(localStorage.getItem("our_family_ui_scale"));
+        if (z >= 0.8 && z <= 1.4) document.documentElement.style.setProperty("--ui-zoom", String(z));
       } catch (e) {}
     })();
   </script>
@@ -597,6 +599,46 @@
     .notif-hero .ic { width: 30px; height: 30px; }
     #notifModal .modal-card { text-align: center; }
     #notifModal .notif-actions { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+
+    /* ---------- v2 fixes ---------- */
+    /* Date boxes: same size as the other fields on every phone */
+    .grid-form > div, .grid-form > label { min-width: 0; }
+    input[type="date"] {
+      -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%;
+      height: auto; text-align: left;
+    }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 1.5em; }
+    input[type="date"]::-webkit-datetime-edit { padding: 0; }
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+    input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
+
+    /* Bigger bottom-navigation icons */
+    :root { --nav-h: 74px; }
+    nav.bottom-nav button { font-size: 11.5px; gap: 4px; }
+    nav.bottom-nav button .pill { width: 60px; height: 36px; }
+    nav.bottom-nav button .pill .ic { width: 26px; height: 26px; }
+    nav.bottom-nav button .pill .nbadge { top: -2px; right: 8px; }
+    .dot-badge { right: 14px; }
+
+    /* App size (Settings → App size) */
+    #appView, .modal-card { zoom: var(--ui-zoom, 1); }
+    .app-shell { min-height: calc(100dvh / var(--ui-zoom, 1)); }
+    aside.sidebar { height: calc(100dvh / var(--ui-zoom, 1)); }
+    .modal-card { max-height: calc(90dvh / var(--ui-zoom, 1)); }
+
+    /* Take-task confirmation */
+    .take-rows { margin: 6px 0 4px; }
+    .take-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .take-row small { color: var(--muted); font-weight: 650; flex-shrink: 0; }
+    .take-row b { text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+    .take-notes { margin-top: 12px; padding: 12px 14px; background: var(--surface-alt); border-radius: 14px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .take-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    @media (max-width: 899px) {
+      /* the top bar already shows the page name: don't repeat it */
+      .page-head { display: none; }
+      .modal-card { max-height: calc(92dvh / var(--ui-zoom, 1)); }
+    }
   </style>
 </head>
 <body>
@@ -1042,6 +1084,16 @@
             <p class="item-meta" style="margin-top:12px">“System” follows your phone or computer’s light/dark setting.</p>
           </div>
           <div class="card">
+            <div class="card-header"><h2>App size</h2><span id="uiScaleBadge" class="badge">100%</span></div>
+            <p class="muted">Make everything in the app smaller or larger on this device.</p>
+            <div class="segmented four" id="uiScaleOptions">
+              <button type="button" data-scale="0.9" onclick="setUiScale(0.9)">Small</button>
+              <button type="button" data-scale="1" onclick="setUiScale(1)">Default</button>
+              <button type="button" data-scale="1.1" onclick="setUiScale(1.1)">Large</button>
+              <button type="button" data-scale="1.25" onclick="setUiScale(1.25)">Extra large</button>
+            </div>
+          </div>
+          <div class="card">
             <div class="card-header"><h2>About</h2></div>
             <div class="li-main"><div class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
               <div class="li-text"><strong>Our Family</strong><div class="item-meta">Family tree, events, tasks, polls and news</div></div></div>
@@ -1148,6 +1200,20 @@
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
         <button onclick="closeReason()">Cancel</button>
         <button id="reasonConfirm" class="btn-danger" onclick="confirmReason()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Take-task confirmation -->
+  <div id="takeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeTake()">
+    <div class="modal-card">
+      <div class="sheet-grab"></div>
+      <div class="card-header"><h2>Take this task?</h2></div>
+      <p class="muted" style="margin-bottom:6px">Check the details. Once you confirm, the task is assigned to you.</p>
+      <div id="takeDetails"></div>
+      <div class="take-actions">
+        <button onclick="closeTake()">Cancel</button>
+        <button class="btn-primary" onclick="confirmTake()">Yes, take it</button>
       </div>
     </div>
   </div>
@@ -1282,6 +1348,24 @@
     }
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (getThemePref() === "system") applyTheme("system"); });
     window.addEventListener("DOMContentLoaded", () => applyTheme(getThemePref()));
+
+    /* ---------- App size ---------- */
+    const UI_SCALE_KEY = "our_family_ui_scale";
+    function getUiScale() {
+      try { const v = parseFloat(localStorage.getItem(UI_SCALE_KEY)); return v >= 0.8 && v <= 1.4 ? v : 1; } catch (_) { return 1; }
+    }
+    function applyUiScale(v) {
+      document.documentElement.style.setProperty("--ui-zoom", String(v));
+      document.querySelectorAll("#uiScaleOptions button").forEach(b => b.classList.toggle("active", Math.abs(parseFloat(b.dataset.scale) - v) < 0.001));
+      const bd = document.getElementById("uiScaleBadge");
+      if (bd) bd.textContent = Math.round(v * 100) + "%";
+    }
+    function setUiScale(v) {
+      try { localStorage.setItem(UI_SCALE_KEY, String(v)); } catch (_) {}
+      applyUiScale(v);
+      toast("App size updated");
+    }
+    window.addEventListener("DOMContentLoaded", () => applyUiScale(getUiScale()));
     /* ---------- Fixed screen: block pinch / ctrl+wheel / keyboard zoom ---------- */
     ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -2725,7 +2809,7 @@
       return by && year > by ? year - by : null;
     }
     function calTasks() {
-      return Object.entries(tasksData).filter(([, t]) => t.onCalendar && t.dueDate && taskStatus(t) !== "cancelled");
+      return Object.entries(tasksData).filter(([, t]) => t.onCalendar && t.dueDate && !["cancelled", "completed"].includes(taskStatus(t)));
     }
 
     function renderCalendar() {
@@ -2846,7 +2930,33 @@
       document.getElementById("taskAssignee").value = "";
       toast(person ? (person.name === currentUser.name ? "Task created and assigned to you" : `Task assigned to ${person.name}`) : "Task created. It’s open for anyone to take.");
     }
-    function takeTask(key) {
+    let takeKey = null;
+    function fmtLongDate(ds) {
+      const d = new Date((ds || "") + "T00:00:00");
+      return isNaN(d.getTime()) ? (ds || "") : d.toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
+    }
+    function takeTask(key) {                          // step 1: show details and ask to confirm
+      const t = tasksData[key];
+      if (!t) return;
+      if (taskStatus(t) !== "open") { toast("Someone already took this task"); return; }
+      takeKey = key;
+      const rows = [["Task", t.title || ""]];
+      rows.push(["Due date", t.dueDate ? fmtLongDate(t.dueDate) + (t.dueDate < todayStr() ? " (overdue)" : "") : "No date set"]);
+      rows.push(["Created by", t.createdBy || "—"]);
+      if (t.ts) rows.push(["Created on", new Date(t.ts).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" })]);
+      if (t.onCalendar && t.dueDate) rows.push(["Calendar", "Shown on the calendar"]);
+      document.getElementById("takeDetails").innerHTML =
+        `<div class="take-rows">${rows.map(([k, v]) => `<div class="take-row"><small>${k}</small><b>${escapeHtml(v)}</b></div>`).join("")}</div>` +
+        (t.notes ? `<div class="take-notes">${escapeHtml(t.notes)}</div>` : "");
+      document.getElementById("takeModal").classList.remove("hidden");
+    }
+    function closeTake() { takeKey = null; document.getElementById("takeModal").classList.add("hidden"); }
+    function confirmTake() {                          // step 2: confirmed
+      const key = takeKey;
+      closeTake();
+      if (key) doTakeTask(key);
+    }
+    function doTakeTask(key) {
       db.ref("tasks/" + key).transaction(t => {
         if (!t) return t;
         if (taskStatus(t) !== "open") return;             // someone else got it first
