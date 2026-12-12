@@ -9,6 +9,14 @@
 
   <!-- Installable web app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("our_family_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -60,8 +68,9 @@
       --nav-h: 66px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
         --bg: #0b1020;
         --surface: #141a30;
         --surface-alt: #1a2140;
@@ -77,6 +86,26 @@
         --purple: #a78bfa; --slate: #aab4cf;  --danger: #f87171; --success: #34d399;
         --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
         --shadow: 0 18px 44px rgba(0,0,0,.55);
+      --line: #3a4676;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1020;
+        --surface: #141a30;
+        --surface-alt: #1a2140;
+        --surface-glass: rgba(20,26,48,.84);
+        --text: #eef1fb;
+        --muted: #98a2c3;
+        --border: #242c4d;
+        --border-strong: #35406a;
+        --primary: #6c92ff;
+        --primary-hover: #86a5ff;
+        --primary-soft: rgba(108,146,255,.16);
+        --teal: #2dd4bf;   --amber: #fbbf24;  --pink: #f472b6;
+        --purple: #a78bfa; --slate: #aab4cf;  --danger: #f87171; --success: #34d399;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+        --shadow: 0 18px 44px rgba(0,0,0,.55);
+      --line: #3a4676;
       }
     }
 
@@ -417,7 +446,6 @@
     .tree-scroll { touch-action: pan-x pan-y; }
 
     :root { --line: #b7c0d8; }
-    @media (prefers-color-scheme: dark) { :root { --line: #3a4676; } }
 
     .segmented.three { grid-template-columns: repeat(3, 1fr); }
     .badge.ok { background: var(--success-soft); color: var(--success); }
@@ -506,10 +534,35 @@
     .quick-row:first-child { border-top: none; padding-top: 0; }
     .quick-row .li-main { flex: 1 1 180px; }
     @media (max-width: 899px) {
-      button.tp { width: 140px; padding: 8px 9px; gap: 7px; }
+      button.tp { width: auto; min-width: 136px; max-width: 176px; padding: 8px 9px; gap: 7px; }
       button.tp .avatar { width: 28px; height: 28px; font-size: 11px; }
       .ftree ul.root { gap: 36px; }
     }
+
+    /* ---------- Settings / theme ---------- */
+    .theme-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    button.theme-opt { flex-direction: column; gap: 8px; padding: 12px 8px 14px; border-radius: 18px; border: 2px solid var(--border); background: var(--surface-alt); font-size: 14px; min-height: 0; }
+    button.theme-opt.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .theme-prev { width: 100%; height: 54px; border-radius: 12px; display: flex; flex-direction: column; gap: 5px; justify-content: center; padding: 0 12px; border: 1px solid rgba(120,130,160,.35); }
+    .theme-prev i { display: block; height: 7px; border-radius: 4px; }
+    .theme-prev i:last-child { width: 60%; }
+    .theme-prev.light { background: #f4f6fb; } .theme-prev.light i { background: #cfd5e4; }
+    .theme-prev.dark { background: #0b1020; } .theme-prev.dark i { background: #35406a; }
+    .theme-prev.sys { background: linear-gradient(90deg, #f4f6fb 50%, #0b1020 50%); } .theme-prev.sys i { background: #8a93b0; }
+
+    /* ---------- Polls ---------- */
+    .poll-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 2px; }
+    .poll-opt .poll-label { display: flex; align-items: center; gap: 8px; text-align: left; }
+    .poll-opt.mine { border-color: var(--primary); }
+    .poll-opt.mine .poll-bar { background: rgba(59,109,240,.24); }
+    .poll-opt:disabled { cursor: default; opacity: 1; }
+    .poll-opt:disabled:active { transform: none; }
+    .poll-foot { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+    /* ---------- Tree: show full names ---------- */
+    button.tp { width: auto; min-width: 152px; max-width: 210px; }
+    .tp-text strong { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.2; }
+    .tp-cap { white-space: normal; line-height: 1.2; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -545,6 +598,10 @@
       <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
       <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
     </defs>
   </svg>
@@ -648,6 +705,7 @@
           <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
           <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
           <button class="nav-btn" data-tab="profile" onclick="openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
+          <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></button>
           <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
             <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
             <span id="pendingBadgeDesktop" class="badge count hidden">0</span>
@@ -868,11 +926,12 @@
         <section id="tab-polls" class="tab-panel hidden">
           <div class="page-head"><h1>Polls</h1></div>
           <details class="card add-card">
-            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Start a poll<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Start a poll (1 vote per person)<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
             <div class="add-body">
               <div class="grid-form">
                 <div><label class="field-label" for="pollQuestion">Question</label><input id="pollQuestion" placeholder="Where should we go this Friday?" /></div>
                 <div><label class="field-label" for="pollOptions">Options (comma-separated)</label><input id="pollOptions" placeholder="Beach, Park, Dinner Out" /></div>
+                <div><label class="field-label" for="pollDue">Due date (voting closes)</label><input id="pollDue" type="date" /></div>
               </div>
               <div class="add-actions"><button class="btn-primary" onclick="createPoll()">Create Poll</button></div>
             </div>
@@ -894,6 +953,32 @@
             </div>
           </details>
           <div class="card"><div id="newsList"></div></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="tab-settings" class="tab-panel hidden">
+          <div class="page-head"><h1>Settings</h1></div>
+          <div class="card">
+            <div class="card-header"><h2>Appearance</h2></div>
+            <p class="muted">Choose how Our Family looks on this device.</p>
+            <div class="theme-options" id="themeOptions">
+              <button type="button" class="theme-opt" data-theme-opt="light" onclick="setTheme('light')">
+                <span class="theme-prev light"><i></i><i></i></span><svg class="ic"><use href="#i-sun"/></svg><span>Light</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="dark" onclick="setTheme('dark')">
+                <span class="theme-prev dark"><i></i><i></i></span><svg class="ic"><use href="#i-moon"/></svg><span>Dark</span>
+              </button>
+              <button type="button" class="theme-opt" data-theme-opt="system" onclick="setTheme('system')">
+                <span class="theme-prev sys"><i></i><i></i></span><svg class="ic"><use href="#i-monitor"/></svg><span>System</span>
+              </button>
+            </div>
+            <p class="item-meta" style="margin-top:12px">“System” follows your phone or computer’s light/dark setting.</p>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>About</h2></div>
+            <div class="li-main"><div class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
+              <div class="li-text"><strong>Our Family</strong><div class="item-meta">Family tree, events, tasks, polls and news</div></div></div>
+          </div>
         </section>
 
         <!-- ADMIN -->
@@ -959,6 +1044,7 @@
         <button class="nav-btn" onclick="closeMore();openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
         <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
         <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
+        <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></button>
         <button id="adminNavMobile" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
           <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
           <span id="pendingBadgeMobile" class="badge count hidden">0</span>
@@ -1070,7 +1156,7 @@
       clearTimeout(toast._t);
       toast._t = setTimeout(() => t.classList.remove("show"), 3200);
     }
-    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "News", admin: "Super Admin", profile: "Profile" };
+    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "News", admin: "Super Admin", profile: "Profile", settings: "Settings" };
 
     function adminControls(type, key, allowDelete = true) {
       if (!isSuperAdmin()) return "";
@@ -1088,6 +1174,26 @@
     }
 
 
+
+    /* ---------- Theme: light / dark / system ---------- */
+    function getThemePref() {
+      try { return localStorage.getItem("our_family_theme") || "system"; } catch (_) { return "system"; }
+    }
+    function applyTheme(pref) {
+      const root = document.documentElement;
+      if (pref === "light" || pref === "dark") root.setAttribute("data-theme", pref);
+      else root.removeAttribute("data-theme");
+      const dark = pref === "dark" || (pref !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute("media"); m.setAttribute("content", dark ? "#0b1020" : "#f4f6fb"); });
+      document.querySelectorAll("#themeOptions .theme-opt").forEach(b => b.classList.toggle("active", b.dataset.themeOpt === pref));
+    }
+    function setTheme(pref) {
+      try { localStorage.setItem("our_family_theme", pref); } catch (_) {}
+      applyTheme(pref);
+      toast(pref === "system" ? "Theme follows your device" : `${pref === "dark" ? "Dark" : "Light"} theme on`);
+    }
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (getThemePref() === "system") applyTheme("system"); });
+    window.addEventListener("DOMContentLoaded", () => applyTheme(getThemePref()));
     /* ---------- Fixed screen: block pinch / ctrl+wheel / keyboard zoom ---------- */
     ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
     document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
@@ -1436,7 +1542,7 @@
       document.querySelectorAll("#desktopNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#mobileNav button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#moreList button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.getElementById("moreBtn").classList.toggle("active", ["polls", "news", "admin"].includes(tab));
+      document.getElementById("moreBtn").classList.toggle("active", ["polls", "news", "admin", "settings"].includes(tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
       document.getElementById("topTitle").textContent = TAB_TITLES[tab] || "Our Family";
       if (tab === "tree") requestAnimationFrame(() => centerTree());
@@ -1634,21 +1740,6 @@
       document.getElementById("newUserStatus").value = "living";
     }
 
-    function createPoll() {
-      const question = document.getElementById("pollQuestion").value.trim();
-      const opts = document.getElementById("pollOptions").value.split(",").map(s => s.trim()).filter(Boolean);
-      if (!question || opts.length < 2) return;
-      const options = {};
-      opts.forEach((opt, i) => { options["opt_" + i] = { label: opt, votes: 0 }; });
-      db.ref("polls").push({ question, options, createdBy: currentUser.name });
-      document.getElementById("pollQuestion").value = "";
-      document.getElementById("pollOptions").value = "";
-    }
-
-    function votePoll(pollKey, optKey) {
-      db.ref(`polls/${pollKey}/options/${optKey}/votes`).transaction(v => (v || 0) + 1);
-    }
-
     function addNews() {
       const title = document.getElementById("newsTitle").value.trim();
       const body = document.getElementById("newsBody").value.trim();
@@ -1777,7 +1868,8 @@
         titleEl.textContent = "Edit Poll";
         bodyEl.innerHTML = `
           <div><label class="field-label">Question</label><input id="ed_question" value="${escapeHtml(p.question || "")}" /></div>
-          <div><label class="field-label">Options (comma-separated, keeps votes for unchanged labels)</label><input id="ed_options" value="${escapeHtml(labels)}" /></div>`;
+          <div><label class="field-label">Options (comma-separated). Changing options resets votes.</label><input id="ed_options" value="${escapeHtml(labels)}" /></div>
+          <div><label class="field-label">Due date</label><input id="ed_due" type="date" value="${escapeHtml(p.dueDate || "")}" /></div>`;
       } else if (type === "news") {
         const n = newsData[key] || {};
         titleEl.textContent = "Edit News Post";
@@ -1851,15 +1943,19 @@
         await db.ref("tasks/" + key).update({ title, assignee: aname, assigneeId: aid, status, done: status === "completed", rejectReason: status === "rejected" ? reason : null });
       } else if (type === "polls") {
         const question = document.getElementById("ed_question").value.trim();
-        const rawOpts = document.getElementById("ed_options").value.split(",").map(s => s.trim()).filter(Boolean);
-        if (!question || rawOpts.length < 2) return;
-        const existingOpts = Object.values((pollsData[key] || {}).options || {});
-        const options = {};
-        rawOpts.forEach((opt, i) => {
-          const prevVotes = existingOpts[i] && existingOpts[i].label === opt ? (existingOpts[i].votes || 0) : 0;
-          options["opt_" + i] = { label: opt, votes: prevVotes };
-        });
-        await db.ref("polls/" + key).update({ question, options });
+        const rawOpts = [...new Set(document.getElementById("ed_options").value.split(",").map(s => s.trim()).filter(Boolean))];
+        const dueDate = document.getElementById("ed_due").value;
+        if (!question || rawOpts.length < 2 || !dueDate) return;
+        const old = pollsData[key] || {};
+        const oldLabels = Object.values(old.options || {}).map(o => o.label);
+        const same = oldLabels.length === rawOpts.length && oldLabels.every((l, i) => l === rawOpts[i]);
+        if (same) {
+          await db.ref("polls/" + key).update({ question, dueDate });
+        } else {
+          const options = {};
+          rawOpts.forEach((opt, i) => { options["opt_" + i] = { label: opt, votes: 0 }; });
+          await db.ref("polls/" + key).update({ question, dueDate, options, voters: null });
+        }
       } else if (type === "news") {
         const title = document.getElementById("ed_title").value.trim();
         const body = document.getElementById("ed_body").value.trim();
@@ -2693,6 +2789,92 @@
         </div>`).join("") || `<p class="empty">No family news posted yet.</p>`;
     }
 
+
+    /* ================= Polls (due date + one vote per person) ================= */
+    function pollClosed(p) { return !!(p.dueDate && p.dueDate < todayStr()); }
+    function pollDueText(p) {
+      if (!p.dueDate) return "No due date";
+      const d = new Date(p.dueDate + "T00:00:00");
+      const label = d.toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" });
+      const days = Math.round((d - new Date(todayStr() + "T00:00:00")) / 86400000);
+      if (days < 0) return `Closed ${label}`;
+      if (days === 0) return `Due today · ${label}`;
+      return `Due ${label} · ${days} ${days === 1 ? "day" : "days"} left`;
+    }
+
+    function createPoll() {
+      const question = document.getElementById("pollQuestion").value.trim();
+      const opts = [...new Set(document.getElementById("pollOptions").value.split(",").map(s => s.trim()).filter(Boolean))];
+      const due = document.getElementById("pollDue").value;
+      if (!question || opts.length < 2) { toast("Add a question and at least 2 options"); return; }
+      if (!due) { toast("Choose a due date"); return; }
+      if (due < todayStr()) { toast("Due date can’t be in the past"); return; }
+      const options = {};
+      opts.forEach((opt, i) => { options["opt_" + i] = { label: opt, votes: 0 }; });
+      db.ref("polls").push({
+        question, options, dueDate: due,
+        createdBy: currentUser.name, createdById: currentUser.id, ts: Date.now()
+      });
+      document.getElementById("pollQuestion").value = "";
+      document.getElementById("pollOptions").value = "";
+      document.getElementById("pollDue").value = "";
+      toast("Poll created");
+    }
+
+    function votePoll(pollKey, optKey) {
+      const uid = currentUser.id;
+      db.ref("polls/" + pollKey).transaction(p => {
+        if (!p || !p.options || !p.options[optKey]) return p;
+        if (pollClosed(p)) return;                       // closed -> abort
+        p.voters = p.voters || {};
+        if (p.voters[uid]) return;                        // already voted -> abort
+        p.voters[uid] = optKey;
+        p.options[optKey].votes = (p.options[optKey].votes || 0) + 1;
+        return p;
+      }, (err, committed) => {
+        if (err) toast("Couldn’t save your vote. Try again.");
+        else if (committed) toast("Your vote was counted");
+        else toast("You’ve already voted, or this poll is closed");
+      });
+    }
+
+    function renderPolls() {
+      const el = document.getElementById("pollsList");
+      if (!el || !currentUser) return;
+      const entries = Object.entries(pollsData).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+      el.innerHTML = entries.map(([key, p]) => {
+        const closed = pollClosed(p);
+        const myVote = p.voters ? p.voters[currentUser.id] : null;
+        const canVote = !closed && !myVote;
+        const pollOpts = Object.entries(p.options || {});
+        const total = pollOpts.reduce((s, [, o]) => s + (o.votes || 0), 0);
+        const optsHtml = pollOpts.map(([k, o]) => {
+          const v = o.votes || 0;
+          const pct = total ? Math.round(v * 100 / total) : 0;
+          const mine = myVote === k;
+          return `<button type="button" class="poll-opt ${mine ? "mine" : ""}" ${canVote ? "" : "disabled"} onclick="votePoll('${escapeHtml(key)}', '${escapeHtml(k)}')">
+            <span class="poll-bar" style="width:${pct}%"></span>
+            <span class="poll-label">${mine ? `<svg class="ic sm"><use href="#i-tick"/></svg>` : ""}${escapeHtml(o.label)}</span>
+            <span class="poll-pct">${pct}% · ${v}</span></button>`;
+        }).join("");
+        const foot = closed ? "Voting is closed." : myVote ? "You voted. One vote per person." : "Tap an option to vote. You only get one vote.";
+        const admin = adminControls("polls", key);
+        return `<div class="row-card">
+          <div class="row-top">
+            <div class="li-text"><strong>${escapeHtml(p.question || "")}</strong>
+              <div class="poll-head">
+                <span class="badge ${closed ? "no" : "ok"}">${closed ? "Closed" : "Open"}</span>
+                <span class="badge slate">${escapeHtml(pollDueText(p))}</span>
+                ${myVote ? `<span class="badge">You voted</span>` : ""}
+              </div></div>
+          </div>
+          <div class="poll-opts" style="margin-top:0">${optsHtml}</div>
+          <div class="poll-foot">${total} ${total === 1 ? "vote" : "votes"} · ${foot}</div>
+          ${admin ? `<div class="actions-row" style="justify-content:flex-end">${admin}</div>` : ""}
+        </div>`;
+      }).join("") || `<p class="empty">No polls created yet.</p>`;
+    }
+
     function bindAppListeners() {
       db.ref("signup_requests").on("value", snap => {
         signupRequestsData = snap.val() || {};
@@ -2720,24 +2902,7 @@
 
       db.ref("polls").on("value", snap => {
         pollsData = snap.val() || {};
-        const el = document.getElementById("pollsList");
-        const entries = Object.entries(pollsData);
-        el.innerHTML = entries.map(([key, p]) => {
-          const pollOpts = Object.entries(p.options || {});
-          const totalVotes = pollOpts.reduce((s, [, o]) => s + (o.votes || 0), 0);
-          const optsHtml = pollOpts.map(([k, o]) => {
-            const v = o.votes || 0;
-            const pct = totalVotes ? Math.round(v * 100 / totalVotes) : 0;
-            return `<button type="button" class="poll-opt" onclick="votePoll('${escapeHtml(key)}', '${escapeHtml(k)}')"><span class="poll-bar" style="width:${pct}%"></span><span class="poll-label">${escapeHtml(o.label)}</span><span class="poll-pct">${pct}% · ${v}</span></button>`;
-          }).join("");
-          return `<div class="list-item">
-            <div style="width:100%">
-              <strong>${escapeHtml(p.question || "")}</strong>
-              <div class="poll-opts">${optsHtml}</div>
-            </div>
-            ${adminControls("polls", key)}
-          </div>`;
-        }).join("") || `<p class="empty">No polls created yet.</p>`;
+        renderPolls();
       });
 
       db.ref("news").on("value", snap => {
