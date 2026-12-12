@@ -1,7 +1,7 @@
 {
   "name": "Our Family",
   "short_name": "Our Family",
-  "description": "Our Family — family tree, calendar, tasks, finance, polls and news in one place.",
+  "description": "Our Family — family tree, calendar, tasks, polls and news in one place.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",

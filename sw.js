@@ -1,5 +1,5 @@
 /* Our Family — service worker (app shell cache) */
-const CACHE = "our-family-v1";
+const CACHE = "our-family-v2";
 const SHELL = [
   "./",
   "./index.html",
