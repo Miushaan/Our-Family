@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Family — Family Organizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56.5C32 56.5 6 40.2 6 21.8 6 13.5 12.6 7 20.6 7c4.8 0 9.1 2.4 11.4 6.1C34.3 9.4 38.6 7 43.4 7 51.4 7 58 13.5 58 21.8c0 18.4-26 34.7-26 34.7z'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
@@ -39,23 +40,38 @@
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
 
+    /* Green -> Blue -> Pink Gradient Heart Brand Icon */
+    .heart-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      display: grid; place-items: center; margin-bottom: 14px; flex-shrink: 0;
+    }
+    .heart-logo svg {
+      width: 30px; height: 30px;
+      filter: drop-shadow(0 3px 6px rgba(59, 130, 246, 0.25));
+    }
+    .heart-logo.sm {
+      width: 38px; height: 38px; border-radius: 11px; margin-bottom: 0;
+    }
+    .heart-logo.sm svg { width: 23px; height: 23px; }
+    .heart-logo.xs {
+      width: 30px; height: 30px; border-radius: 9px; margin-bottom: 0;
+    }
+    .heart-logo.xs svg { width: 18px; height: 18px; }
+
     /* Auth Screen */
     .auth-wrap {
       min-height: 100vh; display: grid; place-items: center; padding: 20px;
       background:
-        radial-gradient(circle at 15% 15%, #dbeafe 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, #ccfbf1 0%, transparent 40%),
+        radial-gradient(circle at 12% 15%, #d1fae5 0%, transparent 38%),
+        radial-gradient(circle at 50% 8%, #dbeafe 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, #fce7f3 0%, transparent 40%),
         var(--bg);
     }
     .auth-card {
       width: 100%; max-width: 540px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
-    }
-    .logo-mark {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #0d9488);
-      color: #fff; font-weight: 800; font-size: 18px;
-      display: grid; place-items: center; margin-bottom: 14px;
     }
     .auth-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
     .muted { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
@@ -99,7 +115,6 @@
       position: sticky; top: 0; height: 100vh; flex-shrink: 0;
     }
     .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .brand-row .logo-mark { width: 36px; height: 36px; font-size: 15px; margin: 0; border-radius: 10px; }
     .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
@@ -300,10 +315,25 @@
   </style>
 </head>
 <body>
+  <!-- Shared SVG Gradient Defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="familyHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#10b981" />
+        <stop offset="50%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#ec4899" />
+      </linearGradient>
+    </defs>
+  </svg>
+
   <!-- AUTH VIEW (SIGN IN + REQUEST SIGN UP) -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div class="logo-mark">OF</div>
+      <div class="heart-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
       <h1 class="auth-brand">Our Family</h1>
       <p class="muted">Select an existing member account to sign in, or request to join the family.</p>
 
@@ -390,7 +420,11 @@
     <aside class="sidebar">
       <div>
         <div class="brand-row">
-          <div class="logo-mark">OF</div>
+          <div class="heart-logo sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
           <span class="brand-title">Our Family</span>
         </div>
         <nav class="nav-list" id="desktopNav">
@@ -422,6 +456,11 @@
       <header class="mobile-bar">
         <div class="mobile-bar-top">
           <div style="display:flex;align-items:center;gap:8px">
+            <div class="heart-logo xs" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
             <strong style="font-size:17px">Our Family</strong>
             <span id="mobileUserBadge" class="badge"></span>
           </div>
@@ -1015,7 +1054,6 @@
       });
       const newUserId = newUserRef.key;
 
-      // Auto-link approved user as Son/Daughter under selected Father & Mother
       if (req.fatherId || req.motherId) {
         const treeSnap = await db.ref("tree").once("value");
         let matchedBranchKey = null;
@@ -1724,7 +1762,6 @@
       const mother = branch.motherId ? usersMap[branch.motherId] : null;
       const sortedChildren = sortChildrenByBirthOrder(normalizeBranchChildren(branch));
 
-      // Detect Grandpa & Grandma from any parent branch that raised Father or Mother
       const grandparents = [];
       [branch.fatherId, branch.motherId].forEach(parentUserId => {
         if (!parentUserId || !parentOfUserMap[parentUserId]) return;
@@ -1744,7 +1781,6 @@
           ${grandparents.map(gp => `<span><strong>${gp.role}:</strong> ${escapeHtml(gp.user.name)}${gp.user.status === "deceased" ? " (Passed Away)" : ""}</span>`).join(" · ")}
         </div>` : "";
 
-      // Find connected half-siblings / blended family branches sharing the same Mother or Father
       const connectedSiblings = [];
       const currentChildIds = new Set(sortedChildren.map(c => c.userId));
       Object.entries(treeData).forEach(([otherKey, otherBranch]) => {
