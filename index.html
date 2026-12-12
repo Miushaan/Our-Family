@@ -20,8 +20,10 @@
       --teal-soft: #f0fdfa;
       --amber: #d97706;
       --amber-soft: #fffbeb;
-      --rose: #e11d48;
-      --rose-soft: #fff1f2;
+      --pink: #db2777;
+      --pink-soft: #fdf2f8;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --success: #059669;
@@ -100,7 +102,7 @@
     }
     .mobile-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    main { max-width: 1140px; width: 100%; margin: 0 auto; padding: 26px 24px 56px; }
+    main { max-width: 1160px; width: 100%; margin: 0 auto; padding: 26px 24px 56px; }
     .page-head { margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
 
@@ -116,7 +118,7 @@
     .card-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .stat-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -134,7 +136,6 @@
       font-size: 14px; border-radius: 10px; border: 1px solid var(--border); padding: 10px 12px;
     }
     input, select, textarea { width: 100%; background: var(--surface); color: var(--text); }
-    select[multiple] { min-height: 112px; }
     input:focus, select:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
 
     button { cursor: pointer; font-weight: 600; background: var(--surface); color: var(--text); transition: all 0.15s ease; }
@@ -158,6 +159,8 @@
     .badge.income { background: var(--success-soft); color: var(--success); }
     .badge.expense { background: var(--danger-soft); color: var(--danger); }
     .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.pink { background: var(--pink-soft); color: var(--pink); }
+    .badge.purple { background: var(--purple-soft); color: var(--purple); }
 
     /* List Items */
     .list-item {
@@ -167,19 +170,39 @@
     .list-item:first-child { border-top: none; padding-top: 4px; }
     .item-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
 
-    /* Family Tree */
-    .tree-branch {
+    /* Multi-Stage Family Tree */
+    .child-builder-row {
+      display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 10px; margin-bottom: 8px;
+    }
+    .tree-stage-card {
       border: 1px solid var(--border); background: var(--surface-alt);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+    }
+    .tree-nested-stage {
+      margin-top: 14px; margin-left: 18px; padding-left: 16px;
+      border-left: 3px solid #93c5fd;
+    }
+    .grandparents-banner {
+      background: var(--purple-soft); border: 1px solid #ddd6fe; border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     }
     .parents-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .person-chip {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 2px;
+      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 3px; min-width: 170px;
     }
     .person-chip.father { border-left: 4px solid var(--primary); }
-    .person-chip.mother { border-left: 4px solid #db2777; }
+    .person-chip.mother { border-left: 4px solid var(--pink); }
+    .person-chip.son { border-left: 4px solid var(--teal); }
+    .person-chip.daughter { border-left: 4px solid #e11d48; }
     .person-chip.child { border-left: 4px solid var(--success); }
+    .spouse-tag {
+      margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border);
+      font-size: 12px; color: var(--purple); font-weight: 600;
+    }
     .children-grid {
       display: flex; flex-wrap: wrap; gap: 10px;
       margin-top: 12px; padding-left: 16px; border-left: 2px dashed #cbd5e1;
@@ -207,11 +230,12 @@
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      display: grid; place-items: center; padding: 16px; z-index: 50;
+      display: grid; place-items: center; padding: 16px; z-index: 50; overflow-y: auto;
     }
     .modal-card {
-      width: 100%; max-width: 480px; background: var(--surface);
+      width: 100%; max-width: 560px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+      max-height: 90vh; overflow-y: auto;
     }
 
     .hidden { display: none !important; }
@@ -223,6 +247,8 @@
       header.mobile-bar { display: block; }
       main { padding: 18px 14px 48px; }
       .cal-cell { min-height: 58px; padding: 4px; }
+      .child-builder-row { grid-template-columns: 1fr; }
+      .tree-nested-stage { margin-left: 8px; padding-left: 10px; }
     }
   </style>
 </head>
@@ -232,7 +258,7 @@
     <div class="auth-card">
       <div class="logo-mark">OF</div>
       <h1 class="auth-brand">Our Family</h1>
-      <p class="muted">Your shared home hub for family tree, calendar, finance, tasks, polls, and news.</p>
+      <p class="muted">Your shared home hub for multi-generation family tree, calendar, finance, tasks, polls, and news.</p>
       <div class="stack">
         <div>
           <label class="field-label" for="loginUsername">Username</label>
@@ -306,7 +332,7 @@
           <div class="page-head">
             <div>
               <h1 id="welcomeHeading">Welcome Home</h1>
-              <p class="muted" style="margin:4px 0 0">Live snapshot of your household schedule, tasks, budget, and updates.</p>
+              <p class="muted" style="margin:4px 0 0">Live snapshot of your household generations, schedule, tasks, budget, and updates.</p>
             </div>
           </div>
 
@@ -355,16 +381,26 @@
           </div>
         </section>
 
-        <!-- FAMILY TREE -->
+        <!-- MULTI-STAGE FAMILY TREE -->
         <section id="tab-tree" class="tab-panel hidden">
-          <div class="page-head"><h1>Family Tree</h1></div>
+          <div class="page-head">
+            <h1>Multi-Stage Family Tree</h1>
+            <span class="badge purple">Generations · Son/Daughter · Birth Order · Spouses</span>
+          </div>
+
           <div class="card">
             <div class="card-header">
-              <h2>Create Household Branch (Father -> Mother -> Children)</h2>
-              <span class="badge teal">User-Linked</span>
+              <h2>Create Family Branch</h2>
+              <span class="badge teal">Auto-sorted by Birthday</span>
             </div>
-            <p class="muted">Select existing family users for Father, Mother, and their Children to build a family branch.</p>
+            <p class="muted">
+              Start with <strong>Father</strong> and <strong>Mother</strong> from existing users, then add their <strong>Children</strong> (automatically labeled <strong>Son</strong> or <strong>Daughter</strong> in birth order) and optional <strong>Spouses</strong>. When a child has a spouse or their own children, their family appears as the next stage and shows the original Father &amp; Mother as <strong>Grandpa &amp; Grandma</strong>.
+            </p>
             <div class="grid-form">
+              <div>
+                <label class="field-label" for="branchTitle">Branch / Household Label (Optional)</label>
+                <input id="branchTitle" placeholder="e.g., First Generation / Ahmed's Family" />
+              </div>
               <div>
                 <label class="field-label" for="fatherSelect">Father</label>
                 <select id="fatherSelect"></select>
@@ -373,11 +409,16 @@
                 <label class="field-label" for="motherSelect">Mother</label>
                 <select id="motherSelect"></select>
               </div>
-              <div>
-                <label class="field-label" for="childrenSelect">Children (Ctrl/Cmd + click for multiple)</label>
-                <select id="childrenSelect" multiple></select>
-              </div>
             </div>
+
+            <div style="margin-top:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <label class="field-label" style="margin:0">Children &amp; Spouses (Sorted Automatically by Birthday)</label>
+                <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')">+ Add Child</button>
+              </div>
+              <div id="childBuilderContainer"></div>
+            </div>
+
             <div style="margin-top:14px">
               <button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button>
             </div>
@@ -385,7 +426,10 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><h2>Family Tree Branches</h2></div>
+            <div class="card-header">
+              <h2>Generational Family Tree</h2>
+              <span class="item-meta">Oldest child first · Linked across generations</span>
+            </div>
             <div id="treeVisual"></div>
           </div>
         </section>
@@ -562,7 +606,7 @@
           </div>
           <div class="card">
             <div class="card-header"><h2>Create Family Account</h2></div>
-            <p class="muted">Create accounts in Realtime Database. As Super Admin, you can also edit or delete any user, tree branch, event, finance record, task, poll, or news item.</p>
+            <p class="muted">Set each member's <strong>Gender</strong> and <strong>Birthday</strong> so the Family Tree automatically labels Sons/Daughters and orders them from oldest to youngest.</p>
             <div class="grid-form">
               <div>
                 <label class="field-label" for="newUserName">Full Name</label>
@@ -575,6 +619,17 @@
               <div>
                 <label class="field-label" for="newUserPassword">Password</label>
                 <input id="newUserPassword" type="password" placeholder="Password" />
+              </div>
+              <div>
+                <label class="field-label" for="newUserGender">Gender</label>
+                <select id="newUserGender">
+                  <option value="male">Male (Father / Son / Grandpa)</option>
+                  <option value="female">Female (Mother / Daughter / Grandma)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="newUserBirthday">Birthday (For Birth Order)</label>
+                <input id="newUserBirthday" type="date" />
               </div>
               <div>
                 <label class="field-label" for="newUserRole">Role</label>
@@ -746,20 +801,61 @@
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
     }
 
+    function formatUserOptionLabel(u) {
+      const g = u.gender === "male" ? "M" : u.gender === "female" ? "F" : "";
+      const b = u.birthday ? ` · ${u.birthday}` : "";
+      return `${u.name} (@${u.username}${g ? " · " + g : ""}${b})`;
+    }
+
     function buildUserOptionsHtml(selectedId = "", includeEmptyLabel = "") {
       const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
       let html = includeEmptyLabel ? `<option value="">${escapeHtml(includeEmptyLabel)}</option>` : "";
       entries.forEach(([id, u]) => {
         const sel = id === selectedId ? "selected" : "";
-        html += `<option value="${escapeHtml(id)}" ${sel}>${escapeHtml(u.name)} (@${escapeHtml(u.username)})</option>`;
+        html += `<option value="${escapeHtml(id)}" ${sel}>${escapeHtml(formatUserOptionLabel(u))}</option>`;
       });
       return html;
+    }
+
+    function addChildBuilderRow(containerId, childId = "", spouseId = "") {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const row = document.createElement("div");
+      row.className = "child-builder-row";
+      row.innerHTML = `
+        <select class="cb-child">${buildUserOptionsHtml(childId, "-- Select Child --")}</select>
+        <select class="cb-spouse">${buildUserOptionsHtml(spouseId, "-- Spouse (Optional) --")}</select>
+        <button type="button" class="btn-sm btn-danger" onclick="this.parentElement.remove()">Remove</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function readChildBuilderRows(containerId) {
+      const rows = document.querySelectorAll(`#${containerId} .child-builder-row`);
+      const children = [];
+      rows.forEach(r => {
+        const userId = r.querySelector(".cb-child").value;
+        const spouseId = r.querySelector(".cb-spouse").value || null;
+        if (userId) children.push({ userId, spouseId });
+      });
+      return children;
     }
 
     function populateUserSelectors() {
       document.getElementById("fatherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Father (optional) --");
       document.getElementById("motherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Mother (optional) --");
-      document.getElementById("childrenSelect").innerHTML = buildUserOptionsHtml("");
+
+      const container = document.getElementById("childBuilderContainer");
+      if (container && container.children.length === 0) {
+        addChildBuilderRow("childBuilderContainer");
+      } else if (container) {
+        container.querySelectorAll(".child-builder-row").forEach(r => {
+          const cVal = r.querySelector(".cb-child").value;
+          const sVal = r.querySelector(".cb-spouse").value;
+          r.querySelector(".cb-child").innerHTML = buildUserOptionsHtml(cVal, "-- Select Child --");
+          r.querySelector(".cb-spouse").innerHTML = buildUserOptionsHtml(sVal, "-- Spouse (Optional) --");
+        });
+      }
 
       const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
       const taskSel = document.getElementById("taskAssignee");
@@ -767,11 +863,59 @@
         entries.map(([, u]) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`).join("");
     }
 
+    /* Normalize legacy childIds array or structured children [{userId, spouseId}] */
+    function normalizeBranchChildren(branch) {
+      if (Array.isArray(branch.children)) {
+        return branch.children.filter(c => c && c.userId);
+      }
+      if (Array.isArray(branch.childIds)) {
+        return branch.childIds.map(id => ({ userId: id, spouseId: null }));
+      }
+      return [];
+    }
+
+    /* Sort children oldest -> youngest by user birthday */
+    function sortChildrenByBirthOrder(childrenArr) {
+      return [...childrenArr].sort((a, b) => {
+        const ua = usersMap[a.userId] || {};
+        const ub = usersMap[b.userId] || {};
+        const da = ua.birthday || "9999-12-31";
+        const dbDate = ub.birthday || "9999-12-31";
+        if (da !== dbDate) return da.localeCompare(dbDate);
+        return (ua.name || "").localeCompare(ub.name || "");
+      });
+    }
+
+    function getChildRoleLabel(user, index) {
+      const ord = `#${index + 1}`;
+      if (user.gender === "male") return `Son (${ord})`;
+      if (user.gender === "female") return `Daughter (${ord})`;
+      return `Child (${ord})`;
+    }
+
+    function getChildChipClass(user) {
+      if (user.gender === "male") return "son";
+      if (user.gender === "female") return "daughter";
+      return "child";
+    }
+
+    function formatAgeOrDob(user) {
+      if (!user || !user.birthday) return "";
+      const dob = new Date(user.birthday + "T00:00:00");
+      if (isNaN(dob.getTime())) return `DOB: ${user.birthday}`;
+      const now = new Date();
+      let age = now.getFullYear() - dob.getFullYear();
+      const m = now.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
+      return `Born ${user.birthday}${age >= 0 ? ` (${age}y)` : ""}`;
+    }
+
     /* CRUD Actions */
     async function saveFamilyBranch() {
+      const title = document.getElementById("branchTitle").value.trim();
       const fatherId = document.getElementById("fatherSelect").value;
       const motherId = document.getElementById("motherSelect").value;
-      const childIds = Array.from(document.getElementById("childrenSelect").selectedOptions).map(o => o.value);
+      const children = readChildBuilderRows("childBuilderContainer");
       const statusEl = document.getElementById("treeStatus");
 
       if (!fatherId && !motherId) {
@@ -780,17 +924,20 @@
       }
 
       await db.ref("tree").push({
+        title,
         fatherId: fatherId || null,
         motherId: motherId || null,
-        childIds,
+        children,
         createdBy: currentUser.name,
         createdAt: Date.now()
       });
 
-      statusEl.textContent = "Family branch saved.";
+      statusEl.textContent = "Family branch saved and sorted by birth order.";
+      document.getElementById("branchTitle").value = "";
       document.getElementById("fatherSelect").value = "";
       document.getElementById("motherSelect").value = "";
-      Array.from(document.getElementById("childrenSelect").options).forEach(o => { o.selected = false; });
+      document.getElementById("childBuilderContainer").innerHTML = "";
+      addChildBuilderRow("childBuilderContainer");
     }
 
     async function createDbUser() {
@@ -800,6 +947,8 @@
       const name = document.getElementById("newUserName").value.trim();
       const username = document.getElementById("newUserUsername").value.trim().toLowerCase();
       const password = document.getElementById("newUserPassword").value;
+      const gender = document.getElementById("newUserGender").value;
+      const birthday = document.getElementById("newUserBirthday").value;
       const role = document.getElementById("newUserRole").value;
 
       if (!name || !username || !password) {
@@ -813,11 +962,12 @@
         return;
       }
 
-      await db.ref("users").push({ name, username, password, role });
+      await db.ref("users").push({ name, username, password, gender, birthday, role });
       statusEl.textContent = `Created user "${name}" (@${username}).`;
       document.getElementById("newUserName").value = "";
       document.getElementById("newUserUsername").value = "";
       document.getElementById("newUserPassword").value = "";
+      document.getElementById("newUserBirthday").value = "";
     }
 
     function addEvent() {
@@ -890,6 +1040,13 @@
           <div><label class="field-label">Full Name</label><input id="ed_name" value="${escapeHtml(u.name || "")}" /></div>
           <div><label class="field-label">Username</label><input id="ed_username" value="${escapeHtml(u.username || "")}" /></div>
           <div><label class="field-label">Password</label><input id="ed_password" value="${escapeHtml(u.password || "")}" /></div>
+          <div><label class="field-label">Gender</label>
+            <select id="ed_gender">
+              <option value="male" ${u.gender === "male" ? "selected" : ""}>Male (Father / Son / Grandpa)</option>
+              <option value="female" ${u.gender === "female" ? "selected" : ""}>Female (Mother / Daughter / Grandma)</option>
+            </select>
+          </div>
+          <div><label class="field-label">Birthday</label><input id="ed_birthday" type="date" value="${escapeHtml(u.birthday || "")}" /></div>
           <div><label class="field-label">Role</label>
             <select id="ed_role">
               <option value="member" ${u.role === "member" ? "selected" : ""}>Family Member</option>
@@ -898,16 +1055,26 @@
           </div>`;
       } else if (type === "tree") {
         const b = treeData[key] || {};
-        const childSet = new Set(b.childIds || []);
-        const entries = Object.entries(usersMap).sort((a, z) => (a[1].name || "").localeCompare(z[1].name || ""));
-        const multiOpts = entries.map(([id, u]) =>
-          `<option value="${escapeHtml(id)}" ${childSet.has(id) ? "selected" : ""}>${escapeHtml(u.name)} (@${escapeHtml(u.username)})</option>`
-        ).join("");
+        const existingChildren = normalizeBranchChildren(b);
         titleEl.textContent = "Edit Family Branch";
         bodyEl.innerHTML = `
+          <div><label class="field-label">Branch Label (Optional)</label><input id="ed_branchTitle" value="${escapeHtml(b.title || "")}" /></div>
           <div><label class="field-label">Father</label><select id="ed_father">${buildUserOptionsHtml(b.fatherId || "", "-- None --")}</select></div>
           <div><label class="field-label">Mother</label><select id="ed_mother">${buildUserOptionsHtml(b.motherId || "", "-- None --")}</select></div>
-          <div><label class="field-label">Children (Ctrl/Cmd + click)</label><select id="ed_children" multiple>${multiOpts}</select></div>`;
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <label class="field-label" style="margin:0">Children &amp; Spouses</label>
+              <button type="button" class="btn-sm" onclick="addChildBuilderRow('ed_childrenContainer')">+ Add Child</button>
+            </div>
+            <div id="ed_childrenContainer"></div>
+          </div>`;
+        setTimeout(() => {
+          if (existingChildren.length) {
+            existingChildren.forEach(c => addChildBuilderRow("ed_childrenContainer", c.userId, c.spouseId || ""));
+          } else {
+            addChildBuilderRow("ed_childrenContainer");
+          }
+        }, 0);
       } else if (type === "events") {
         const ev = eventsData[key] || {};
         titleEl.textContent = "Edit Event";
@@ -949,7 +1116,7 @@
         titleEl.textContent = "Edit Poll";
         bodyEl.innerHTML = `
           <div><label class="field-label">Question</label><input id="ed_question" value="${escapeHtml(p.question || "")}" /></div>
-          <div><label class="field-label">Options (comma-separated, resets votes if changed)</label><input id="ed_options" value="${escapeHtml(labels)}" /></div>`;
+          <div><label class="field-label">Options (comma-separated, keeps votes for unchanged labels)</label><input id="ed_options" value="${escapeHtml(labels)}" /></div>`;
       } else if (type === "news") {
         const n = newsData[key] || {};
         titleEl.textContent = "Edit News Post";
@@ -974,15 +1141,25 @@
         const name = document.getElementById("ed_name").value.trim();
         const username = document.getElementById("ed_username").value.trim().toLowerCase();
         const password = document.getElementById("ed_password").value;
+        const gender = document.getElementById("ed_gender").value;
+        const birthday = document.getElementById("ed_birthday").value;
         const role = document.getElementById("ed_role").value;
         if (!name || !username || !password) return;
-        await db.ref("users/" + key).update({ name, username, password, role });
+        await db.ref("users/" + key).update({ name, username, password, gender, birthday, role });
       } else if (type === "tree") {
+        const title = document.getElementById("ed_branchTitle").value.trim();
         const fatherId = document.getElementById("ed_father").value || null;
         const motherId = document.getElementById("ed_mother").value || null;
-        const childIds = Array.from(document.getElementById("ed_children").selectedOptions).map(o => o.value);
+        const children = readChildBuilderRows("ed_childrenContainer");
         if (!fatherId && !motherId) return;
-        await db.ref("tree/" + key).update({ fatherId, motherId, childIds });
+        await db.ref("tree/" + key).set({
+          ...(treeData[key] || {}),
+          title,
+          fatherId,
+          motherId,
+          children,
+          childIds: null
+        });
       } else if (type === "events") {
         const title = document.getElementById("ed_title").value.trim();
         const date = document.getElementById("ed_date").value;
@@ -1020,6 +1197,141 @@
       }
 
       closeEditModal();
+    }
+
+    /* Multi-Stage Generational Family Tree Renderer */
+    function renderBranchNode(key, branch, stageLevel, parentOfUserMap, branchByParentPair, renderedKeys) {
+      renderedKeys.add(key);
+      const father = branch.fatherId ? usersMap[branch.fatherId] : null;
+      const mother = branch.motherId ? usersMap[branch.motherId] : null;
+      const sortedChildren = sortChildrenByBirthOrder(normalizeBranchChildren(branch));
+
+      // Detect Grandpa & Grandma from any parent branch that raised Father or Mother
+      const grandparents = [];
+      [branch.fatherId, branch.motherId].forEach(parentUserId => {
+        if (!parentUserId || !parentOfUserMap[parentUserId]) return;
+        parentOfUserMap[parentUserId].forEach(gpBranch => {
+          if (gpBranch.fatherId && usersMap[gpBranch.fatherId]) {
+            grandparents.push({ role: "Grandpa", user: usersMap[gpBranch.fatherId] });
+          }
+          if (gpBranch.motherId && usersMap[gpBranch.motherId]) {
+            grandparents.push({ role: "Grandma", user: usersMap[gpBranch.motherId] });
+          }
+        });
+      });
+
+      const gpBanner = grandparents.length ? `
+        <div class="grandparents-banner">
+          <span class="badge purple">Grandparents</span>
+          ${grandparents.map(gp => `<span><strong>${gp.role}:</strong> ${escapeHtml(gp.user.name)}</span>`).join(" · ")}
+        </div>` : "";
+
+      // Find any sub-branches belonging to children in this branch
+      const childSubBranches = [];
+      const childrenHtml = sortedChildren.map((c, idx) => {
+        const u = usersMap[c.userId];
+        if (!u) return "";
+        const spouse = c.spouseId ? usersMap[c.spouseId] : null;
+        const roleLabel = getChildRoleLabel(u, idx);
+        const chipCls = getChildChipClass(u);
+        const dobStr = formatAgeOrDob(u);
+
+        // Look up if this child (+ optional spouse) has their own family branch
+        const matchingBranchEntry = Object.entries(treeData).find(([bKey, bVal]) => {
+          if (bKey === key) return false;
+          return bVal.fatherId === c.userId || bVal.motherId === c.userId;
+        });
+        if (matchingBranchEntry) {
+          childSubBranches.push({ entry: matchingBranchEntry, childUser: u, spouseUser: spouse });
+        }
+
+        return `<div class="person-chip ${chipCls}">
+          <span class="item-meta"><strong>${escapeHtml(roleLabel)}</strong></span>
+          <strong>${escapeHtml(u.name)}</strong>
+          ${dobStr ? `<span class="item-meta">${escapeHtml(dobStr)}</span>` : ""}
+          ${spouse ? `<div class="spouse-tag">Spouse: ${escapeHtml(spouse.name)}</div>` : ""}
+        </div>`;
+      }).join("");
+
+      const nestedHtml = childSubBranches.map(({ entry: [subKey, subBranch] }) => {
+        return `<div class="tree-nested-stage">
+          ${renderBranchNode(subKey, subBranch, stageLevel + 1, parentOfUserMap, branchByParentPair, new Set(renderedKeys))}
+        </div>`;
+      }).join("");
+
+      const stageLabel = stageLevel === 1 ? "Generation 1" : `Generation ${stageLevel}`;
+      const headingText = branch.title
+        ? `${escapeHtml(branch.title)} (${stageLabel})`
+        : `${stageLabel} · Household Branch`;
+
+      return `<div class="tree-stage-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+          <div>
+            <strong>${headingText}</strong>
+          </div>
+          ${adminControls("tree", key)}
+        </div>
+        ${gpBanner}
+        <div class="parents-row">
+          ${father ? `<div class="person-chip father">
+            <span class="item-meta">Father</span>
+            <strong>${escapeHtml(father.name)}</strong>
+            ${formatAgeOrDob(father) ? `<span class="item-meta">${escapeHtml(formatAgeOrDob(father))}</span>` : ""}
+          </div>` : ""}
+          ${mother ? `<div class="person-chip mother">
+            <span class="item-meta">Mother</span>
+            <strong>${escapeHtml(mother.name)}</strong>
+            ${formatAgeOrDob(mother) ? `<span class="item-meta">${escapeHtml(formatAgeOrDob(mother))}</span>` : ""}
+          </div>` : ""}
+        </div>
+        <div class="children-grid">
+          ${childrenHtml || `<span class="item-meta">No children added to this branch yet.</span>`}
+        </div>
+        ${nestedHtml}
+      </div>`;
+    }
+
+    function renderTree() {
+      const el = document.getElementById("treeVisual");
+      const entries = Object.entries(treeData);
+      if (!entries.length) {
+        el.innerHTML = `<p class="muted">No family branches created yet. Start with Father and Mother above, then add their Children in birth order.</p>`;
+        return;
+      }
+
+      // Build map: childUserId -> list of parent branches (so grandchildren automatically know Grandpa & Grandma)
+      const parentOfUserMap = {};
+      const childUserIdsSet = new Set();
+      entries.forEach(([, branch]) => {
+        normalizeBranchChildren(branch).forEach(c => {
+          if (!c.userId) return;
+          childUserIdsSet.add(c.userId);
+          if (!parentOfUserMap[c.userId]) parentOfUserMap[c.userId] = [];
+          parentOfUserMap[c.userId].push(branch);
+        });
+      });
+
+      // Root branches are those where neither Father nor Mother is already listed as a child in another branch
+      let rootEntries = entries.filter(([, branch]) => {
+        const fIsChild = branch.fatherId && childUserIdsSet.has(branch.fatherId);
+        const mIsChild = branch.motherId && childUserIdsSet.has(branch.motherId);
+        return !fIsChild && !mIsChild;
+      });
+      if (!rootEntries.length) rootEntries = entries;
+
+      const renderedKeys = new Set();
+      let html = rootEntries
+        .map(([key, branch]) => renderBranchNode(key, branch, 1, parentOfUserMap, null, renderedKeys))
+        .join("");
+
+      // Render any standalone branches not yet shown
+      entries.forEach(([key, branch]) => {
+        if (!renderedKeys.has(key)) {
+          html += renderBranchNode(key, branch, 1, parentOfUserMap, null, renderedKeys);
+        }
+      });
+
+      el.innerHTML = html;
     }
 
     /* Calendar Rendering */
@@ -1109,37 +1421,6 @@
       `).join("");
     }
 
-    /* Section Renderers */
-    function renderTree() {
-      const el = document.getElementById("treeVisual");
-      const entries = Object.entries(treeData);
-      if (!entries.length) {
-        el.innerHTML = `<p class="muted">No family branches created yet. Select Father, Mother, and Children above.</p>`;
-        return;
-      }
-      el.innerHTML = entries.map(([key, b]) => {
-        const father = b.fatherId ? usersMap[b.fatherId] : null;
-        const mother = b.motherId ? usersMap[b.motherId] : null;
-        const children = (b.childIds || []).map(id => usersMap[id]).filter(Boolean);
-        return `<div class="tree-branch">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-            <strong>Household Branch</strong>
-            ${adminControls("tree", key)}
-          </div>
-          <div class="parents-row">
-            ${father ? `<div class="person-chip father"><span class="item-meta">Father</span><strong>${escapeHtml(father.name)}</strong></div>` : ""}
-            ${mother ? `<div class="person-chip mother"><span class="item-meta">Mother</span><strong>${escapeHtml(mother.name)}</strong></div>` : ""}
-          </div>
-          <div class="children-grid">
-            ${children.length
-              ? children.map(ch => `<div class="person-chip child"><span class="item-meta">Child</span><strong>${escapeHtml(ch.name)}</strong></div>`).join("")
-              : `<span class="item-meta">No children linked to this branch yet.</span>`
-            }
-          </div>
-        </div>`;
-      }).join("");
-    }
-
     function renderHomeDashboard() {
       document.getElementById("homeMembersCount").textContent = Object.keys(usersMap).length;
 
@@ -1185,10 +1466,11 @@
           const u = c.val() || {};
           usersMap[c.key] = u;
           const isSelf = c.key === currentUser.id;
+          const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "Unspecified";
           adminHtml += `<div class="list-item">
             <div>
               <strong>${escapeHtml(u.name || "")}</strong>
-              <span class="item-meta">@${escapeHtml(u.username || "")}</span>
+              <span class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</span>
               <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
             </div>
             ${adminControls("users", c.key, !isSelf)}
