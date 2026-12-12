@@ -8,75 +8,169 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18202c;
-      --muted: #5c6778;
-      --accent: #1d5fd6;
-      --border: #dfe4ec;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 14px 20px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 12px;
+
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Auth Screen */
+    .auth-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 20px;
+      background: radial-gradient(circle at top right, #dbeafe, transparent 45%), var(--bg);
     }
-    nav {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      padding: 12px 20px; background: #eef1f6; border-bottom: 1px solid var(--border);
+    .auth-card {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
     }
-    nav button {
-      border: 1px solid var(--border); background: var(--card);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    .auth-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+
+    /* Topbar & Navigation */
+    header.topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
-    nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    main { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+
+    nav.tabs {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 24px; display: flex; gap: 8px; overflow-x: auto;
+    }
+    nav.tabs button {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600;
+      white-space: nowrap; transition: all 0.15s ease;
+    }
+    nav.tabs button:hover { background: var(--surface-soft); color: var(--text); }
+    nav.tabs button.active { background: var(--primary); color: #fff; }
+
+    /* Layout & Cards */
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px 48px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px; margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    input, select, button.primary {
-      padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px;
+    .card-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px;
     }
-    button.primary {
-      background: var(--accent); color: #fff; border: none; font-weight: 600; cursor: pointer;
+    .card-header h2 { margin: 0; font-size: 18px; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+
+    label.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, button {
+      font-size: 14px; border-radius: 10px; border: 1px solid var(--border); padding: 10px 12px;
     }
-    .item {
-      border-top: 1px solid var(--border); padding: 10px 0;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    input, select { width: 100%; background: var(--surface); color: var(--text); }
+    select[multiple] { min-height: 110px; }
+    input:focus, select:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
+
+    button { cursor: pointer; font-weight: 600; background: var(--surface); color: var(--text); transition: all 0.15s ease; }
+    button:hover { background: var(--surface-soft); }
+    button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-danger {
+      background: var(--danger-soft); color: var(--danger); border-color: #fecaca;
+      padding: 6px 10px; font-size: 12px; border-radius: 8px;
     }
+    button.btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* Badges & Stats */
     .badge {
-      background: #e8effd; color: var(--accent);
-      padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
     }
-    .hidden { display: none; }
-    .auth-box { max-width: 400px; margin: 60px auto; }
+    .badge.admin { background: #fef3c7; color: #92400e; }
+    .badge.income { background: #ecfdf5; color: var(--success); }
+    .badge.expense { background: var(--danger-soft); color: var(--danger); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 20px; font-weight: 800; margin-top: 4px; }
+
+    /* List Rows */
+    .list-item {
+      border-top: 1px solid var(--border); padding: 12px 0;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .list-item:first-child { border-top: none; padding-top: 4px; }
+    .item-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    /* Visual Family Tree */
+    .tree-branch {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .parents-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .person-chip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 2px;
+    }
+    .person-chip.father { border-left: 4px solid #2563eb; }
+    .person-chip.mother { border-left: 4px solid #db2777; }
+    .person-chip.child { border-left: 4px solid #059669; }
+    .children-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 12px; padding-left: 16px; border-left: 2px dashed #cbd5e1;
+    }
+
+    .hidden { display: none !important; }
+    .status-msg { font-size: 13px; color: var(--primary); font-weight: 600; margin-top: 10px; }
+    .error-msg { font-size: 13px; color: var(--danger); font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div id="authView" class="card auth-box">
-    <h2>Our Family — Sign In</h2>
-    <p style="color:var(--muted)">Sign in with your Realtime Database family account.</p>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <input id="loginUsername" type="text" placeholder="Username (e.g., ahmed)" />
-      <input id="loginPassword" type="password" placeholder="Password" />
-      <button class="primary" onclick="signIn()">Sign In</button>
+  <!-- SIGN IN -->
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-brand">Our Family</h1>
+      <p class="muted">Sign in with your family account to access the tree, calendar, finance, tasks, polls, and news.</p>
+      <div class="stack">
+        <div>
+          <label class="field-label" for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" />
+        </div>
+        <div>
+          <label class="field-label" for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+        </div>
+        <button class="btn-primary" onclick="signIn()">Sign In</button>
+      </div>
+      <div id="authError" class="error-msg"></div>
     </div>
-    <p id="authError" style="color:#c62828;font-size:13px"></p>
   </div>
 
+  <!-- MAIN APP -->
   <div id="appView" class="hidden">
-    <header>
-      <div>
-        <strong>Our Family</strong>
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-title">Our Family</span>
         <span id="currentUserBadge" class="badge"></span>
       </div>
       <button onclick="signOut()">Sign Out</button>
     </header>
 
-    <nav id="tabs">
+    <nav class="tabs" id="tabs">
       <button class="active" data-tab="tree" onclick="switchTab('tree')">Family Tree</button>
       <button data-tab="events" onclick="switchTab('events')">Events & Calendar</button>
       <button data-tab="finance" onclick="switchTab('finance')">Family Finance</button>
@@ -87,88 +181,207 @@
     </nav>
 
     <main>
-      <section id="tab-tree" class="tab-panel card">
-        <h3>Family Tree</h3>
-        <div class="grid">
-          <input id="memberName" placeholder="Full name" />
-          <input id="memberRelation" placeholder="Role / Relation (e.g., Parent, Child)" />
-          <input id="memberParent" placeholder="Parent name (optional)" />
-          <button class="primary" onclick="addMember()">Add Member</button>
+      <!-- FAMILY TREE -->
+      <section id="tab-tree" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Build Family Branch (Father -> Mother -> Children)</h2>
+            <span class="badge">Linked to Family Users</span>
+          </div>
+          <p class="muted">Select existing family users to create a household branch starting from Father and Mother down to their Children.</p>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="fatherSelect">Father</label>
+              <select id="fatherSelect"></select>
+            </div>
+            <div>
+              <label class="field-label" for="motherSelect">Mother</label>
+              <select id="motherSelect"></select>
+            </div>
+            <div>
+              <label class="field-label" for="childrenSelect">Children (hold Ctrl/Cmd to pick multiple)</label>
+              <select id="childrenSelect" multiple></select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button>
+          </div>
+          <div id="treeStatus" class="status-msg"></div>
         </div>
-        <div id="treeList" style="margin-top:14px"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Family Tree</h2>
+          </div>
+          <div id="treeVisual"></div>
+        </div>
       </section>
 
-      <section id="tab-events" class="tab-panel card hidden">
-        <h3>Events & Calendar</h3>
-        <div class="grid">
-          <input id="eventTitle" placeholder="Event title" />
-          <input id="eventDate" type="date" />
-          <input id="eventNotes" placeholder="Location or notes" />
-          <button class="primary" onclick="addEvent()">Add Event</button>
+      <!-- EVENTS & CALENDAR -->
+      <section id="tab-events" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2>Events & Calendar</h2></div>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="eventTitle">Event Title</label>
+              <input id="eventTitle" placeholder="Family dinner, Eid gathering..." />
+            </div>
+            <div>
+              <label class="field-label" for="eventDate">Date</label>
+              <input id="eventDate" type="date" />
+            </div>
+            <div>
+              <label class="field-label" for="eventNotes">Location / Notes</label>
+              <input id="eventNotes" placeholder="Home, details..." />
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="addEvent()">Add Event</button>
+          </div>
+          <div id="eventsList" style="margin-top:16px"></div>
         </div>
-        <div id="eventsList" style="margin-top:14px"></div>
       </section>
 
-      <section id="tab-finance" class="tab-panel card hidden">
-        <h3>Family Finance</h3>
-        <div class="grid">
-          <select id="txType">
-            <option value="expense">Expense</option>
-            <option value="income">Income</option>
-          </select>
-          <input id="txAmount" type="number" step="0.01" placeholder="Amount" />
-          <input id="txCategory" placeholder="Category (Groceries, Bills, Savings)" />
-          <button class="primary" onclick="addTransaction()">Record Entry</button>
+      <!-- FAMILY FINANCE -->
+      <section id="tab-finance" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2>Family Finance</h2></div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Total Income</div>
+              <div id="statIncome" class="stat-value" style="color:var(--success)">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Expense</div>
+              <div id="statExpense" class="stat-value" style="color:var(--danger)">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Net Balance</div>
+              <div id="statBalance" class="stat-value">0.00</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="txType">Type</label>
+              <select id="txType">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="txAmount">Amount</label>
+              <input id="txAmount" type="number" step="0.01" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="field-label" for="txCategory">Category</label>
+              <input id="txCategory" placeholder="Groceries, Utilities, School..." />
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="addTransaction()">Record Entry</button>
+          </div>
+          <div id="financeList" style="margin-top:16px"></div>
         </div>
-        <p id="financeBalance" style="font-weight:700;margin-top:12px">Net Balance: 0.00</p>
-        <div id="financeList"></div>
       </section>
 
-      <section id="tab-tasks" class="tab-panel card hidden">
-        <h3>Family Tasks</h3>
-        <div class="grid">
-          <input id="taskTitle" placeholder="Task description" />
-          <input id="taskAssignee" placeholder="Assigned to" />
-          <button class="primary" onclick="addTask()">Add Task</button>
+      <!-- FAMILY TASKS -->
+      <section id="tab-tasks" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2>Family Tasks</h2></div>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="taskTitle">Task</label>
+              <input id="taskTitle" placeholder="Buy groceries, book tickets..." />
+            </div>
+            <div>
+              <label class="field-label" for="taskAssignee">Assign To (Family User)</label>
+              <select id="taskAssignee"></select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="addTask()">Add Task</button>
+          </div>
+          <div id="tasksList" style="margin-top:16px"></div>
         </div>
-        <div id="tasksList" style="margin-top:14px"></div>
       </section>
 
-      <section id="tab-polls" class="tab-panel card hidden">
-        <h3>Family Polls</h3>
-        <div class="grid">
-          <input id="pollQuestion" placeholder="Poll question" />
-          <input id="pollOptions" placeholder="Options separated by commas" />
-          <button class="primary" onclick="createPoll()">Create Poll</button>
+      <!-- FAMILY POLLS -->
+      <section id="tab-polls" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2>Family Polls</h2></div>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="pollQuestion">Question</label>
+              <input id="pollQuestion" placeholder="Where should we go this weekend?" />
+            </div>
+            <div>
+              <label class="field-label" for="pollOptions">Options (comma-separated)</label>
+              <input id="pollOptions" placeholder="Beach, Park, Restaurant" />
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="createPoll()">Create Poll</button>
+          </div>
+          <div id="pollsList" style="margin-top:16px"></div>
         </div>
-        <div id="pollsList" style="margin-top:14px"></div>
       </section>
 
-      <section id="tab-news" class="tab-panel card hidden">
-        <h3>Family News</h3>
-        <div class="grid">
-          <input id="newsTitle" placeholder="Headline" />
-          <input id="newsBody" placeholder="Announcement or update" />
-          <button class="primary" onclick="addNews()">Post News</button>
+      <!-- FAMILY NEWS -->
+      <section id="tab-news" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header"><h2>Family News</h2></div>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="newsTitle">Headline</label>
+              <input id="newsTitle" placeholder="Announcement title" />
+            </div>
+            <div>
+              <label class="field-label" for="newsBody">Message</label>
+              <input id="newsBody" placeholder="Share an update with the family" />
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="addNews()">Post News</button>
+          </div>
+          <div id="newsList" style="margin-top:16px"></div>
         </div>
-        <div id="newsList" style="margin-top:14px"></div>
       </section>
 
-      <section id="tab-admin" class="tab-panel card hidden">
-        <h3>Super Admin — User Management</h3>
-        <p style="color:var(--muted)">Create and manage family accounts stored in <code>/users</code>.</p>
-        <div class="grid">
-          <input id="newUserName" placeholder="Full name" />
-          <input id="newUserUsername" placeholder="Username (login ID)" />
-          <input id="newUserPassword" type="password" placeholder="Password" />
-          <select id="newUserRole">
-            <option value="member">Family Member</option>
-            <option value="super_admin">Super Admin</option>
-          </select>
-          <button class="primary" onclick="createDbUser()">Create User</button>
+      <!-- SUPER ADMIN -->
+      <section id="tab-admin" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2>Super Admin — User Accounts</h2>
+            <span class="badge admin">Super Admin Controls</span>
+          </div>
+          <p class="muted">Create new family user accounts in Realtime Database. New users can then be placed into the Family Tree or assigned tasks.</p>
+          <div class="grid">
+            <div>
+              <label class="field-label" for="newUserName">Full Name</label>
+              <input id="newUserName" placeholder="Full name" />
+            </div>
+            <div>
+              <label class="field-label" for="newUserUsername">Username</label>
+              <input id="newUserUsername" placeholder="Unique login username" />
+            </div>
+            <div>
+              <label class="field-label" for="newUserPassword">Password</label>
+              <input id="newUserPassword" type="password" placeholder="Password" />
+            </div>
+            <div>
+              <label class="field-label" for="newUserRole">Role</label>
+              <select id="newUserRole">
+                <option value="member">Family Member</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="createDbUser()">Create User</button>
+          </div>
+          <div id="adminStatus" class="status-msg"></div>
+          <div id="usersList" style="margin-top:18px"></div>
         </div>
-        <p id="adminStatus" style="margin-top:10px;font-size:13px"></p>
-        <div id="usersList" style="margin-top:14px"></div>
       </section>
     </main>
   </div>
@@ -188,10 +401,30 @@
     const db = firebase.database();
 
     let currentUser = null;
+    let usersMap = {};
     let listenersBound = false;
 
-    function isSuperAdminUser(user) {
+    function isSuperAdmin(user = currentUser) {
       return Boolean(user && (user.role === "super_admin" || user.name === "Ahmed Miushaan"));
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function delBtn(path, label = "Remove") {
+      if (!isSuperAdmin()) return "";
+      return `<button class="btn-danger" onclick="adminDelete('${escapeHtml(path)}')">${escapeHtml(label)}</button>`;
+    }
+
+    function adminDelete(path) {
+      if (!isSuperAdmin()) return;
+      if (!confirm("Remove this item from Our Family?")) return;
+      db.ref(path).remove();
     }
 
     function enterApp(user) {
@@ -202,16 +435,18 @@
         username: user.username,
         role: user.role
       }));
+
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
 
-      const superAdmin = isSuperAdminUser(user);
-      document.getElementById("currentUserBadge").textContent =
-        `${user.name} (${superAdmin ? "Super Admin" : user.role || "Member"})`;
-      document.getElementById("adminTabBtn").classList.toggle("hidden", !superAdmin);
+      const admin = isSuperAdmin(user);
+      const badge = document.getElementById("currentUserBadge");
+      badge.textContent = `${user.name} · ${admin ? "Super Admin" : "Member"}`;
+      badge.className = admin ? "badge admin" : "badge";
+      document.getElementById("adminTabBtn").classList.toggle("hidden", !admin);
 
       if (!listenersBound) {
-        bindListeners(superAdmin);
+        bindListeners();
         listenersBound = true;
       }
     }
@@ -223,7 +458,7 @@
       errEl.textContent = "";
 
       if (!username || !password) {
-        errEl.textContent = "Enter both username and password.";
+        errEl.textContent = "Please enter both username and password.";
         return;
       }
 
@@ -263,10 +498,56 @@
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
     }
 
+    function populateUserSelectors() {
+      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      const fatherSel = document.getElementById("fatherSelect");
+      const motherSel = document.getElementById("motherSelect");
+      const childrenSel = document.getElementById("childrenSelect");
+      const taskSel = document.getElementById("taskAssignee");
+
+      fatherSel.innerHTML = `<option value="">-- Select Father (optional) --</option>`;
+      motherSel.innerHTML = `<option value="">-- Select Mother (optional) --</option>`;
+      childrenSel.innerHTML = "";
+      taskSel.innerHTML = `<option value="Everyone">Everyone</option>`;
+
+      entries.forEach(([id, u]) => {
+        const label = `${u.name} (@${u.username})`;
+        fatherSel.innerHTML += `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+        motherSel.innerHTML += `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+        childrenSel.innerHTML += `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+        taskSel.innerHTML += `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`;
+      });
+    }
+
+    async function saveFamilyBranch() {
+      const fatherId = document.getElementById("fatherSelect").value;
+      const motherId = document.getElementById("motherSelect").value;
+      const childIds = Array.from(document.getElementById("childrenSelect").selectedOptions).map(o => o.value);
+      const statusEl = document.getElementById("treeStatus");
+
+      if (!fatherId && !motherId) {
+        statusEl.textContent = "Select at least a Father or Mother from existing users to start the branch.";
+        return;
+      }
+
+      await db.ref("tree").push({
+        fatherId: fatherId || null,
+        motherId: motherId || null,
+        childIds,
+        createdBy: currentUser.name,
+        createdAt: Date.now()
+      });
+
+      statusEl.textContent = "Family branch saved.";
+      document.getElementById("fatherSelect").value = "";
+      document.getElementById("motherSelect").value = "";
+      Array.from(document.getElementById("childrenSelect").options).forEach(o => { o.selected = false; });
+    }
+
     async function createDbUser() {
       const statusEl = document.getElementById("adminStatus");
-      if (!isSuperAdminUser(currentUser)) {
-        statusEl.textContent = "Only Super Admin (Ahmed Miushaan) can create users.";
+      if (!isSuperAdmin()) {
+        statusEl.textContent = "Only Super Admin can create users.";
         return;
       }
 
@@ -276,43 +557,21 @@
       const role = document.getElementById("newUserRole").value;
 
       if (!name || !username || !password) {
-        statusEl.textContent = "Fill in full name, username, and password.";
+        statusEl.textContent = "Please fill in name, username, and password.";
         return;
       }
 
-      const snap = await db.ref("users").once("value");
-      let exists = false;
-      snap.forEach(child => {
-        if (((child.val() || {}).username || "").toLowerCase() === username) {
-          exists = true;
-        }
-      });
+      const exists = Object.values(usersMap).some(u => (u.username || "").toLowerCase() === username);
       if (exists) {
-        statusEl.textContent = `Username "${username}" already exists.`;
+        statusEl.textContent = `Username "${username}" is already taken.`;
         return;
       }
 
       await db.ref("users").push({ name, username, password, role });
-      statusEl.textContent = `Created user "${name}" (@${username}) with role: ${role}.`;
+      statusEl.textContent = `Created user "${name}" (@${username}).`;
       document.getElementById("newUserName").value = "";
       document.getElementById("newUserUsername").value = "";
       document.getElementById("newUserPassword").value = "";
-    }
-
-    function deleteDbUser(userId) {
-      if (!isSuperAdminUser(currentUser)) return;
-      db.ref("users/" + userId).remove();
-    }
-
-    function addMember() {
-      const name = document.getElementById("memberName").value.trim();
-      const relation = document.getElementById("memberRelation").value.trim();
-      const parent = document.getElementById("memberParent").value.trim();
-      if (!name) return;
-      db.ref("tree").push({ name, relation, parent });
-      document.getElementById("memberName").value = "";
-      document.getElementById("memberRelation").value = "";
-      document.getElementById("memberParent").value = "";
     }
 
     function addEvent() {
@@ -320,7 +579,7 @@
       const date = document.getElementById("eventDate").value;
       const notes = document.getElementById("eventNotes").value.trim();
       if (!title || !date) return;
-      db.ref("events").push({ title, date, notes });
+      db.ref("events").push({ title, date, notes, createdBy: currentUser.name });
       document.getElementById("eventTitle").value = "";
       document.getElementById("eventNotes").value = "";
     }
@@ -329,7 +588,7 @@
       const type = document.getElementById("txType").value;
       const amount = parseFloat(document.getElementById("txAmount").value);
       const category = document.getElementById("txCategory").value.trim() || "General";
-      if (isNaN(amount)) return;
+      if (isNaN(amount) || amount <= 0) return;
       db.ref("finance").push({ type, amount, category, addedBy: currentUser.name, ts: Date.now() });
       document.getElementById("txAmount").value = "";
       document.getElementById("txCategory").value = "";
@@ -337,11 +596,10 @@
 
     function addTask() {
       const title = document.getElementById("taskTitle").value.trim();
-      const assignee = document.getElementById("taskAssignee").value.trim() || "Unassigned";
+      const assignee = document.getElementById("taskAssignee").value || "Everyone";
       if (!title) return;
-      db.ref("tasks").push({ title, assignee, done: false });
+      db.ref("tasks").push({ title, assignee, done: false, createdBy: currentUser.name });
       document.getElementById("taskTitle").value = "";
-      document.getElementById("taskAssignee").value = "";
     }
 
     function toggleTask(key, done) {
@@ -350,11 +608,11 @@
 
     function createPoll() {
       const question = document.getElementById("pollQuestion").value.trim();
-      const rawOpts = document.getElementById("pollOptions").value.split(",").map(s => s.trim()).filter(Boolean);
-      if (!question || rawOpts.length < 2) return;
+      const opts = document.getElementById("pollOptions").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!question || opts.length < 2) return;
       const options = {};
-      rawOpts.forEach((opt, i) => { options["opt_" + i] = { label: opt, votes: 0 }; });
-      db.ref("polls").push({ question, options });
+      opts.forEach((opt, i) => { options["opt_" + i] = { label: opt, votes: 0 }; });
+      db.ref("polls").push({ question, options, createdBy: currentUser.name });
       document.getElementById("pollQuestion").value = "";
       document.getElementById("pollOptions").value = "";
     }
@@ -372,82 +630,162 @@
       document.getElementById("newsBody").value = "";
     }
 
-    function bindListeners(superAdmin) {
-      db.ref("tree").on("value", snap => {
-        const el = document.getElementById("treeList");
-        el.innerHTML = "";
+    let latestTreeSnap = null;
+
+    function renderTree() {
+      const el = document.getElementById("treeVisual");
+      if (!latestTreeSnap || !latestTreeSnap.exists()) {
+        el.innerHTML = `<p class="muted">No family branches created yet. Select Father, Mother, and Children above.</p>`;
+        return;
+      }
+      let html = "";
+      latestTreeSnap.forEach(c => {
+        const b = c.val() || {};
+        const father = b.fatherId ? usersMap[b.fatherId] : null;
+        const mother = b.motherId ? usersMap[b.motherId] : null;
+        const children = (b.childIds || []).map(id => usersMap[id]).filter(Boolean);
+
+        html += `<div class="tree-branch">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+            <strong>Household Branch</strong>
+            ${delBtn("tree/" + c.key, "Delete Branch")}
+          </div>
+          <div class="parents-row">
+            ${father ? `<div class="person-chip father"><span class="item-meta">Father</span><strong>${escapeHtml(father.name)}</strong></div>` : ""}
+            ${mother ? `<div class="person-chip mother"><span class="item-meta">Mother</span><strong>${escapeHtml(mother.name)}</strong></div>` : ""}
+          </div>
+          <div class="children-grid">
+            ${children.length
+              ? children.map(ch => `<div class="person-chip child"><span class="item-meta">Child</span><strong>${escapeHtml(ch.name)}</strong></div>`).join("")
+              : `<span class="item-meta">No children linked to this branch yet.</span>`
+            }
+          </div>
+        </div>`;
+      });
+      el.innerHTML = html;
+    }
+
+    function bindListeners() {
+      db.ref("users").on("value", snap => {
+        usersMap = {};
+        const adminList = document.getElementById("usersList");
+        let adminHtml = "<h3>All Family Accounts</h3>";
+
         snap.forEach(c => {
-          const v = c.val();
-          el.innerHTML += `<div class="item"><div><strong>${v.name}</strong> — ${v.relation || ""} ${v.parent ? `(Parent: ${v.parent})` : ""}</div></div>`;
+          const u = c.val() || {};
+          usersMap[c.key] = u;
+          const isSelf = c.key === currentUser.id;
+          adminHtml += `<div class="list-item">
+            <div>
+              <strong>${escapeHtml(u.name || "")}</strong>
+              <span class="item-meta">@${escapeHtml(u.username || "")}</span>
+              <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
+            </div>
+            ${isSelf ? `<span class="item-meta">Active Session</span>` : delBtn("users/" + c.key, "Delete User")}
+          </div>`;
         });
+
+        populateUserSelectors();
+        renderTree();
+        if (isSuperAdmin() && adminList) adminList.innerHTML = adminHtml;
+      });
+
+      db.ref("tree").on("value", snap => {
+        latestTreeSnap = snap;
+        renderTree();
       });
 
       db.ref("events").on("value", snap => {
         const el = document.getElementById("eventsList");
-        el.innerHTML = "";
+        let html = "";
         snap.forEach(c => {
-          const v = c.val();
-          el.innerHTML += `<div class="item"><div><strong>${v.date}</strong>: ${v.title} — ${v.notes || ""}</div></div>`;
+          const v = c.val() || {};
+          html += `<div class="list-item">
+            <div>
+              <strong>${escapeHtml(v.title || "")}</strong>
+              <div class="item-meta">Date: ${escapeHtml(v.date || "")}${v.notes ? " · " + escapeHtml(v.notes) : ""}</div>
+            </div>
+            ${delBtn("events/" + c.key, "Delete")}
+          </div>`;
         });
+        el.innerHTML = html || `<p class="muted">No events scheduled.</p>`;
       });
 
       db.ref("finance").on("value", snap => {
         const el = document.getElementById("financeList");
-        el.innerHTML = "";
-        let balance = 0;
+        let html = "", income = 0, expense = 0;
         snap.forEach(c => {
-          const v = c.val();
-          balance += v.type === "income" ? Number(v.amount) : -Number(v.amount);
-          el.innerHTML += `<div class="item"><div><span class="badge">${v.type}</span> <strong>${v.category}</strong> (${v.addedBy || ""})</div><strong>${v.type === "income" ? "+" : "-"}${Number(v.amount).toFixed(2)}</strong></div>`;
+          const v = c.val() || {};
+          const amt = Number(v.amount) || 0;
+          if (v.type === "income") income += amt; else expense += amt;
+          html += `<div class="list-item">
+            <div>
+              <span class="badge ${v.type === "income" ? "income" : "expense"}">${escapeHtml(v.type || "")}</span>
+              <strong>${escapeHtml(v.category || "")}</strong>
+              <span style="margin-left:8px;font-weight:700">${v.type === "income" ? "+" : "-"}${amt.toFixed(2)}</span>
+              <div class="item-meta">Recorded by ${escapeHtml(v.addedBy || "")}</div>
+            </div>
+            ${delBtn("finance/" + c.key, "Delete")}
+          </div>`;
         });
-        document.getElementById("financeBalance").textContent = "Net Balance: " + balance.toFixed(2);
+        document.getElementById("statIncome").textContent = income.toFixed(2);
+        document.getElementById("statExpense").textContent = expense.toFixed(2);
+        document.getElementById("statBalance").textContent = (income - expense).toFixed(2);
+        el.innerHTML = html || `<p class="muted">No finance records yet.</p>`;
       });
 
       db.ref("tasks").on("value", snap => {
         const el = document.getElementById("tasksList");
-        el.innerHTML = "";
+        let html = "";
         snap.forEach(c => {
-          const v = c.val();
-          el.innerHTML += `<div class="item"><label><input type="checkbox" ${v.done ? "checked" : ""} onchange="toggleTask('${c.key}', ${!!v.done})" /> <span style="${v.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${v.title}</span> <em>(${v.assignee})</em></label></div>`;
+          const v = c.val() || {};
+          html += `<div class="list-item">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+              <input type="checkbox" style="width:auto" ${v.done ? "checked" : ""} onchange="toggleTask('${escapeHtml(c.key)}', ${!!v.done})" />
+              <span style="${v.done ? "text-decoration:line-through;color:var(--muted)" : "font-weight:600"}">${escapeHtml(v.title || "")}</span>
+              <span class="badge">${escapeHtml(v.assignee || "Everyone")}</span>
+            </label>
+            ${delBtn("tasks/" + c.key, "Delete")}
+          </div>`;
         });
+        el.innerHTML = html || `<p class="muted">No tasks yet.</p>`;
       });
 
       db.ref("polls").on("value", snap => {
         const el = document.getElementById("pollsList");
-        el.innerHTML = "";
+        let html = "";
         snap.forEach(c => {
-          const p = c.val();
-          let optsHtml = "";
-          Object.entries(p.options || {}).forEach(([k, o]) => {
-            optsHtml += `<button style="margin:4px 6px 0 0" onclick="votePoll('${c.key}', '${k}')">${o.label} (${o.votes || 0})</button>`;
-          });
-          el.innerHTML += `<div class="item"><div style="width:100%"><strong>${p.question}</strong><div>${optsHtml}</div></div></div>`;
+          const p = c.val() || {};
+          const optsHtml = Object.entries(p.options || {})
+            .map(([k, o]) => `<button onclick="votePoll('${escapeHtml(c.key)}', '${escapeHtml(k)}')">${escapeHtml(o.label)} (${o.votes || 0})</button>`)
+            .join(" ");
+          html += `<div class="list-item">
+            <div style="width:100%">
+              <strong>${escapeHtml(p.question || "")}</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${optsHtml}</div>
+            </div>
+            ${delBtn("polls/" + c.key, "Delete")}
+          </div>`;
         });
+        el.innerHTML = html || `<p class="muted">No polls created yet.</p>`;
       });
 
       db.ref("news").on("value", snap => {
         const el = document.getElementById("newsList");
-        el.innerHTML = "";
+        let html = "";
         snap.forEach(c => {
-          const n = c.val();
-          el.innerHTML += `<div class="item"><div><strong>${n.title}</strong><div style="color:var(--muted)">${n.body}</div><small>By ${n.author || ""}</small></div></div>`;
+          const n = c.val() || {};
+          html += `<div class="list-item">
+            <div>
+              <strong>${escapeHtml(n.title || "")}</strong>
+              <div style="margin-top:4px">${escapeHtml(n.body || "")}</div>
+              <div class="item-meta">Posted by ${escapeHtml(n.author || "")}</div>
+            </div>
+            ${delBtn("news/" + c.key, "Delete")}
+          </div>`;
         });
+        el.innerHTML = html || `<p class="muted">No family news yet.</p>`;
       });
-
-      if (superAdmin) {
-        db.ref("users").on("value", snap => {
-          const el = document.getElementById("usersList");
-          el.innerHTML = "<h4>Database Users</h4>";
-          snap.forEach(c => {
-            const u = c.val();
-            const isSelf = c.key === currentUser.id;
-            el.innerHTML += `<div class="item">
-              <div><strong>${u.name}</strong> (@${u.username}) <span class="badge">${u.role || "member"}</span></div>
-              ${isSelf ? "" : `<button onclick="deleteDbUser('${c.key}')">Remove</button>`}
-            </div>`;
-          });
-        });
-      }
     }
   </script>
 </body>
