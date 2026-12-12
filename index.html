@@ -24,6 +24,8 @@
       --pink-soft: #fdf2f8;
       --purple: #7c3aed;
       --purple-soft: #f5f3ff;
+      --slate: #475569;
+      --slate-soft: #f1f5f9;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --success: #059669;
@@ -46,7 +48,7 @@
         var(--bg);
     }
     .auth-card {
-      width: 100%; max-width: 520px; background: var(--surface);
+      width: 100%; max-width: 540px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
     }
     .logo-mark {
@@ -194,6 +196,7 @@
     .badge.teal { background: var(--teal-soft); color: var(--teal); }
     .badge.pink { background: var(--pink-soft); color: var(--pink); }
     .badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .badge.slate { background: var(--slate-soft); color: var(--slate); }
     .badge.count { background: var(--danger); color: #fff; padding: 2px 7px; font-size: 11px; }
 
     /* List Items */
@@ -210,7 +213,7 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
 
-    /* Multi-Stage Family Tree */
+    /* Multi-Stage Blended Family Tree */
     .child-builder-row {
       display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center;
       background: var(--surface-alt); border: 1px solid var(--border);
@@ -229,10 +232,14 @@
       padding: 10px 14px; margin-bottom: 12px;
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     }
+    .blended-banner {
+      background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 12px;
+      padding: 10px 14px; margin-top: 12px; font-size: 13px;
+    }
     .parents-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .person-chip {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 3px; min-width: 170px;
+      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 3px; min-width: 175px;
     }
     .person-chip.father { border-left: 4px solid var(--primary); }
     .person-chip.mother { border-left: 4px solid var(--pink); }
@@ -298,7 +305,7 @@
     <div class="auth-card">
       <div class="logo-mark">OF</div>
       <h1 class="auth-brand">Our Family</h1>
-      <p class="muted">Select an existing member account to sign in, or request access if you are not registered yet.</p>
+      <p class="muted">Select an existing member account to sign in, or request to join the family.</p>
 
       <div class="auth-switcher">
         <button id="authTabSignIn" class="active" type="button" onclick="switchAuthMode('signin')">Sign In</button>
@@ -318,7 +325,7 @@
         <div class="stack">
           <div>
             <label class="field-label" for="loginUsername">Username</label>
-            <input id="loginUsername" type="text" placeholder="Tap a user above or type username" autocomplete="username" />
+            <input id="loginUsername" type="text" placeholder="Tap a member above or type username" autocomplete="username" />
           </div>
           <div>
             <label class="field-label" for="loginPassword">Password</label>
@@ -359,9 +366,15 @@
               <input id="reqBirthday" type="date" />
             </div>
           </div>
-          <div>
-            <label class="field-label" for="reqNote">Relation / Note for Super Admin (Optional)</label>
-            <input id="reqNote" type="text" placeholder="e.g., Daughter of Ahmed, Spouse, etc." />
+          <div class="grid-form">
+            <div>
+              <label class="field-label" for="reqFatherSelect">Father</label>
+              <select id="reqFatherSelect"></select>
+            </div>
+            <div>
+              <label class="field-label" for="reqMotherSelect">Mother</label>
+              <select id="reqMotherSelect"></select>
+            </div>
           </div>
           <button class="btn-primary" onclick="submitSignUpRequest()">Submit Sign-Up Request</button>
         </div>
@@ -495,7 +508,7 @@
         <section id="tab-tree" class="tab-panel hidden">
           <div class="page-head">
             <h1>Multi-Stage Family Tree</h1>
-            <span class="badge purple">Generations · Son/Daughter · Birth Order · Spouses</span>
+            <span class="badge purple">Generations · Son/Daughter · Birth Order · Spouses · Blended Family</span>
           </div>
 
           <div class="card">
@@ -504,12 +517,12 @@
               <span class="badge teal">Auto-sorted by Birthday</span>
             </div>
             <p class="muted">
-              Start with <strong>Father</strong> and <strong>Mother</strong> from existing users, then add their <strong>Children</strong> (automatically labeled <strong>Son</strong> or <strong>Daughter</strong> in birth order) and optional <strong>Spouses</strong>. When a child has a spouse or their own children, their family appears as the next stage and shows the original Father &amp; Mother as <strong>Grandpa &amp; Grandma</strong>.
+              Select <strong>Father</strong> and <strong>Mother</strong> from family members, then add their <strong>Children</strong> (automatically labeled <strong>Son</strong> or <strong>Daughter</strong> in birth order) and optional <strong>Spouses</strong>. Parents with multiple marriages automatically connect all siblings and half-siblings in one family, and grandchildren display their original parents as <strong>Grandpa &amp; Grandma</strong>.
             </p>
             <div class="grid-form">
               <div>
                 <label class="field-label" for="branchTitle">Branch / Household Label (Optional)</label>
-                <input id="branchTitle" placeholder="e.g., First Generation / Ahmed's Family" />
+                <input id="branchTitle" placeholder="e.g., First Marriage / Second Marriage" />
               </div>
               <div>
                 <label class="field-label" for="fatherSelect">Father</label>
@@ -518,6 +531,15 @@
               <div>
                 <label class="field-label" for="motherSelect">Mother</label>
                 <select id="motherSelect"></select>
+              </div>
+              <div>
+                <label class="field-label" for="branchType">Family Link Type</label>
+                <select id="branchType">
+                  <option value="primary">Primary Household</option>
+                  <option value="marriage_1">1st Marriage Branch</option>
+                  <option value="marriage_2">2nd Marriage Branch</option>
+                  <option value="extended">Extended / Sibling Family Branch</option>
+                </select>
               </div>
             </div>
 
@@ -537,8 +559,8 @@
 
           <div class="card">
             <div class="card-header">
-              <h2>Generational Family Tree</h2>
-              <span class="item-meta">Oldest child first · Linked across generations</span>
+              <h2>Generational &amp; Unified Family Tree</h2>
+              <span class="item-meta">Oldest child first · Full &amp; half-siblings connected</span>
             </div>
             <div id="treeVisual"></div>
           </div>
@@ -721,14 +743,14 @@
               <h2>Pending Sign-Up Requests</h2>
               <span id="pendingHeaderBadge" class="badge admin">0 Pending</span>
             </div>
-            <p class="muted">Review sign-up requests submitted from the login page. You can <strong>Edit</strong> their details, <strong>Confirm &amp; Approve</strong> to create their account, or <strong>Reject</strong>.</p>
+            <p class="muted">Review sign-up requests submitted from the login page. You can <strong>Edit</strong> their details (including Father &amp; Mother), <strong>Confirm &amp; Approve</strong> to create their account and link them to the Family Tree, or <strong>Reject</strong>.</p>
             <div id="signupRequestsList"></div>
           </div>
 
           <!-- CREATE & MANAGE USERS -->
           <div class="card">
-            <div class="card-header"><h2>Create Family Account Directly</h2></div>
-            <p class="muted">Set each member's <strong>Gender</strong> and <strong>Birthday</strong> so the Family Tree automatically labels Sons/Daughters and orders them from oldest to youngest.</p>
+            <div class="card-header"><h2>Create Family Member / Ancestor Record</h2></div>
+            <p class="muted">Create active login accounts or memorial/ancestor entries (mark <strong>Passed Away</strong> for deceased parents/grandparents so they can still be linked in the Family Tree).</p>
             <div class="grid-form">
               <div>
                 <label class="field-label" for="newUserName">Full Name</label>
@@ -754,6 +776,13 @@
                 <input id="newUserBirthday" type="date" />
               </div>
               <div>
+                <label class="field-label" for="newUserStatus">Living Status</label>
+                <select id="newUserStatus">
+                  <option value="living">Living</option>
+                  <option value="deceased">Passed Away</option>
+                </select>
+              </div>
+              <div>
                 <label class="field-label" for="newUserRole">Role</label>
                 <select id="newUserRole">
                   <option value="member">Family Member</option>
@@ -762,7 +791,7 @@
               </div>
             </div>
             <div style="margin-top:14px">
-              <button class="btn-primary" onclick="createDbUser()">Create User</button>
+              <button class="btn-primary" onclick="createDbUser()">Create Member</button>
             </div>
             <div id="adminStatus" class="status-msg"></div>
             <div id="usersList" style="margin-top:18px"></div>
@@ -851,6 +880,23 @@
       document.getElementById("authTabSignUp").classList.toggle("active", !isSignIn);
       document.getElementById("signInPanel").classList.toggle("hidden", !isSignIn);
       document.getElementById("signUpPanel").classList.toggle("hidden", isSignIn);
+      if (!isSignIn) populateSignUpParentSelectors();
+    }
+
+    function populateSignUpParentSelectors() {
+      const fSel = document.getElementById("reqFatherSelect");
+      const mSel = document.getElementById("reqMotherSelect");
+      if (!fSel || !mSel) return;
+
+      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      const fathers = entries.filter(([, u]) => !u.gender || u.gender === "male");
+      const mothers = entries.filter(([, u]) => !u.gender || u.gender === "female");
+
+      fSel.innerHTML = `<option value="">-- Select Father --</option>` +
+        fathers.map(([id, u]) => `<option value="${escapeHtml(id)}">${escapeHtml(u.name)}${u.status === "deceased" ? " (Passed Away)" : ""}</option>`).join("");
+
+      mSel.innerHTML = `<option value="">-- Select Mother --</option>` +
+        mothers.map(([id, u]) => `<option value="${escapeHtml(id)}">${escapeHtml(u.name)}${u.status === "deceased" ? " (Passed Away)" : ""}</option>`).join("");
     }
 
     function selectLoginUser(username) {
@@ -867,16 +913,19 @@
       const countBadge = document.getElementById("loginUsersCount");
       if (!container) return;
 
-      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
-      countBadge.textContent = `${entries.length} ${entries.length === 1 ? "Member" : "Members"}`;
+      const activeEntries = Object.entries(usersMap)
+        .filter(([, u]) => u.status !== "deceased")
+        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
 
-      if (!entries.length) {
+      countBadge.textContent = `${activeEntries.length} ${activeEntries.length === 1 ? "Member" : "Members"}`;
+
+      if (!activeEntries.length) {
         container.innerHTML = `<span class="item-meta">No registered users yet.</span>`;
         return;
       }
 
       const currentTyped = (document.getElementById("loginUsername").value || "").trim().toLowerCase();
-      container.innerHTML = entries.map(([, u]) => {
+      container.innerHTML = activeEntries.map(([, u]) => {
         const uname = (u.username || "").toLowerCase();
         const selectedCls = currentTyped === uname ? "selected" : "";
         const roleTag = u.role === "super_admin" ? " · Super Admin" : "";
@@ -893,7 +942,8 @@
       const password = document.getElementById("reqPassword").value;
       const gender = document.getElementById("reqGender").value;
       const birthday = document.getElementById("reqBirthday").value;
-      const note = document.getElementById("reqNote").value.trim();
+      const fatherId = document.getElementById("reqFatherSelect").value || null;
+      const motherId = document.getElementById("reqMotherSelect").value || null;
 
       const statusEl = document.getElementById("reqStatus");
       const errEl = document.getElementById("reqError");
@@ -918,7 +968,7 @@
         if ((r.username || "").toLowerCase() === username) pendingExists = true;
       });
       if (pendingExists) {
-        errEl.textContent = `A sign-up request for "@${username}" is already waiting for Super Admin approval.`;
+        errEl.textContent = `A sign-up request for "@${username}" is already waiting for approval.`;
         return;
       }
 
@@ -928,19 +978,21 @@
         password,
         gender,
         birthday,
-        note,
+        fatherId,
+        motherId,
         requestedAt: Date.now()
       });
 
-      statusEl.textContent = "Request sent! Super Admin (Ahmed Miushaan) will review and approve your account.";
+      statusEl.textContent = "Sign-up request submitted! You can sign in once approved.";
       document.getElementById("reqFullName").value = "";
       document.getElementById("reqUsername").value = "";
       document.getElementById("reqPassword").value = "";
       document.getElementById("reqBirthday").value = "";
-      document.getElementById("reqNote").value = "";
+      document.getElementById("reqFatherSelect").value = "";
+      document.getElementById("reqMotherSelect").value = "";
     }
 
-    /* Super Admin Approval Actions */
+    /* Super Admin Approval Actions (Creates User + Auto-Links to Father & Mother Branch) */
     async function approveSignUpRequest(reqKey) {
       if (!isSuperAdmin()) return;
       const req = signupRequestsData[reqKey];
@@ -948,18 +1000,59 @@
 
       const exists = Object.values(usersMap).some(u => (u.username || "").toLowerCase() === (req.username || "").toLowerCase());
       if (exists) {
-        alert(`Username "@${req.username}" already exists in /users. Edit the request username before approving.`);
+        alert(`Username "@${req.username}" already exists. Edit the request username before approving.`);
         return;
       }
 
-      await db.ref("users").push({
+      const newUserRef = await db.ref("users").push({
         name: req.name,
         username: (req.username || "").toLowerCase(),
         password: req.password,
         gender: req.gender || "male",
         birthday: req.birthday || "",
+        status: "living",
         role: req.role || "member"
       });
+      const newUserId = newUserRef.key;
+
+      // Auto-link approved user as Son/Daughter under selected Father & Mother
+      if (req.fatherId || req.motherId) {
+        const treeSnap = await db.ref("tree").once("value");
+        let matchedBranchKey = null;
+        let matchedBranchVal = null;
+
+        treeSnap.forEach(c => {
+          const b = c.val() || {};
+          const sameFather = (b.fatherId || null) === (req.fatherId || null);
+          const sameMother = (b.motherId || null) === (req.motherId || null);
+          if (sameFather && sameMother) {
+            matchedBranchKey = c.key;
+            matchedBranchVal = b;
+          }
+        });
+
+        if (matchedBranchKey) {
+          const existingChildren = normalizeBranchChildren(matchedBranchVal);
+          if (!existingChildren.some(ch => ch.userId === newUserId)) {
+            existingChildren.push({ userId: newUserId, spouseId: null });
+          }
+          await db.ref("tree/" + matchedBranchKey).update({
+            children: existingChildren,
+            childIds: null
+          });
+        } else {
+          await db.ref("tree").push({
+            title: "",
+            fatherId: req.fatherId || null,
+            motherId: req.motherId || null,
+            branchType: "primary",
+            children: [{ userId: newUserId, spouseId: null }],
+            createdBy: currentUser.name,
+            createdAt: Date.now()
+          });
+        }
+      }
+
       await db.ref("signup_requests/" + reqKey).remove();
     }
 
@@ -1028,6 +1121,10 @@
         errEl.textContent = "Invalid username or password.";
         return;
       }
+      if (matched.status === "deceased") {
+        errEl.textContent = "This memorial profile does not have active sign-in access.";
+        return;
+      }
       enterApp(matched);
     }
 
@@ -1044,6 +1141,7 @@
         usersMap[c.key] = c.val() || {};
       });
       renderLoginExistingUsers();
+      populateSignUpParentSelectors();
       if (currentUser) {
         populateUserSelectors();
         renderTree();
@@ -1070,11 +1168,14 @@
     function formatUserOptionLabel(u) {
       const g = u.gender === "male" ? "M" : u.gender === "female" ? "F" : "";
       const b = u.birthday ? ` · ${u.birthday}` : "";
-      return `${u.name} (@${u.username}${g ? " · " + g : ""}${b})`;
+      const d = u.status === "deceased" ? " · Passed Away" : "";
+      return `${u.name} (@${u.username}${g ? " · " + g : ""}${b}${d})`;
     }
 
-    function buildUserOptionsHtml(selectedId = "", includeEmptyLabel = "") {
-      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+    function buildUserOptionsHtml(selectedId = "", includeEmptyLabel = "", genderFilter = "") {
+      const entries = Object.entries(usersMap)
+        .filter(([, u]) => !genderFilter || !u.gender || u.gender === genderFilter)
+        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
       let html = includeEmptyLabel ? `<option value="">${escapeHtml(includeEmptyLabel)}</option>` : "";
       entries.forEach(([id, u]) => {
         const sel = id === selectedId ? "selected" : "";
@@ -1108,8 +1209,8 @@
     }
 
     function populateUserSelectors() {
-      document.getElementById("fatherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Father (optional) --");
-      document.getElementById("motherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Mother (optional) --");
+      document.getElementById("fatherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Father (optional) --", "male");
+      document.getElementById("motherSelect").innerHTML = buildUserOptionsHtml("", "-- Select Mother (optional) --", "female");
 
       const container = document.getElementById("childBuilderContainer");
       if (container && container.children.length === 0) {
@@ -1123,7 +1224,9 @@
         });
       }
 
-      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      const entries = Object.entries(usersMap)
+        .filter(([, u]) => u.status !== "deceased")
+        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
       const taskSel = document.getElementById("taskAssignee");
       taskSel.innerHTML = `<option value="Everyone">Everyone</option>` +
         entries.map(([, u]) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`).join("");
@@ -1164,14 +1267,22 @@
     }
 
     function formatAgeOrDob(user) {
-      if (!user || !user.birthday) return "";
-      const dob = new Date(user.birthday + "T00:00:00");
-      if (isNaN(dob.getTime())) return `DOB: ${user.birthday}`;
-      const now = new Date();
-      let age = now.getFullYear() - dob.getFullYear();
-      const m = now.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
-      return `Born ${user.birthday}${age >= 0 ? ` (${age}y)` : ""}`;
+      if (!user) return "";
+      const parts = [];
+      if (user.birthday) {
+        const dob = new Date(user.birthday + "T00:00:00");
+        if (!isNaN(dob.getTime())) {
+          const now = new Date();
+          let age = now.getFullYear() - dob.getFullYear();
+          const m = now.getMonth() - dob.getMonth();
+          if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
+          parts.push(`Born ${user.birthday}${user.status !== "deceased" && age >= 0 ? ` (${age}y)` : ""}`);
+        } else {
+          parts.push(`DOB: ${user.birthday}`);
+        }
+      }
+      if (user.status === "deceased") parts.push("Passed Away");
+      return parts.join(" · ");
     }
 
     /* CRUD Actions */
@@ -1179,6 +1290,7 @@
       const title = document.getElementById("branchTitle").value.trim();
       const fatherId = document.getElementById("fatherSelect").value;
       const motherId = document.getElementById("motherSelect").value;
+      const branchType = document.getElementById("branchType").value;
       const children = readChildBuilderRows("childBuilderContainer");
       const statusEl = document.getElementById("treeStatus");
 
@@ -1191,15 +1303,17 @@
         title,
         fatherId: fatherId || null,
         motherId: motherId || null,
+        branchType,
         children,
         createdBy: currentUser.name,
         createdAt: Date.now()
       });
 
-      statusEl.textContent = "Family branch saved and sorted by birth order.";
+      statusEl.textContent = "Family branch saved and linked across generations.";
       document.getElementById("branchTitle").value = "";
       document.getElementById("fatherSelect").value = "";
       document.getElementById("motherSelect").value = "";
+      document.getElementById("branchType").value = "primary";
       document.getElementById("childBuilderContainer").innerHTML = "";
       addChildBuilderRow("childBuilderContainer");
     }
@@ -1213,6 +1327,7 @@
       const password = document.getElementById("newUserPassword").value;
       const gender = document.getElementById("newUserGender").value;
       const birthday = document.getElementById("newUserBirthday").value;
+      const status = document.getElementById("newUserStatus").value;
       const role = document.getElementById("newUserRole").value;
 
       if (!name || !username || !password) {
@@ -1226,12 +1341,13 @@
         return;
       }
 
-      await db.ref("users").push({ name, username, password, gender, birthday, role });
-      statusEl.textContent = `Created user "${name}" (@${username}).`;
+      await db.ref("users").push({ name, username, password, gender, birthday, status, role });
+      statusEl.textContent = `Created member "${name}" (@${username}).`;
       document.getElementById("newUserName").value = "";
       document.getElementById("newUserUsername").value = "";
       document.getElementById("newUserPassword").value = "";
       document.getElementById("newUserBirthday").value = "";
+      document.getElementById("newUserStatus").value = "living";
     }
 
     function addEvent() {
@@ -1314,16 +1430,17 @@
             </select>
           </div>
           <div><label class="field-label">Birthday</label><input id="ed_birthday" type="date" value="${escapeHtml(r.birthday || "")}" /></div>
+          <div><label class="field-label">Father</label><select id="ed_fatherId">${buildUserOptionsHtml(r.fatherId || "", "-- Select Father --", "male")}</select></div>
+          <div><label class="field-label">Mother</label><select id="ed_motherId">${buildUserOptionsHtml(r.motherId || "", "-- Select Mother --", "female")}</select></div>
           <div><label class="field-label">Role Upon Approval</label>
             <select id="ed_role">
               <option value="member" ${(r.role || "member") === "member" ? "selected" : ""}>Family Member</option>
               <option value="super_admin" ${r.role === "super_admin" ? "selected" : ""}>Super Admin</option>
             </select>
-          </div>
-          <div><label class="field-label">Note</label><input id="ed_note" value="${escapeHtml(r.note || "")}" /></div>`;
+          </div>`;
       } else if (type === "users") {
         const u = usersMap[key] || {};
-        titleEl.textContent = `Edit User · ${u.name || ""}`;
+        titleEl.textContent = `Edit Member · ${u.name || ""}`;
         bodyEl.innerHTML = `
           <div><label class="field-label">Full Name</label><input id="ed_name" value="${escapeHtml(u.name || "")}" /></div>
           <div><label class="field-label">Username</label><input id="ed_username" value="${escapeHtml(u.username || "")}" /></div>
@@ -1335,6 +1452,12 @@
             </select>
           </div>
           <div><label class="field-label">Birthday</label><input id="ed_birthday" type="date" value="${escapeHtml(u.birthday || "")}" /></div>
+          <div><label class="field-label">Living Status</label>
+            <select id="ed_status">
+              <option value="living" ${(u.status || "living") === "living" ? "selected" : ""}>Living</option>
+              <option value="deceased" ${u.status === "deceased" ? "selected" : ""}>Passed Away</option>
+            </select>
+          </div>
           <div><label class="field-label">Role</label>
             <select id="ed_role">
               <option value="member" ${u.role === "member" ? "selected" : ""}>Family Member</option>
@@ -1347,8 +1470,16 @@
         titleEl.textContent = "Edit Family Branch";
         bodyEl.innerHTML = `
           <div><label class="field-label">Branch Label (Optional)</label><input id="ed_branchTitle" value="${escapeHtml(b.title || "")}" /></div>
-          <div><label class="field-label">Father</label><select id="ed_father">${buildUserOptionsHtml(b.fatherId || "", "-- None --")}</select></div>
-          <div><label class="field-label">Mother</label><select id="ed_mother">${buildUserOptionsHtml(b.motherId || "", "-- None --")}</select></div>
+          <div><label class="field-label">Father</label><select id="ed_father">${buildUserOptionsHtml(b.fatherId || "", "-- None --", "male")}</select></div>
+          <div><label class="field-label">Mother</label><select id="ed_mother">${buildUserOptionsHtml(b.motherId || "", "-- None --", "female")}</select></div>
+          <div><label class="field-label">Family Link Type</label>
+            <select id="ed_branchType">
+              <option value="primary" ${(b.branchType || "primary") === "primary" ? "selected" : ""}>Primary Household</option>
+              <option value="marriage_1" ${b.branchType === "marriage_1" ? "selected" : ""}>1st Marriage Branch</option>
+              <option value="marriage_2" ${b.branchType === "marriage_2" ? "selected" : ""}>2nd Marriage Branch</option>
+              <option value="extended" ${b.branchType === "extended" ? "selected" : ""}>Extended / Sibling Family Branch</option>
+            </select>
+          </div>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
               <label class="field-label" style="margin:0">Children &amp; Spouses</label>
@@ -1384,7 +1515,7 @@
           <div><label class="field-label">Category</label><input id="ed_category" value="${escapeHtml(tx.category || "")}" /></div>`;
       } else if (type === "tasks") {
         const t = tasksData[key] || {};
-        const names = ["Everyone", ...Object.values(usersMap).map(u => u.name)];
+        const names = ["Everyone", ...Object.values(usersMap).filter(u => u.status !== "deceased").map(u => u.name)];
         const opts = [...new Set(names)].map(n =>
           `<option value="${escapeHtml(n)}" ${t.assignee === n ? "selected" : ""}>${escapeHtml(n)}</option>`
         ).join("");
@@ -1431,23 +1562,26 @@
         const password = document.getElementById("ed_password").value;
         const gender = document.getElementById("ed_gender").value;
         const birthday = document.getElementById("ed_birthday").value;
+        const fatherId = document.getElementById("ed_fatherId").value || null;
+        const motherId = document.getElementById("ed_motherId").value || null;
         const role = document.getElementById("ed_role").value;
-        const note = document.getElementById("ed_note").value.trim();
         if (!name || !username || !password) return;
-        await db.ref("signup_requests/" + key).update({ name, username, password, gender, birthday, role, note });
+        await db.ref("signup_requests/" + key).update({ name, username, password, gender, birthday, fatherId, motherId, role });
       } else if (type === "users") {
         const name = document.getElementById("ed_name").value.trim();
         const username = document.getElementById("ed_username").value.trim().toLowerCase();
         const password = document.getElementById("ed_password").value;
         const gender = document.getElementById("ed_gender").value;
         const birthday = document.getElementById("ed_birthday").value;
+        const status = document.getElementById("ed_status").value;
         const role = document.getElementById("ed_role").value;
         if (!name || !username || !password) return;
-        await db.ref("users/" + key).update({ name, username, password, gender, birthday, role });
+        await db.ref("users/" + key).update({ name, username, password, gender, birthday, status, role });
       } else if (type === "tree") {
         const title = document.getElementById("ed_branchTitle").value.trim();
         const fatherId = document.getElementById("ed_father").value || null;
         const motherId = document.getElementById("ed_mother").value || null;
+        const branchType = document.getElementById("ed_branchType").value;
         const children = readChildBuilderRows("ed_childrenContainer");
         if (!fatherId && !motherId) return;
         await db.ref("tree/" + key).set({
@@ -1455,6 +1589,7 @@
           title,
           fatherId,
           motherId,
+          branchType,
           children,
           childIds: null
         });
@@ -1537,11 +1672,13 @@
 
       listEl.innerHTML = entries.map(([key, r]) => {
         const gLabel = r.gender === "male" ? "Male" : r.gender === "female" ? "Female" : "Unspecified";
+        const fatherName = r.fatherId && usersMap[r.fatherId] ? usersMap[r.fatherId].name : "Not selected";
+        const motherName = r.motherId && usersMap[r.motherId] ? usersMap[r.motherId].name : "Not selected";
         return `<div class="request-card">
           <div>
             <strong>${escapeHtml(r.name || "")}</strong>
             <span class="item-meta">(@${escapeHtml(r.username || "")} · ${gLabel}${r.birthday ? " · Born " + escapeHtml(r.birthday) : ""})</span>
-            ${r.note ? `<div class="item-meta">Note: ${escapeHtml(r.note)}</div>` : ""}
+            <div class="item-meta">Father: <strong>${escapeHtml(fatherName)}</strong> · Mother: <strong>${escapeHtml(motherName)}</strong></div>
           </div>
           <div class="actions-row">
             <button class="btn-sm btn-edit" onclick="openEditModal('signup_requests', '${escapeHtml(key)}')">Edit</button>
@@ -1556,7 +1693,7 @@
       const adminList = document.getElementById("usersList");
       if (!isSuperAdmin() || !adminList) return;
 
-      let adminHtml = "<h3>Registered Family Users</h3>";
+      let adminHtml = "<h3>Registered Family Members &amp; Ancestors</h3>";
       Object.entries(usersMap).forEach(([key, u]) => {
         const isSelf = currentUser && key === currentUser.id;
         const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "Unspecified";
@@ -1565,6 +1702,7 @@
             <strong>${escapeHtml(u.name || "")}</strong>
             <span class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</span>
             <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
+            ${u.status === "deceased" ? `<span class="badge slate">Passed Away</span>` : ""}
           </div>
           ${adminControls("users", key, !isSelf)}
         </div>`;
@@ -1572,13 +1710,21 @@
       adminList.innerHTML = adminHtml;
     }
 
-    /* Multi-Stage Generational Family Tree Renderer */
+    /* Multi-Stage & Blended Generational Family Tree Renderer */
+    function getBranchTypeBadge(branchType) {
+      if (branchType === "marriage_1") return `<span class="badge">1st Marriage</span>`;
+      if (branchType === "marriage_2") return `<span class="badge teal">2nd Marriage</span>`;
+      if (branchType === "extended") return `<span class="badge purple">Extended Family</span>`;
+      return "";
+    }
+
     function renderBranchNode(key, branch, stageLevel, parentOfUserMap, renderedKeys) {
       renderedKeys.add(key);
       const father = branch.fatherId ? usersMap[branch.fatherId] : null;
       const mother = branch.motherId ? usersMap[branch.motherId] : null;
       const sortedChildren = sortChildrenByBirthOrder(normalizeBranchChildren(branch));
 
+      // Detect Grandpa & Grandma from any parent branch that raised Father or Mother
       const grandparents = [];
       [branch.fatherId, branch.motherId].forEach(parentUserId => {
         if (!parentUserId || !parentOfUserMap[parentUserId]) return;
@@ -1595,7 +1741,42 @@
       const gpBanner = grandparents.length ? `
         <div class="grandparents-banner">
           <span class="badge purple">Grandparents</span>
-          ${grandparents.map(gp => `<span><strong>${gp.role}:</strong> ${escapeHtml(gp.user.name)}</span>`).join(" · ")}
+          ${grandparents.map(gp => `<span><strong>${gp.role}:</strong> ${escapeHtml(gp.user.name)}${gp.user.status === "deceased" ? " (Passed Away)" : ""}</span>`).join(" · ")}
+        </div>` : "";
+
+      // Find connected half-siblings / blended family branches sharing the same Mother or Father
+      const connectedSiblings = [];
+      const currentChildIds = new Set(sortedChildren.map(c => c.userId));
+      Object.entries(treeData).forEach(([otherKey, otherBranch]) => {
+        if (otherKey === key) return;
+        const sharesMother = branch.motherId && otherBranch.motherId === branch.motherId;
+        const sharesFather = branch.fatherId && otherBranch.fatherId === branch.fatherId;
+        if (!sharesMother && !sharesFather) return;
+
+        const relationNote = sharesMother
+          ? (otherBranch.fatherId && usersMap[otherBranch.fatherId]
+              ? `Same Mother · Father: ${usersMap[otherBranch.fatherId].name}`
+              : "Same Mother")
+          : (otherBranch.motherId && usersMap[otherBranch.motherId]
+              ? `Same Father · Mother: ${usersMap[otherBranch.motherId].name}`
+              : "Same Father");
+
+        sortChildrenByBirthOrder(normalizeBranchChildren(otherBranch)).forEach(oc => {
+          if (!currentChildIds.has(oc.userId) && usersMap[oc.userId]) {
+            connectedSiblings.push({ user: usersMap[oc.userId], relationNote });
+          }
+        });
+      });
+
+      const blendedBanner = connectedSiblings.length ? `
+        <div class="blended-banner">
+          <strong>Connected Family Siblings (${connectedSiblings.length}):</strong>
+          <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px">
+            ${connectedSiblings.map(s => {
+              const tag = s.user.gender === "male" ? "Brother" : s.user.gender === "female" ? "Sister" : "Sibling";
+              return `<span class="badge teal">${escapeHtml(s.user.name)} (${tag} · ${escapeHtml(s.relationNote)})</span>`;
+            }).join("")}
+          </div>
         </div>` : "";
 
       const childSubBranches = [];
@@ -1635,8 +1816,11 @@
         : `${stageLabel} · Household Branch`;
 
       return `<div class="tree-stage-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-          <div><strong>${headingText}</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong>${headingText}</strong>
+            ${getBranchTypeBadge(branch.branchType)}
+          </div>
           ${adminControls("tree", key)}
         </div>
         ${gpBanner}
@@ -1655,6 +1839,7 @@
         <div class="children-grid">
           ${childrenHtml || `<span class="item-meta">No children added to this branch yet.</span>`}
         </div>
+        ${blendedBanner}
         ${nestedHtml}
       </div>`;
     }
