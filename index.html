@@ -46,8 +46,8 @@
         var(--bg);
     }
     .auth-card {
-      width: 100%; max-width: 420px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: var(--shadow);
+      width: 100%; max-width: 520px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 24px; padding: 28px; box-shadow: var(--shadow);
     }
     .logo-mark {
       width: 44px; height: 44px; border-radius: 14px;
@@ -56,7 +56,38 @@
       display: grid; place-items: center; margin-bottom: 14px;
     }
     .auth-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
-    .muted { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    .muted { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+    .auth-switcher {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 4px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .auth-switcher button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 10px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    }
+    .auth-switcher button.active {
+      background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm);
+    }
+
+    .existing-users-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 16px;
+    }
+    .user-chips-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px; max-height: 185px; overflow-y: auto; margin-top: 8px;
+    }
+    .login-user-chip {
+      text-align: left; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px; transition: all 0.15s ease;
+    }
+    .login-user-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .login-user-chip.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37,99,235,0.18); }
+    .login-user-chip strong { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .login-user-chip span { font-size: 11px; color: var(--muted); }
 
     /* App Shell */
     .app-shell { display: flex; min-height: 100vh; }
@@ -71,7 +102,7 @@
 
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-btn {
-      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left;
       border: none; background: transparent; color: var(--muted);
       padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 600;
       transition: all 0.15s ease;
@@ -142,6 +173,8 @@
     button:hover { background: var(--surface-alt); }
     button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-success { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
+    button.btn-success:hover { background: var(--success); color: #fff; border-color: var(--success); }
     button.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     button.btn-edit { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
     button.btn-edit:hover { background: var(--amber); color: #fff; border-color: var(--amber); }
@@ -161,6 +194,7 @@
     .badge.teal { background: var(--teal-soft); color: var(--teal); }
     .badge.pink { background: var(--pink-soft); color: var(--pink); }
     .badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .badge.count { background: var(--danger); color: #fff; padding: 2px 7px; font-size: 11px; }
 
     /* List Items */
     .list-item {
@@ -169,6 +203,12 @@
     }
     .list-item:first-child { border-top: none; padding-top: 4px; }
     .item-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .request-card {
+      border: 1px solid #fde68a; background: #fffdf5;
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
 
     /* Multi-Stage Family Tree */
     .child-builder-row {
@@ -239,7 +279,7 @@
     }
 
     .hidden { display: none !important; }
-    .status-msg { font-size: 13px; color: var(--primary); font-weight: 600; margin-top: 10px; }
+    .status-msg { font-size: 13px; color: var(--success); font-weight: 600; margin-top: 10px; }
     .error-msg { font-size: 13px; color: var(--danger); font-weight: 600; margin-top: 10px; }
 
     @media (max-width: 860px) {
@@ -253,24 +293,81 @@
   </style>
 </head>
 <body>
-  <!-- SIGN IN -->
+  <!-- AUTH VIEW (SIGN IN + REQUEST SIGN UP) -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
       <div class="logo-mark">OF</div>
       <h1 class="auth-brand">Our Family</h1>
-      <p class="muted">Your shared home hub for multi-generation family tree, calendar, finance, tasks, polls, and news.</p>
-      <div class="stack">
-        <div>
-          <label class="field-label" for="loginUsername">Username</label>
-          <input id="loginUsername" type="text" placeholder="Enter your username" autocomplete="username" />
-        </div>
-        <div>
-          <label class="field-label" for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
-        </div>
-        <button class="btn-primary" onclick="signIn()">Sign In</button>
+      <p class="muted">Select an existing member account to sign in, or request access if you are not registered yet.</p>
+
+      <div class="auth-switcher">
+        <button id="authTabSignIn" class="active" type="button" onclick="switchAuthMode('signin')">Sign In</button>
+        <button id="authTabSignUp" type="button" onclick="switchAuthMode('signup')">Request to Sign Up</button>
       </div>
-      <div id="authError" class="error-msg"></div>
+
+      <!-- SIGN IN PANEL -->
+      <div id="signInPanel">
+        <div class="existing-users-box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label class="field-label" style="margin:0">Existing Family Members</label>
+            <span id="loginUsersCount" class="badge">Loading...</span>
+          </div>
+          <div id="loginExistingUsersList" class="user-chips-grid"></div>
+        </div>
+
+        <div class="stack">
+          <div>
+            <label class="field-label" for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" placeholder="Tap a user above or type username" autocomplete="username" />
+          </div>
+          <div>
+            <label class="field-label" for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+          </div>
+          <button class="btn-primary" onclick="signIn()">Sign In</button>
+        </div>
+        <div id="authError" class="error-msg"></div>
+      </div>
+
+      <!-- REQUEST SIGN UP PANEL -->
+      <div id="signUpPanel" class="hidden">
+        <div class="stack">
+          <div>
+            <label class="field-label" for="reqFullName">Full Name</label>
+            <input id="reqFullName" type="text" placeholder="Your full name" />
+          </div>
+          <div class="grid-form">
+            <div>
+              <label class="field-label" for="reqUsername">Desired Username</label>
+              <input id="reqUsername" type="text" placeholder="e.g., aminath" />
+            </div>
+            <div>
+              <label class="field-label" for="reqPassword">Desired Password</label>
+              <input id="reqPassword" type="password" placeholder="Create password" />
+            </div>
+          </div>
+          <div class="grid-form">
+            <div>
+              <label class="field-label" for="reqGender">Gender</label>
+              <select id="reqGender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="reqBirthday">Birthday</label>
+              <input id="reqBirthday" type="date" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="reqNote">Relation / Note for Super Admin (Optional)</label>
+            <input id="reqNote" type="text" placeholder="e.g., Daughter of Ahmed, Spouse, etc." />
+          </div>
+          <button class="btn-primary" onclick="submitSignUpRequest()">Submit Sign-Up Request</button>
+        </div>
+        <div id="reqStatus" class="status-msg"></div>
+        <div id="reqError" class="error-msg"></div>
+      </div>
     </div>
   </div>
 
@@ -284,14 +381,17 @@
           <span class="brand-title">Our Family</span>
         </div>
         <nav class="nav-list" id="desktopNav">
-          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home Overview</button>
-          <button class="nav-btn" data-tab="tree" onclick="switchTab('tree')">Family Tree</button>
-          <button class="nav-btn" data-tab="events" onclick="switchTab('events')">Events & Calendar</button>
-          <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')">Family Finance</button>
-          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">Family Tasks</button>
-          <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')">Family Polls</button>
-          <button class="nav-btn" data-tab="news" onclick="switchTab('news')">Family News</button>
-          <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">Super Admin</button>
+          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>Home Overview</span></button>
+          <button class="nav-btn" data-tab="tree" onclick="switchTab('tree')"><span>Family Tree</span></button>
+          <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><span>Events & Calendar</span></button>
+          <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')"><span>Family Finance</span></button>
+          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><span>Family Tasks</span></button>
+          <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><span>Family Polls</span></button>
+          <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><span>Family News</span></button>
+          <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
+            <span>Super Admin</span>
+            <span id="pendingBadgeDesktop" class="badge count hidden">0</span>
+          </button>
         </nav>
       </div>
       <div class="user-footer">
@@ -322,7 +422,9 @@
           <button data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
           <button data-tab="polls" onclick="switchTab('polls')">Polls</button>
           <button data-tab="news" onclick="switchTab('news')">News</button>
-          <button id="adminNavMobile" class="hidden" data-tab="admin" onclick="switchTab('admin')">Super Admin</button>
+          <button id="adminNavMobile" class="hidden" data-tab="admin" onclick="switchTab('admin')">
+            Super Admin <span id="pendingBadgeMobile" class="badge count hidden">0</span>
+          </button>
         </div>
       </header>
 
@@ -353,6 +455,14 @@
               <div class="stat-label">Net Balance</div>
               <div id="homeBalance" class="stat-value" style="color:var(--success)">0.00</div>
             </div>
+          </div>
+
+          <div id="homePendingBanner" class="card hidden" style="border-color:#fde68a;background:#fffdf5">
+            <div class="card-header" style="margin-bottom:4px">
+              <h2>Pending Sign-Up Requests</h2>
+              <button class="btn-sm btn-primary" onclick="switchTab('admin')">Review &amp; Approve</button>
+            </div>
+            <p id="homePendingText" class="muted" style="margin:0"></p>
           </div>
 
           <div class="grid-2">
@@ -602,10 +712,22 @@
         <section id="tab-admin" class="tab-panel hidden">
           <div class="page-head">
             <h1>Super Admin Control Center</h1>
-            <span class="badge admin">Full Edit & Delete Access</span>
+            <span class="badge admin">Full Edit, Approval &amp; Delete Access</span>
           </div>
+
+          <!-- PENDING SIGN-UP REQUESTS -->
           <div class="card">
-            <div class="card-header"><h2>Create Family Account</h2></div>
+            <div class="card-header">
+              <h2>Pending Sign-Up Requests</h2>
+              <span id="pendingHeaderBadge" class="badge admin">0 Pending</span>
+            </div>
+            <p class="muted">Review sign-up requests submitted from the login page. You can <strong>Edit</strong> their details, <strong>Confirm &amp; Approve</strong> to create their account, or <strong>Reject</strong>.</p>
+            <div id="signupRequestsList"></div>
+          </div>
+
+          <!-- CREATE & MANAGE USERS -->
+          <div class="card">
+            <div class="card-header"><h2>Create Family Account Directly</h2></div>
             <p class="muted">Set each member's <strong>Gender</strong> and <strong>Birthday</strong> so the Family Tree automatically labels Sons/Daughters and orders them from oldest to youngest.</p>
             <div class="grid-form">
               <div>
@@ -660,7 +782,7 @@
       <div id="editModalBody" class="stack"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px">
         <button onclick="closeEditModal()">Cancel</button>
-        <button class="btn-primary" onclick="saveEditModal()">Save Changes</button>
+        <button id="editModalSaveBtn" class="btn-primary" onclick="saveEditModal()">Save Changes</button>
       </div>
     </div>
   </div>
@@ -681,13 +803,14 @@
 
     let currentUser = null;
     let usersMap = {};
+    let signupRequestsData = {};
     let treeData = {};
     let eventsData = {};
     let financeData = {};
     let tasksData = {};
     let pollsData = {};
     let newsData = {};
-    let listenersBound = false;
+    let appListenersBound = false;
 
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
@@ -721,6 +844,132 @@
       db.ref(path).remove();
     }
 
+    /* Login Page Existing Users Directory + Request Sign-Up */
+    function switchAuthMode(mode) {
+      const isSignIn = mode === "signin";
+      document.getElementById("authTabSignIn").classList.toggle("active", isSignIn);
+      document.getElementById("authTabSignUp").classList.toggle("active", !isSignIn);
+      document.getElementById("signInPanel").classList.toggle("hidden", !isSignIn);
+      document.getElementById("signUpPanel").classList.toggle("hidden", isSignIn);
+    }
+
+    function selectLoginUser(username) {
+      const input = document.getElementById("loginUsername");
+      input.value = username;
+      document.querySelectorAll(".login-user-chip").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.username === username);
+      });
+      document.getElementById("loginPassword").focus();
+    }
+
+    function renderLoginExistingUsers() {
+      const container = document.getElementById("loginExistingUsersList");
+      const countBadge = document.getElementById("loginUsersCount");
+      if (!container) return;
+
+      const entries = Object.entries(usersMap).sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      countBadge.textContent = `${entries.length} ${entries.length === 1 ? "Member" : "Members"}`;
+
+      if (!entries.length) {
+        container.innerHTML = `<span class="item-meta">No registered users yet.</span>`;
+        return;
+      }
+
+      const currentTyped = (document.getElementById("loginUsername").value || "").trim().toLowerCase();
+      container.innerHTML = entries.map(([, u]) => {
+        const uname = (u.username || "").toLowerCase();
+        const selectedCls = currentTyped === uname ? "selected" : "";
+        const roleTag = u.role === "super_admin" ? " · Super Admin" : "";
+        return `<button type="button" class="login-user-chip ${selectedCls}" data-username="${escapeHtml(uname)}" onclick="selectLoginUser('${escapeHtml(uname)}')">
+          <strong>${escapeHtml(u.name || uname)}</strong>
+          <span>@${escapeHtml(uname)}${roleTag}</span>
+        </button>`;
+      }).join("");
+    }
+
+    async function submitSignUpRequest() {
+      const name = document.getElementById("reqFullName").value.trim();
+      const username = document.getElementById("reqUsername").value.trim().toLowerCase();
+      const password = document.getElementById("reqPassword").value;
+      const gender = document.getElementById("reqGender").value;
+      const birthday = document.getElementById("reqBirthday").value;
+      const note = document.getElementById("reqNote").value.trim();
+
+      const statusEl = document.getElementById("reqStatus");
+      const errEl = document.getElementById("reqError");
+      statusEl.textContent = "";
+      errEl.textContent = "";
+
+      if (!name || !username || !password) {
+        errEl.textContent = "Please fill in your full name, desired username, and password.";
+        return;
+      }
+
+      const userExists = Object.values(usersMap).some(u => (u.username || "").toLowerCase() === username);
+      if (userExists) {
+        errEl.textContent = `Username "${username}" is already registered. Pick another username or sign in.`;
+        return;
+      }
+
+      const reqSnap = await db.ref("signup_requests").once("value");
+      let pendingExists = false;
+      reqSnap.forEach(c => {
+        const r = c.val() || {};
+        if ((r.username || "").toLowerCase() === username) pendingExists = true;
+      });
+      if (pendingExists) {
+        errEl.textContent = `A sign-up request for "@${username}" is already waiting for Super Admin approval.`;
+        return;
+      }
+
+      await db.ref("signup_requests").push({
+        name,
+        username,
+        password,
+        gender,
+        birthday,
+        note,
+        requestedAt: Date.now()
+      });
+
+      statusEl.textContent = "Request sent! Super Admin (Ahmed Miushaan) will review and approve your account.";
+      document.getElementById("reqFullName").value = "";
+      document.getElementById("reqUsername").value = "";
+      document.getElementById("reqPassword").value = "";
+      document.getElementById("reqBirthday").value = "";
+      document.getElementById("reqNote").value = "";
+    }
+
+    /* Super Admin Approval Actions */
+    async function approveSignUpRequest(reqKey) {
+      if (!isSuperAdmin()) return;
+      const req = signupRequestsData[reqKey];
+      if (!req) return;
+
+      const exists = Object.values(usersMap).some(u => (u.username || "").toLowerCase() === (req.username || "").toLowerCase());
+      if (exists) {
+        alert(`Username "@${req.username}" already exists in /users. Edit the request username before approving.`);
+        return;
+      }
+
+      await db.ref("users").push({
+        name: req.name,
+        username: (req.username || "").toLowerCase(),
+        password: req.password,
+        gender: req.gender || "male",
+        birthday: req.birthday || "",
+        role: req.role || "member"
+      });
+      await db.ref("signup_requests/" + reqKey).remove();
+    }
+
+    async function rejectSignUpRequest(reqKey) {
+      if (!isSuperAdmin()) return;
+      if (!confirm("Reject and remove this sign-up request?")) return;
+      await db.ref("signup_requests/" + reqKey).remove();
+    }
+
+    /* App Entry & Session */
     function enterApp(user) {
       currentUser = user;
       sessionStorage.setItem("our_family_user", JSON.stringify({
@@ -747,10 +996,12 @@
       document.getElementById("adminNavDesktop").classList.toggle("hidden", !admin);
       document.getElementById("adminNavMobile").classList.toggle("hidden", !admin);
 
-      if (!listenersBound) {
-        bindListeners();
-        listenersBound = true;
+      if (!appListenersBound) {
+        bindAppListeners();
+        appListenersBound = true;
       }
+      renderSignUpRequests();
+      renderUsersAdminList();
     }
 
     async function signIn() {
@@ -785,6 +1036,21 @@
       currentUser = null;
       location.reload();
     }
+
+    /* Live Users Listener (Active on Login Page + Inside App) */
+    db.ref("users").on("value", snap => {
+      usersMap = {};
+      snap.forEach(c => {
+        usersMap[c.key] = c.val() || {};
+      });
+      renderLoginExistingUsers();
+      if (currentUser) {
+        populateUserSelectors();
+        renderTree();
+        renderHomeDashboard();
+        renderUsersAdminList();
+      }
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       const saved = sessionStorage.getItem("our_family_user");
@@ -863,7 +1129,6 @@
         entries.map(([, u]) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`).join("");
     }
 
-    /* Normalize legacy childIds array or structured children [{userId, spouseId}] */
     function normalizeBranchChildren(branch) {
       if (Array.isArray(branch.children)) {
         return branch.children.filter(c => c && c.userId);
@@ -874,7 +1139,6 @@
       return [];
     }
 
-    /* Sort children oldest -> youngest by user birthday */
     function sortChildrenByBirthOrder(childrenArr) {
       return [...childrenArr].sort((a, b) => {
         const ua = usersMap[a.userId] || {};
@@ -1032,8 +1296,32 @@
       activeEditContext = { type, key };
       const titleEl = document.getElementById("editModalTitle");
       const bodyEl = document.getElementById("editModalBody");
+      const saveBtn = document.getElementById("editModalSaveBtn");
+      saveBtn.textContent = "Save Changes";
 
-      if (type === "users") {
+      if (type === "signup_requests") {
+        const r = signupRequestsData[key] || {};
+        titleEl.textContent = `Edit Sign-Up Request · ${r.name || ""}`;
+        saveBtn.textContent = "Save Request Changes";
+        bodyEl.innerHTML = `
+          <div><label class="field-label">Full Name</label><input id="ed_name" value="${escapeHtml(r.name || "")}" /></div>
+          <div><label class="field-label">Username</label><input id="ed_username" value="${escapeHtml(r.username || "")}" /></div>
+          <div><label class="field-label">Password</label><input id="ed_password" value="${escapeHtml(r.password || "")}" /></div>
+          <div><label class="field-label">Gender</label>
+            <select id="ed_gender">
+              <option value="male" ${r.gender === "male" ? "selected" : ""}>Male (Father / Son / Grandpa)</option>
+              <option value="female" ${r.gender === "female" ? "selected" : ""}>Female (Mother / Daughter / Grandma)</option>
+            </select>
+          </div>
+          <div><label class="field-label">Birthday</label><input id="ed_birthday" type="date" value="${escapeHtml(r.birthday || "")}" /></div>
+          <div><label class="field-label">Role Upon Approval</label>
+            <select id="ed_role">
+              <option value="member" ${(r.role || "member") === "member" ? "selected" : ""}>Family Member</option>
+              <option value="super_admin" ${r.role === "super_admin" ? "selected" : ""}>Super Admin</option>
+            </select>
+          </div>
+          <div><label class="field-label">Note</label><input id="ed_note" value="${escapeHtml(r.note || "")}" /></div>`;
+      } else if (type === "users") {
         const u = usersMap[key] || {};
         titleEl.textContent = `Edit User · ${u.name || ""}`;
         bodyEl.innerHTML = `
@@ -1137,7 +1425,17 @@
       if (!activeEditContext || !isSuperAdmin()) return;
       const { type, key } = activeEditContext;
 
-      if (type === "users") {
+      if (type === "signup_requests") {
+        const name = document.getElementById("ed_name").value.trim();
+        const username = document.getElementById("ed_username").value.trim().toLowerCase();
+        const password = document.getElementById("ed_password").value;
+        const gender = document.getElementById("ed_gender").value;
+        const birthday = document.getElementById("ed_birthday").value;
+        const role = document.getElementById("ed_role").value;
+        const note = document.getElementById("ed_note").value.trim();
+        if (!name || !username || !password) return;
+        await db.ref("signup_requests/" + key).update({ name, username, password, gender, birthday, role, note });
+      } else if (type === "users") {
         const name = document.getElementById("ed_name").value.trim();
         const username = document.getElementById("ed_username").value.trim().toLowerCase();
         const password = document.getElementById("ed_password").value;
@@ -1199,14 +1497,88 @@
       closeEditModal();
     }
 
+    /* Super Admin Lists Renderers */
+    function renderSignUpRequests() {
+      const entries = Object.entries(signupRequestsData);
+      const count = entries.length;
+
+      const badgeDesktop = document.getElementById("pendingBadgeDesktop");
+      const badgeMobile = document.getElementById("pendingBadgeMobile");
+      const badgeHeader = document.getElementById("pendingHeaderBadge");
+      const homeBanner = document.getElementById("homePendingBanner");
+
+      if (badgeDesktop) {
+        badgeDesktop.textContent = count;
+        badgeDesktop.classList.toggle("hidden", count === 0);
+      }
+      if (badgeMobile) {
+        badgeMobile.textContent = count;
+        badgeMobile.classList.toggle("hidden", count === 0);
+      }
+      if (badgeHeader) {
+        badgeHeader.textContent = `${count} Pending`;
+      }
+      if (homeBanner) {
+        const showBanner = isSuperAdmin() && count > 0;
+        homeBanner.classList.toggle("hidden", !showBanner);
+        if (showBanner) {
+          document.getElementById("homePendingText").textContent =
+            `${count} new member sign-up ${count === 1 ? "request is" : "requests are"} waiting for your review.`;
+        }
+      }
+
+      const listEl = document.getElementById("signupRequestsList");
+      if (!listEl || !isSuperAdmin()) return;
+
+      if (!count) {
+        listEl.innerHTML = `<p class="muted" style="margin:0">No pending sign-up requests right now.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([key, r]) => {
+        const gLabel = r.gender === "male" ? "Male" : r.gender === "female" ? "Female" : "Unspecified";
+        return `<div class="request-card">
+          <div>
+            <strong>${escapeHtml(r.name || "")}</strong>
+            <span class="item-meta">(@${escapeHtml(r.username || "")} · ${gLabel}${r.birthday ? " · Born " + escapeHtml(r.birthday) : ""})</span>
+            ${r.note ? `<div class="item-meta">Note: ${escapeHtml(r.note)}</div>` : ""}
+          </div>
+          <div class="actions-row">
+            <button class="btn-sm btn-edit" onclick="openEditModal('signup_requests', '${escapeHtml(key)}')">Edit</button>
+            <button class="btn-sm btn-success" onclick="approveSignUpRequest('${escapeHtml(key)}')">Confirm &amp; Approve</button>
+            <button class="btn-sm btn-danger" onclick="rejectSignUpRequest('${escapeHtml(key)}')">Reject</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderUsersAdminList() {
+      const adminList = document.getElementById("usersList");
+      if (!isSuperAdmin() || !adminList) return;
+
+      let adminHtml = "<h3>Registered Family Users</h3>";
+      Object.entries(usersMap).forEach(([key, u]) => {
+        const isSelf = currentUser && key === currentUser.id;
+        const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "Unspecified";
+        adminHtml += `<div class="list-item">
+          <div>
+            <strong>${escapeHtml(u.name || "")}</strong>
+            <span class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</span>
+            <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
+          </div>
+          ${adminControls("users", key, !isSelf)}
+        </div>`;
+      });
+      adminList.innerHTML = adminHtml;
+    }
+
     /* Multi-Stage Generational Family Tree Renderer */
-    function renderBranchNode(key, branch, stageLevel, parentOfUserMap, branchByParentPair, renderedKeys) {
+    function renderBranchNode(key, branch, stageLevel, parentOfUserMap, renderedKeys) {
       renderedKeys.add(key);
       const father = branch.fatherId ? usersMap[branch.fatherId] : null;
       const mother = branch.motherId ? usersMap[branch.motherId] : null;
       const sortedChildren = sortChildrenByBirthOrder(normalizeBranchChildren(branch));
 
-      // Detect Grandpa & Grandma from any parent branch that raised Father or Mother
       const grandparents = [];
       [branch.fatherId, branch.motherId].forEach(parentUserId => {
         if (!parentUserId || !parentOfUserMap[parentUserId]) return;
@@ -1226,7 +1598,6 @@
           ${grandparents.map(gp => `<span><strong>${gp.role}:</strong> ${escapeHtml(gp.user.name)}</span>`).join(" · ")}
         </div>` : "";
 
-      // Find any sub-branches belonging to children in this branch
       const childSubBranches = [];
       const childrenHtml = sortedChildren.map((c, idx) => {
         const u = usersMap[c.userId];
@@ -1236,13 +1607,12 @@
         const chipCls = getChildChipClass(u);
         const dobStr = formatAgeOrDob(u);
 
-        // Look up if this child (+ optional spouse) has their own family branch
         const matchingBranchEntry = Object.entries(treeData).find(([bKey, bVal]) => {
           if (bKey === key) return false;
           return bVal.fatherId === c.userId || bVal.motherId === c.userId;
         });
         if (matchingBranchEntry) {
-          childSubBranches.push({ entry: matchingBranchEntry, childUser: u, spouseUser: spouse });
+          childSubBranches.push({ entry: matchingBranchEntry });
         }
 
         return `<div class="person-chip ${chipCls}">
@@ -1255,7 +1625,7 @@
 
       const nestedHtml = childSubBranches.map(({ entry: [subKey, subBranch] }) => {
         return `<div class="tree-nested-stage">
-          ${renderBranchNode(subKey, subBranch, stageLevel + 1, parentOfUserMap, branchByParentPair, new Set(renderedKeys))}
+          ${renderBranchNode(subKey, subBranch, stageLevel + 1, parentOfUserMap, new Set(renderedKeys))}
         </div>`;
       }).join("");
 
@@ -1266,9 +1636,7 @@
 
       return `<div class="tree-stage-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
-          <div>
-            <strong>${headingText}</strong>
-          </div>
+          <div><strong>${headingText}</strong></div>
           ${adminControls("tree", key)}
         </div>
         ${gpBanner}
@@ -1293,13 +1661,13 @@
 
     function renderTree() {
       const el = document.getElementById("treeVisual");
+      if (!el) return;
       const entries = Object.entries(treeData);
       if (!entries.length) {
         el.innerHTML = `<p class="muted">No family branches created yet. Start with Father and Mother above, then add their Children in birth order.</p>`;
         return;
       }
 
-      // Build map: childUserId -> list of parent branches (so grandchildren automatically know Grandpa & Grandma)
       const parentOfUserMap = {};
       const childUserIdsSet = new Set();
       entries.forEach(([, branch]) => {
@@ -1311,7 +1679,6 @@
         });
       });
 
-      // Root branches are those where neither Father nor Mother is already listed as a child in another branch
       let rootEntries = entries.filter(([, branch]) => {
         const fIsChild = branch.fatherId && childUserIdsSet.has(branch.fatherId);
         const mIsChild = branch.motherId && childUserIdsSet.has(branch.motherId);
@@ -1321,13 +1688,12 @@
 
       const renderedKeys = new Set();
       let html = rootEntries
-        .map(([key, branch]) => renderBranchNode(key, branch, 1, parentOfUserMap, null, renderedKeys))
+        .map(([key, branch]) => renderBranchNode(key, branch, 1, parentOfUserMap, renderedKeys))
         .join("");
 
-      // Render any standalone branches not yet shown
       entries.forEach(([key, branch]) => {
         if (!renderedKeys.has(key)) {
-          html += renderBranchNode(key, branch, 1, parentOfUserMap, null, renderedKeys);
+          html += renderBranchNode(key, branch, 1, parentOfUserMap, renderedKeys);
         }
       });
 
@@ -1456,31 +1822,10 @@
       `).join("") || `<p class="muted">No family news posted yet.</p>`;
     }
 
-    function bindListeners() {
-      db.ref("users").on("value", snap => {
-        usersMap = {};
-        const adminList = document.getElementById("usersList");
-        let adminHtml = "<h3>Registered Family Users</h3>";
-
-        snap.forEach(c => {
-          const u = c.val() || {};
-          usersMap[c.key] = u;
-          const isSelf = c.key === currentUser.id;
-          const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "Unspecified";
-          adminHtml += `<div class="list-item">
-            <div>
-              <strong>${escapeHtml(u.name || "")}</strong>
-              <span class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</span>
-              <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
-            </div>
-            ${adminControls("users", c.key, !isSelf)}
-          </div>`;
-        });
-
-        populateUserSelectors();
-        renderTree();
-        renderHomeDashboard();
-        if (isSuperAdmin() && adminList) adminList.innerHTML = adminHtml;
+    function bindAppListeners() {
+      db.ref("signup_requests").on("value", snap => {
+        signupRequestsData = snap.val() || {};
+        renderSignUpRequests();
       });
 
       db.ref("tree").on("value", snap => {
