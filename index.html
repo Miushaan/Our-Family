@@ -2,274 +2,295 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Our Family</title>
+  <meta name="application-name" content="Our Family" />
+  <meta name="description" content="Our Family — family tree, calendar, tasks, finance, polls and news in one place." />
+
+  <!-- Installable web app (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Our Family" />
-  <title>Our Family — Family Organizer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M32 56.5C32 56.5 6 40.2 6 21.8 6 13.5 12.6 7 20.6 7c4.8 0 9.1 2.4 11.4 6.1C34.3 9.4 38.6 7 43.4 7 51.4 7 58 13.5 58 21.8c0 18.4-26 34.7-26 34.7z'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23ffffff'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='50%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M90 156C90 156 20 112 20 62 20 39 38 22 60 22c13 0 24.5 6.4 30 16.2C95.5 28.4 107 22 120 22c22 0 40 17 40 40 0 50-70 94-70 94z'/%3E%3C/svg%3E" />
-  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Our%20Family%22%2C%22short_name%22%3A%22Our%20Family%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%232563eb%22%7D" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- App icons: browser tab, iOS / Android home screen -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      color-scheme: light dark;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --pink: #db2777;
-      --pink-soft: #fdf2f8;
-      --purple: #7c3aed;
-      --purple-soft: #f5f3ff;
-      --slate: #475569;
-      --slate-soft: #f1f5f9;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --surface-alt: #f3f5fa;
+      --surface-glass: rgba(255,255,255,.82);
+      --text: #0f1530;
+      --muted: #6b7490;
+      --border: #e6e9f2;
+      --border-strong: #cfd5e4;
+
+      --primary: #3b6df0;
+      --primary-hover: #2f5bd6;
+      --primary-soft: rgba(59,109,240,.10);
+      --teal: #0d9488;       --teal-soft: rgba(13,148,136,.12);
+      --amber: #c9760a;      --amber-soft: rgba(245,158,11,.14);
+      --pink: #db2777;       --pink-soft: rgba(236,72,153,.12);
+      --purple: #7c3aed;     --purple-soft: rgba(124,58,237,.11);
+      --slate: #51607a;      --slate-soft: rgba(100,116,139,.14);
+      --danger: #dc2626;     --danger-soft: rgba(239,68,68,.11);
+      --success: #059669;    --success-soft: rgba(16,185,129,.13);
+
+      --brand-grad: linear-gradient(135deg, #10b981 0%, #3b82f6 52%, #ec4899 100%);
+      --hero-grad: linear-gradient(135deg, #0f9f78 0%, #2f6bec 55%, #c93a8f 100%);
+
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow-sm: 0 1px 2px rgba(15,21,48,.04), 0 4px 14px rgba(15,21,48,.04);
+      --shadow: 0 18px 44px rgba(15,21,48,.12);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-h: 66px;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #141a30;
+        --surface-alt: #1a2140;
+        --surface-glass: rgba(20,26,48,.84);
+        --text: #eef1fb;
+        --muted: #98a2c3;
+        --border: #242c4d;
+        --border-strong: #35406a;
+        --primary: #6c92ff;
+        --primary-hover: #86a5ff;
+        --primary-soft: rgba(108,146,255,.16);
+        --teal: #2dd4bf;   --amber: #fbbf24;  --pink: #f472b6;
+        --purple: #a78bfa; --slate: #aab4cf;  --danger: #f87171; --success: #34d399;
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+        --shadow: 0 18px 44px rgba(0,0,0,.55);
+      }
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      overscroll-behavior: none;
-      max-width: 100vw;
-      overflow-x: hidden;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased; overscroll-behavior-y: none;
     }
+    h1, h2, h3, p { margin: 0; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .ic { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .ic.sm { width: 16px; height: 16px; }
+    .ic.lg { width: 24px; height: 24px; }
+    .ic.fill { fill: currentColor; stroke: none; }
 
-    /* Green -> Blue -> Pink Gradient Heart Brand Icon */
-    .heart-logo {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12), rgba(236, 72, 153, 0.14));
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      display: grid; place-items: center; margin-bottom: 14px; flex-shrink: 0;
+    /* ---------- Brand ---------- */
+    .logo-tile {
+      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
     }
-    .heart-logo svg {
-      width: 30px; height: 30px;
-      filter: drop-shadow(0 3px 6px rgba(59, 130, 246, 0.25));
-    }
-    .heart-logo.sm { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 0; }
-    .heart-logo.sm svg { width: 23px; height: 23px; }
-    .heart-logo.xs { width: 30px; height: 30px; border-radius: 9px; margin-bottom: 0; }
-    .heart-logo.xs svg { width: 18px; height: 18px; }
+    .logo-tile svg { width: 26px; height: 26px; filter: drop-shadow(0 3px 6px rgba(59,130,246,.3)); }
+    .logo-tile.lg { width: 76px; height: 76px; border-radius: 24px; }
+    .logo-tile.lg svg { width: 46px; height: 46px; }
+    .logo-tile.sm { width: 36px; height: 36px; border-radius: 11px; }
+    .logo-tile.sm svg { width: 21px; height: 21px; }
 
-    /* Auth Screen */
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: inline-grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .02em;
+    }
+    .avatar.sm { width: 32px; height: 32px; font-size: 12px; }
+    .avatar.xs { width: 28px; height: 28px; font-size: 11px; }
+    .avatar.lg { width: 48px; height: 48px; font-size: 17px; }
+
+    /* ---------- Auth ---------- */
     .auth-wrap {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+      min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+      padding: calc(24px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
       background:
-        radial-gradient(circle at 12% 15%, #d1fae5 0%, transparent 38%),
-        radial-gradient(circle at 50% 8%, #dbeafe 0%, transparent 40%),
-        radial-gradient(circle at 88% 85%, #fce7f3 0%, transparent 40%),
+        radial-gradient(60% 45% at 10% 0%, rgba(16,185,129,.22), transparent 70%),
+        radial-gradient(60% 45% at 95% 10%, rgba(59,130,246,.22), transparent 70%),
+        radial-gradient(70% 50% at 70% 100%, rgba(236,72,153,.20), transparent 70%),
         var(--bg);
     }
     .auth-card {
-      width: 100%; max-width: 540px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+      width: 100%; max-width: 480px; background: var(--surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 28px; padding: 28px 22px 24px; box-shadow: var(--shadow);
     }
-    .auth-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
-    .muted { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .auth-head { text-align: center; margin-bottom: 22px; }
+    .auth-head .logo-tile { margin: 0 auto 14px; }
+    .auth-brand { font-size: 30px; font-weight: 850; letter-spacing: -.03em; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .auth-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
-    .auth-switcher {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: var(--surface-alt); border: 1px solid var(--border);
-      padding: 4px; border-radius: 12px; margin-bottom: 18px;
-    }
-    .auth-switcher button {
-      border: none; background: transparent; color: var(--muted);
-      padding: 9px 10px; border-radius: 9px; font-size: 13px; font-weight: 700;
-    }
-    .auth-switcher button.active {
-      background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm);
-    }
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-alt); padding: 4px; border-radius: 14px; margin-bottom: 18px; }
+    .segmented button { border: none; background: transparent; color: var(--muted); padding: 10px; border-radius: 11px; font-size: 14px; font-weight: 700; min-height: 0; }
+    .segmented button.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 
-    .existing-users-box {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 16px;
-    }
-    .user-chips-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 8px; max-height: 180px; overflow-y: auto; margin-top: 8px;
-    }
+    .existing-users-box { margin-bottom: 16px; }
+    .existing-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .user-chips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 210px; overflow-y: auto; padding: 2px; }
     .login-user-chip {
-      text-align: left; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; cursor: pointer;
-      display: flex; flex-direction: column; gap: 2px;
+      text-align: left; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 9px 10px;
+      cursor: pointer; display: flex; flex-direction: row; align-items: center; gap: 9px; min-height: 0; min-width: 0;
     }
-    .login-user-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .login-user-chip.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37,99,235,0.18); }
+    .login-user-chip:hover { border-color: var(--primary); }
+    .login-user-chip.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .chip-text { min-width: 0; display: flex; flex-direction: column; }
     .login-user-chip strong { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .login-user-chip span { font-size: 11px; color: var(--muted); }
+    .login-user-chip span.chip-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* iOS / PWA Install Banner */
-    .install-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
-      border: 1px solid #bfdbfe; border-radius: 14px; padding: 10px 14px;
-      margin-bottom: 14px; font-size: 12.5px; color: var(--text);
-    }
-
-    /* App Shell */
-    .app-shell { display: flex; min-height: 100dvh; }
+    /* ---------- Shell ---------- */
+    .app-shell { display: flex; min-height: 100vh; min-height: 100dvh; }
     aside.sidebar {
-      width: 250px; background: var(--surface); border-right: 1px solid var(--border);
-      padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between;
-      position: sticky; top: 0; height: 100dvh; flex-shrink: 0;
+      width: 268px; background: var(--surface); border-right: 1px solid var(--border);
+      padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh; height: 100dvh; flex-shrink: 0; overflow-y: auto;
     }
-    .brand-row { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-
-    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; padding: 2px 8px 20px; }
+    .brand-title { font-size: 19px; font-weight: 850; letter-spacing: -.02em; }
+    .nav-list { display: flex; flex-direction: column; gap: 3px; }
     .nav-btn {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left;
-      border: none; background: transparent; color: var(--muted);
-      padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; position: relative;
+      border: none; background: transparent; color: var(--muted); padding: 11px 14px; border-radius: 14px;
+      font-size: 14.5px; font-weight: 650; min-height: 0;
     }
+    .nav-btn span:first-of-type { flex: 1; }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
     .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .nav-btn.active .ic { stroke-width: 2.2; }
 
-    .user-footer {
-      border-top: 1px solid var(--border); padding-top: 14px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .user-pill {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px;
-    }
-    .user-pill strong { display: block; font-size: 14px; }
+    .user-footer { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .user-pill { display: flex; align-items: center; gap: 10px; background: var(--surface-alt); border-radius: 16px; padding: 10px 12px; }
+    .user-pill strong { display: block; font-size: 14px; line-height: 1.25; }
+    .user-pill .badge { margin-top: 3px; }
 
     .content-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-
-    /* Fixed Mobile Top Bar + Fixed Bottom Tab Bar */
     header.mobile-bar {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 14px 10px;
+      display: none; position: sticky; top: 0; z-index: 30; background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border); padding: calc(10px + var(--safe-top)) 16px 10px;
     }
-    .mobile-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mobile-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .mobile-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mobile-title h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .avatar-btn { border: none; background: none; padding: 0; min-height: 0; border-radius: 50%; display: block; }
 
-    nav.mobile-bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
-      overflow-x: auto;
-      white-space: nowrap;
-      gap: 4px;
-    }
-    nav.mobile-bottom-nav button {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    nav.mobile-bottom-nav button.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 32px 64px; }
+    .tab-panel { animation: panelIn .28s ease both; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .page-head { margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .page-head h1 { font-size: 28px; font-weight: 850; letter-spacing: -.03em; }
 
-    main { max-width: 1160px; width: 100%; margin: 0 auto; padding: 26px 24px 56px; }
-    .page-head { margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .page-head h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    /* Bottom tab bar (mobile) */
+    nav.bottom-nav {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--surface-glass); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--border); padding: 6px 8px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(5, 1fr);
+    }
+    nav.bottom-nav button {
+      border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; padding: 6px 2px; border-radius: 14px; position: relative; min-height: 0;
+    }
+    nav.bottom-nav button .pill { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .2s; position: relative; }
+    nav.bottom-nav button.active { color: var(--primary); }
+    nav.bottom-nav button.active .pill { background: var(--primary-soft); }
+    .dot-badge { position: absolute; top: 3px; right: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); border: 2px solid var(--surface); }
 
-    /* Cards & Grids */
+    /* ---------- Cards / Grids ---------- */
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
     }
-    .card-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 14px;
-    }
-    .card-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-header h2 { font-size: 17px; font-weight: 750; letter-spacing: -.01em; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-2 > .card { margin-bottom: 0; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; box-shadow: var(--shadow-sm);
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; border-radius: 26px; padding: 26px; color: #fff; margin-bottom: 16px;
+      background: var(--hero-grad); box-shadow: 0 18px 40px rgba(47,107,236,.28);
     }
-    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-value { font-size: 21px; font-weight: 800; margin-top: 4px; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
+    .hero::before { width: 220px; height: 220px; right: -60px; top: -90px; }
+    .hero::after { width: 140px; height: 140px; right: 70px; bottom: -80px; background: rgba(255,255,255,.09); }
+    .hero small { display: block; font-size: 13px; font-weight: 650; opacity: .85; margin-bottom: 4px; }
+    .hero h1 { font-size: 28px; font-weight: 850; letter-spacing: -.03em; position: relative; }
+    .hero p { opacity: .88; font-size: 14px; margin-top: 6px; max-width: 460px; position: relative; }
 
-    .stack { display: flex; flex-direction: column; gap: 12px; }
-    label.field-label {
-      display: block; font-size: 12px; font-weight: 700; color: var(--muted);
-      margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    input, select, textarea, button {
-      font-size: 14px; border-radius: 10px; border: 1px solid var(--border); padding: 10px 12px;
-    }
-    input, select, textarea { width: 100%; background: var(--surface); color: var(--text); }
-    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+    .stat-top { display: flex; align-items: center; gap: 10px; }
+    .stat-ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .stat-ic.blue { background: var(--primary-soft); color: var(--primary); }
+    .stat-ic.green { background: var(--success-soft); color: var(--success); }
+    .stat-ic.amber { background: var(--amber-soft); color: var(--amber); }
+    .stat-ic.pink { background: var(--pink-soft); color: var(--pink); }
+    .stat-ic.red { background: var(--danger-soft); color: var(--danger); }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+    .stat-value { font-size: 26px; font-weight: 850; letter-spacing: -.03em; line-height: 1; }
 
-    button { cursor: pointer; font-weight: 600; background: var(--surface); color: var(--text); }
+    /* Forms */
+    label.field-label { display: block; font-size: 12px; font-weight: 750; color: var(--muted); margin-bottom: 6px; letter-spacing: .02em; }
+    input, select, textarea, button { font: inherit; font-size: 15px; border-radius: 13px; border: 1.5px solid var(--border); padding: 11px 13px; min-height: 46px; }
+    input, select, textarea { width: 100%; background: var(--surface-alt); color: var(--text); font-size: 16px; transition: border-color .15s, box-shadow .15s, background .15s; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .7; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 4px var(--primary-soft); }
+    select { appearance: none; -webkit-appearance: none; padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a93b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 13px center; }
+    input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none; width: 24px !important; height: 24px; min-height: 0; padding: 0; border-radius: 8px; border: 2px solid var(--border-strong);
+      background: var(--surface); flex-shrink: 0; display: inline-grid; place-items: center; cursor: pointer; transition: all .15s;
+    }
+    input[type="checkbox"]:checked { background: var(--success); border-color: var(--success); }
+    input[type="checkbox"]:checked::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px,-1px); }
+
+    button { cursor: pointer; font-weight: 650; background: var(--surface); color: var(--text); transition: transform .1s, background .15s, box-shadow .15s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    button:active { transform: scale(.97); }
     button:hover { background: var(--surface-alt); }
-    button.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-primary { background: var(--primary); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(59,109,240,.3); }
     button.btn-primary:hover { background: var(--primary-hover); }
-    button.btn-success { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
-    button.btn-success:hover { background: var(--success); color: #fff; border-color: var(--success); }
-    button.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    button.btn-edit { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
-    button.btn-edit:hover { background: var(--amber); color: #fff; border-color: var(--amber); }
-    button.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-    button.btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
-
+    button.btn-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+    button.btn-success:hover { background: var(--success); color: #fff; }
+    button.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; min-height: 34px; }
+    button.btn-edit { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    button.btn-edit:hover { background: var(--amber); color: #fff; }
+    button.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    button.btn-danger:hover { background: var(--danger); color: #fff; }
+    button.btn-block { width: 100%; }
+    button.btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
     .actions-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    /* Badges */
-    .badge {
-      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+    /* Add panels (collapsible) */
+    details.add-card { padding: 0; overflow: hidden; }
+    details.add-card > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 20px; font-weight: 750; font-size: 16px; user-select: none;
     }
+    details.add-card > summary::-webkit-details-marker { display: none; }
+    details.add-card > summary .plus { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); transition: transform .2s; }
+    details.add-card > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+    details.add-card[open] > summary .chev { transform: rotate(180deg); }
+    details.add-card[open] > summary .plus { transform: rotate(45deg); }
+    details.add-card .add-body { padding: 4px 20px 20px; }
+    .add-actions { margin-top: 16px; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 750; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
     .badge.admin { background: var(--amber-soft); color: var(--amber); }
     .badge.income { background: var(--success-soft); color: var(--success); }
     .badge.expense { background: var(--danger-soft); color: var(--danger); }
@@ -277,123 +298,129 @@
     .badge.pink { background: var(--pink-soft); color: var(--pink); }
     .badge.purple { background: var(--purple-soft); color: var(--purple); }
     .badge.slate { background: var(--slate-soft); color: var(--slate); }
-    .badge.count { background: var(--danger); color: #fff; padding: 2px 7px; font-size: 11px; }
+    .badge.count { background: var(--danger); color: #fff; padding: 2px 8px; font-size: 11px; }
 
-    /* List Items */
-    .list-item {
-      border-top: 1px solid var(--border); padding: 12px 0;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    }
-    .list-item:first-child { border-top: none; padding-top: 4px; }
-    .item-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    /* List items */
+    .list-item { border-top: 1px solid var(--border); padding: 13px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .list-item:first-child { border-top: none; padding-top: 2px; }
+    .list-item:last-child { padding-bottom: 2px; }
+    .li-main { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
+    .li-text { min-width: 0; }
+    .li-text strong { display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+    .item-meta { color: var(--muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+    .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 18px 0; }
 
-    .request-card {
-      border: 1px solid #fde68a; background: #fffdf5;
-      border-radius: 14px; padding: 14px; margin-bottom: 10px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    }
+    .date-tile { width: 48px; height: 52px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
+    .date-tile small { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .date-tile b { font-size: 20px; font-weight: 850; margin-top: 3px; }
+    .tx-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+    .tx-ic.income { background: var(--success-soft); color: var(--success); }
+    .tx-ic.expense { background: var(--danger-soft); color: var(--danger); }
+    .tx-amt { font-weight: 800; font-size: 15px; white-space: nowrap; }
+    .tx-amt.income { color: var(--success); }
+    .tx-amt.expense { color: var(--danger); }
+    .task-row { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; flex: 1; }
+    .task-row .t-title { font-weight: 650; overflow-wrap: anywhere; }
+    .task-row .t-title.done { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+    .news-body { margin-top: 3px; font-size: 14.5px; overflow-wrap: anywhere; }
 
-    /* Multi-Stage Blended Family Tree */
-    .child-builder-row {
-      display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center;
-      background: var(--surface-alt); border: 1px solid var(--border);
-      padding: 8px 10px; border-radius: 10px; margin-bottom: 8px;
-    }
-    .tree-stage-card {
-      border: 1px solid var(--border); background: var(--surface-alt);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
-    }
-    .tree-nested-stage {
-      margin-top: 12px; margin-left: 16px; padding-left: 14px;
-      border-left: 3px solid #93c5fd;
-    }
-    .grandparents-banner {
-      background: var(--purple-soft); border: 1px solid #ddd6fe; border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 12px;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    }
-    .blended-banner {
-      background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 12px;
-      padding: 10px 14px; margin-top: 12px; font-size: 13px;
-    }
+    .request-card { border: 1px solid var(--border); background: var(--amber-soft); border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+    #homePendingBanner { flex-wrap: nowrap; }
+    #homePendingBanner > div { min-width: 0; }
+    .list-item:has(.poll-opts) { flex-direction: column; align-items: stretch; }
+    .list-item:has(.poll-opts) > div { width: 100%; }
+    .list-item:has(.poll-opts) .actions-row { justify-content: flex-end; }
+    /* Polls */
+    .poll-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .poll-opt { position: relative; overflow: hidden; width: 100%; justify-content: space-between; text-align: left; padding: 12px 14px; background: var(--surface-alt); border-color: var(--border); }
+    .poll-bar { position: absolute; inset: 0 auto 0 0; background: var(--primary-soft); transition: width .5s ease; }
+    .poll-label, .poll-pct { position: relative; }
+    .poll-pct { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    /* Family tree */
+    .child-builder-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; background: var(--surface-alt); padding: 10px; border-radius: 14px; margin-bottom: 8px; }
+    .tree-stage-card { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+    .tree-nested-stage { margin-top: 14px; margin-left: 14px; padding-left: 14px; border-left: 3px solid var(--primary-soft); }
+    .grandparents-banner { background: var(--purple-soft); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+    .blended-banner { background: var(--teal-soft); border-radius: 14px; padding: 10px 14px; margin-top: 12px; font-size: 13px; }
     .parents-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .person-chip {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 14px; display: inline-flex; flex-direction: column; gap: 3px; min-width: 160px;
-    }
+    .person-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px 14px; display: inline-flex; flex-direction: column; gap: 2px; min-width: 170px; box-shadow: var(--shadow-sm); }
     .person-chip.father { border-left: 4px solid var(--primary); }
     .person-chip.mother { border-left: 4px solid var(--pink); }
     .person-chip.son { border-left: 4px solid var(--teal); }
     .person-chip.daughter { border-left: 4px solid #e11d48; }
     .person-chip.child { border-left: 4px solid var(--success); }
-    .spouse-tag {
-      margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border);
-      font-size: 12px; color: var(--purple); font-weight: 600;
-    }
-    .children-grid {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 12px; padding-left: 14px; border-left: 2px dashed #cbd5e1;
-    }
+    .spouse-tag { margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border-strong); font-size: 12px; color: var(--purple); font-weight: 650; }
+    .children-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-left: 14px; border-left: 2px dashed var(--border-strong); }
 
-    /* Monthly Calendar */
+    /* Calendar */
     .cal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .cal-header strong { font-size: 17px; font-weight: 800; }
+    .cal-nav { width: 38px; height: 38px; min-height: 0; padding: 0; border-radius: 12px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-    .cal-dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; text-transform: uppercase; }
-    .cal-cell {
-      min-height: 70px; border: 1px solid var(--border); border-radius: 10px;
-      padding: 5px; background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 3px;
-    }
+    .cal-dow { text-align: center; font-size: 11px; font-weight: 750; color: var(--muted); padding: 4px 0; text-transform: uppercase; letter-spacing: .04em; }
+    .cal-cell { min-height: 70px; border-radius: 12px; padding: 6px; background: var(--surface-alt); cursor: pointer; display: flex; flex-direction: column; gap: 4px; border: 1.5px solid transparent; transition: border-color .15s, background .15s; }
     .cal-cell:hover { border-color: var(--primary); }
-    .cal-cell.other-month { background: var(--surface-alt); color: #94a3b8; }
-    .cal-cell.today { border: 2px solid var(--primary); }
+    .cal-cell.other-month { background: transparent; color: var(--muted); opacity: .45; cursor: default; }
     .cal-cell.selected { background: var(--primary-soft); border-color: var(--primary); }
-    .cal-day-num { font-size: 12px; font-weight: 700; }
-    .cal-dot {
-      font-size: 10.5px; background: var(--primary-soft); color: var(--primary);
-      padding: 2px 5px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600;
-    }
+    .cal-day-num { font-size: 12.5px; font-weight: 750; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+    .cal-cell.today .cal-day-num { background: var(--primary); color: #fff; }
+    .cal-dot { font-size: 10.5px; background: var(--primary-soft); color: var(--primary); padding: 2px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      display: grid; place-items: center; padding: 16px; z-index: 50; overflow-y: auto;
-    }
-    .modal-card {
-      width: 100%; max-width: 560px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
-      max-height: 88dvh; overflow-y: auto;
-    }
+    /* Modal / bottom sheet */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(8,12,30,.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; z-index: 60; overflow-y: auto; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+    .modal-card { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 22px; box-shadow: var(--shadow); max-height: 90vh; max-height: 90dvh; overflow-y: auto; animation: sheetUp .25s ease; }
+    .sheet-grab { display: none; width: 42px; height: 5px; border-radius: 99px; background: var(--border-strong); margin: -8px auto 14px; }
+    .more-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; }
+    .more-list .nav-btn { background: var(--surface-alt); padding: 14px; font-size: 15.5px; }
+    .more-user { display: flex; align-items: center; gap: 12px; padding: 4px 2px 14px; }
+    .more-user strong { display: block; font-size: 16px; }
 
-    .hidden { display: none !important; }
-    .status-msg { font-size: 13px; color: var(--success); font-weight: 600; margin-top: 10px; }
-    .error-msg { font-size: 13px; color: var(--danger); font-weight: 600; margin-top: 10px; }
+    /* Toast */
+    #toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom)); transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 650; z-index: 100; opacity: 0; pointer-events: none; transition: all .25s; max-width: calc(100% - 32px); text-align: center; box-shadow: var(--shadow); }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    @media (max-width: 860px) {
+    .status-msg { font-size: 13.5px; color: var(--success); font-weight: 650; margin-top: 10px; }
+    .error-msg { font-size: 13.5px; color: var(--danger); font-weight: 650; margin-top: 10px; }
+    h3 { font-size: 16px; font-weight: 750; margin-bottom: 8px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 899px) {
       aside.sidebar { display: none; }
       header.mobile-bar { display: block; }
-      nav.mobile-bottom-nav { display: flex; }
-
-      main {
-        padding: calc(64px + var(--safe-top)) 12px calc(76px + var(--safe-bottom));
-      }
-      .page-head h1 { font-size: 20px; }
-      .card { padding: 15px; border-radius: 14px; }
-      .stats-row { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .stat-value { font-size: 19px; }
-      .grid-form { grid-template-columns: 1fr; }
-
-      /* Prevent iOS Safari auto-zoom on input focus */
-      input, select, textarea { font-size: 16px; }
-
-      .cal-cell { min-height: 54px; padding: 4px; }
-      .cal-dot { font-size: 9.5px; padding: 1px 4px; }
+      nav.bottom-nav { display: grid; }
+      main { padding: 18px 16px calc(var(--nav-h) + var(--safe-bottom) + 28px); }
+      .page-head h1 { font-size: 24px; }
+      .page-head > .badge { display: none; }
+      .hero { padding: 22px; border-radius: 24px; }
+      .hero h1 { font-size: 25px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat-value { font-size: 23px; }
+      .card { padding: 16px; border-radius: 20px; }
+      details.add-card { padding: 0; }
+      details.add-card > summary { padding: 14px 16px; }
+      details.add-card .add-body { padding: 2px 16px 16px; }
+      .cal-grid { gap: 3px; }
+      .cal-cell { min-height: 46px; padding: 4px 2px; align-items: center; gap: 3px; }
+      .cal-dot { font-size: 0; width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--primary); }
+      .cal-cell.today .cal-dot { background: var(--pink); }
       .child-builder-row { grid-template-columns: 1fr; }
-      .tree-nested-stage { margin-left: 8px; padding-left: 10px; }
+      .tree-nested-stage { margin-left: 6px; padding-left: 10px; }
+      .person-chip { min-width: 0; flex: 1 1 calc(50% - 6px); }
+      .modal-backdrop { align-items: end; padding: 0; }
+      .modal-card { border-radius: 28px 28px 0 0; max-width: none; padding: 20px 18px calc(20px + var(--safe-bottom)); max-height: 92dvh; }
+      .sheet-grab { display: block; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
+    @media (max-width: 380px) { .user-chips-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <!-- Shared SVG Gradient Defs -->
+  <!-- Icon sprite + shared gradient -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="familyHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -401,35 +428,47 @@
         <stop offset="50%" stop-color="#3b82f6" />
         <stop offset="100%" stop-color="#ec4899" />
       </linearGradient>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6V12m0 0H5.5v4.4M12 12h6.5v4.4"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18v3"/><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19 8H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="14" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12.2 2.8 2.8L16 9.5"/></symbol>
+      <symbol id="i-poll" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+      <symbol id="i-news" viewBox="0 0 24 24"><path d="M3 11v2.2a1 1 0 0 0 1 1h2.2L12 18.5V5.8L6.2 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.7a4.8 4.8 0 0 1 0 6.6M18.4 6a8.8 8.8 0 0 1 0 12"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.6c0 4.6 3.1 8 7.5 9.4 4.4-1.4 7.5-4.8 7.5-9.4V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.9a3.3 3.3 0 0 1 0 6.2M18.5 14.3A6.2 6.2 0 0 1 21.3 20"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
     </defs>
   </svg>
 
-  <!-- AUTH VIEW (SIGN IN + REQUEST SIGN UP) -->
+  <!-- AUTH VIEW -->
   <div id="authView" class="auth-wrap">
     <div class="auth-card">
-      <div id="authInstallBanner" class="install-banner hidden">
-        <span><strong>Add to Home Screen:</strong> Tap Share then <strong>Add to Home Screen</strong> for full-screen app mode.</span>
-        <button type="button" class="btn-sm" onclick="dismissInstallBanner()">Got it</button>
+      <div class="auth-head">
+        <div class="logo-tile lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
+        <h1 class="auth-brand">Our Family</h1>
+        <p>Everyone, everything, in one place.</p>
       </div>
 
-      <div class="heart-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-        </svg>
-      </div>
-      <h1 class="auth-brand">Our Family</h1>
-      <p class="muted">Select an existing member account to sign in, or request to join the family.</p>
-
-      <div class="auth-switcher">
+      <div class="segmented">
         <button id="authTabSignIn" class="active" type="button" onclick="switchAuthMode('signin')">Sign In</button>
-        <button id="authTabSignUp" type="button" onclick="switchAuthMode('signup')">Request to Sign Up</button>
+        <button id="authTabSignUp" type="button" onclick="switchAuthMode('signup')">Request to Join</button>
       </div>
 
-      <!-- SIGN IN PANEL -->
       <div id="signInPanel">
         <div class="existing-users-box">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <label class="field-label" style="margin:0">Existing Family Members</label>
+          <div class="existing-head">
+            <label class="field-label" style="margin:0">Tap your name</label>
             <span id="loginUsersCount" class="badge">Loading...</span>
           </div>
           <div id="loginExistingUsersList" class="user-chips-grid"></div>
@@ -438,19 +477,19 @@
         <div class="stack">
           <div>
             <label class="field-label" for="loginUsername">Username</label>
-            <input id="loginUsername" type="text" placeholder="Tap a member above or type username" autocomplete="username" />
+            <input id="loginUsername" type="text" placeholder="Tap your name above" autocomplete="username" autocapitalize="none" />
           </div>
           <div>
             <label class="field-label" for="loginPassword">Password</label>
             <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
           </div>
-          <button class="btn-primary" onclick="signIn()">Sign In</button>
+          <button class="btn-primary btn-block" onclick="signIn()">Sign In</button>
         </div>
         <div id="authError" class="error-msg"></div>
       </div>
 
-      <!-- REQUEST SIGN UP PANEL -->
       <div id="signUpPanel" class="hidden">
+        <p class="muted">Send a request and the family admin will approve it.</p>
         <div class="stack">
           <div>
             <label class="field-label" for="reqFullName">Full Name</label>
@@ -458,21 +497,18 @@
           </div>
           <div class="grid-form">
             <div>
-              <label class="field-label" for="reqUsername">Desired Username</label>
-              <input id="reqUsername" type="text" placeholder="e.g., aminath" />
+              <label class="field-label" for="reqUsername">Username</label>
+              <input id="reqUsername" type="text" placeholder="e.g., aminath" autocapitalize="none" />
             </div>
             <div>
-              <label class="field-label" for="reqPassword">Desired Password</label>
+              <label class="field-label" for="reqPassword">Password</label>
               <input id="reqPassword" type="password" placeholder="Create password" />
             </div>
           </div>
           <div class="grid-form">
             <div>
               <label class="field-label" for="reqGender">Gender</label>
-              <select id="reqGender">
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
+              <select id="reqGender"><option value="male">Male</option><option value="female">Female</option></select>
             </div>
             <div>
               <label class="field-label" for="reqBirthday">Birthday</label>
@@ -489,7 +525,7 @@
               <select id="reqMotherSelect"></select>
             </div>
           </div>
-          <button class="btn-primary" onclick="submitSignUpRequest()">Submit Sign-Up Request</button>
+          <button class="btn-primary btn-block" onclick="submitSignUpRequest()">Submit Request</button>
         </div>
         <div id="reqStatus" class="status-msg"></div>
         <div id="reqError" class="error-msg"></div>
@@ -503,436 +539,340 @@
     <aside class="sidebar">
       <div>
         <div class="brand-row">
-          <div class="heart-logo sm" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </div>
+          <div class="logo-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
           <span class="brand-title">Our Family</span>
         </div>
         <nav class="nav-list" id="desktopNav">
-          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>Home Overview</span></button>
-          <button class="nav-btn" data-tab="tree" onclick="switchTab('tree')"><span>Family Tree</span></button>
-          <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><span>Events & Calendar</span></button>
-          <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')"><span>Family Finance</span></button>
-          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><span>Family Tasks</span></button>
-          <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><span>Family Polls</span></button>
-          <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><span>Family News</span></button>
+          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+          <button class="nav-btn" data-tab="tree" onclick="switchTab('tree')"><svg class="ic"><use href="#i-tree"/></svg><span>Family Tree</span></button>
+          <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><svg class="ic"><use href="#i-calendar"/></svg><span>Calendar</span></button>
+          <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')"><svg class="ic"><use href="#i-wallet"/></svg><span>Finance</span></button>
+          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><svg class="ic"><use href="#i-check"/></svg><span>Tasks</span></button>
+          <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
+          <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
           <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
-            <span>Super Admin</span>
+            <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
             <span id="pendingBadgeDesktop" class="badge count hidden">0</span>
           </button>
         </nav>
       </div>
       <div class="user-footer">
+        <button class="nav-btn hidden" data-install onclick="installApp()"><svg class="ic"><use href="#i-download"/></svg><span>Install app</span></button>
         <div class="user-pill">
-          <strong id="sidebarUserName"></strong>
-          <span id="sidebarUserRole" class="badge"></span>
+          <span id="sidebarAvatar"></span>
+          <div style="min-width:0">
+            <strong id="sidebarUserName"></strong>
+            <span id="sidebarUserRole" class="badge"></span>
+          </div>
         </div>
-        <button onclick="signOut()">Sign Out</button>
+        <button class="btn-ghost" onclick="signOut()"><svg class="ic sm"><use href="#i-logout"/></svg>Sign Out</button>
       </div>
     </aside>
 
     <!-- Main Content -->
     <div class="content-area">
-      <!-- Fixed Mobile Top Header -->
+      <!-- Mobile Top Bar -->
       <header class="mobile-bar">
         <div class="mobile-bar-top">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0">
-            <div class="heart-logo xs" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </div>
-            <strong style="font-size:16px;white-space:nowrap">Our Family</strong>
-            <span id="mobileUserBadge" class="badge" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+          <div class="mobile-title">
+            <div class="logo-tile sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
+            <h2 id="topTitle">Our Family</h2>
           </div>
-          <button class="btn-sm" onclick="signOut()">Sign Out</button>
+          <button class="avatar-btn" onclick="openMore()" aria-label="Menu"><span id="topAvatar"></span></button>
         </div>
       </header>
 
-      <!-- Fixed Mobile Bottom Tab Bar -->
-      <nav class="mobile-bottom-nav" id="mobileNav">
-        <button class="active" data-tab="home" onclick="switchTab('home')">Home</button>
-        <button data-tab="tree" onclick="switchTab('tree')">Tree</button>
-        <button data-tab="events" onclick="switchTab('events')">Calendar</button>
-        <button data-tab="finance" onclick="switchTab('finance')">Finance</button>
-        <button data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
-        <button data-tab="polls" onclick="switchTab('polls')">Polls</button>
-        <button data-tab="news" onclick="switchTab('news')">News</button>
-        <button id="adminNavMobile" class="hidden" data-tab="admin" onclick="switchTab('admin')">
-          Admin <span id="pendingBadgeMobile" class="badge count hidden">0</span>
-        </button>
-      </nav>
-
       <main>
-        <div id="appInstallBanner" class="install-banner hidden">
-          <span><strong>iPhone / PWA:</strong> Tap Share then <strong>Add to Home Screen</strong> to keep Our Family pinned.</span>
-          <button type="button" class="btn-sm" onclick="dismissInstallBanner()">Hide</button>
-        </div>
-
-        <!-- HOME OVERVIEW -->
+        <!-- HOME -->
         <section id="tab-home" class="tab-panel">
-          <div class="page-head">
-            <div>
-              <h1 id="welcomeHeading">Welcome Home</h1>
-              <p class="muted" style="margin:4px 0 0">Live snapshot of your household generations, schedule, tasks, budget, and updates.</p>
-            </div>
+          <div class="hero">
+            <small id="homeDate"></small>
+            <h1 id="welcomeHeading">Welcome Home</h1>
+            <p>Your family's schedule, tasks, budget and news — live in one place.</p>
           </div>
 
           <div class="stats-row">
             <div class="stat-box">
-              <div class="stat-label">Family Members</div>
+              <div class="stat-top"><div class="stat-ic pink"><svg class="ic"><use href="#i-users"/></svg></div><div class="stat-label">Members</div></div>
               <div id="homeMembersCount" class="stat-value">0</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Upcoming Events</div>
-              <div id="homeEventsCount" class="stat-value" style="color:var(--primary)">0</div>
+              <div class="stat-top"><div class="stat-ic blue"><svg class="ic"><use href="#i-calendar"/></svg></div><div class="stat-label">Events</div></div>
+              <div id="homeEventsCount" class="stat-value">0</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Open Tasks</div>
-              <div id="homeTasksCount" class="stat-value" style="color:var(--amber)">0</div>
+              <div class="stat-top"><div class="stat-ic amber"><svg class="ic"><use href="#i-check"/></svg></div><div class="stat-label">Open Tasks</div></div>
+              <div id="homeTasksCount" class="stat-value">0</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Net Balance</div>
-              <div id="homeBalance" class="stat-value" style="color:var(--success)">0.00</div>
+              <div class="stat-top"><div class="stat-ic green"><svg class="ic"><use href="#i-wallet"/></svg></div><div class="stat-label">Net Balance</div></div>
+              <div id="homeBalance" class="stat-value">0.00</div>
             </div>
           </div>
 
-          <div id="homePendingBanner" class="card hidden" style="border-color:#fde68a;background:#fffdf5">
-            <div class="card-header" style="margin-bottom:4px">
-              <h2>Pending Sign-Up Requests</h2>
-              <button class="btn-sm btn-primary" onclick="switchTab('admin')">Review &amp; Approve</button>
+          <div id="homePendingBanner" class="request-card hidden" style="margin-bottom:16px">
+            <div>
+              <strong>Pending sign-up requests</strong>
+              <p id="homePendingText" class="item-meta"></p>
             </div>
-            <p id="homePendingText" class="muted" style="margin:0"></p>
+            <button class="btn-sm btn-primary" onclick="switchTab('admin')">Review</button>
           </div>
 
           <div class="grid-2">
             <div class="card">
-              <div class="card-header">
-                <h2>Next Events</h2>
-                <button class="btn-sm" onclick="switchTab('events')">Open Calendar</button>
-              </div>
+              <div class="card-header"><h2>Next Events</h2><button class="btn-sm" onclick="switchTab('events')">Calendar</button></div>
               <div id="homeEventsPreview"></div>
             </div>
             <div class="card">
-              <div class="card-header">
-                <h2>Pending Family Tasks</h2>
-                <button class="btn-sm" onclick="switchTab('tasks')">All Tasks</button>
-              </div>
+              <div class="card-header"><h2>To Do</h2><button class="btn-sm" onclick="switchTab('tasks')">All tasks</button></div>
               <div id="homeTasksPreview"></div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h2>Latest Family News</h2>
-              <button class="btn-sm" onclick="switchTab('news')">Post Update</button>
-            </div>
+          <div class="card" style="margin-top:16px">
+            <div class="card-header"><h2>Latest News</h2><button class="btn-sm" onclick="switchTab('news')">Post update</button></div>
             <div id="homeNewsPreview"></div>
           </div>
         </section>
 
-        <!-- MULTI-STAGE FAMILY TREE -->
+        <!-- FAMILY TREE -->
         <section id="tab-tree" class="tab-panel hidden">
           <div class="page-head">
-            <h1>Multi-Stage Family Tree</h1>
-            <span class="badge purple">Generations · Son/Daughter · Birth Order · Spouses · Blended Family</span>
+            <h1>Family Tree</h1>
+            <span class="badge purple">Generations · Birth order · Spouses · Blended families</span>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h2>Create Family Branch</h2>
-              <span class="badge teal">Auto-sorted by Birthday</span>
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Create family branch<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <p class="muted">Pick a <strong>Father</strong> and <strong>Mother</strong>, then add their <strong>Children</strong> (auto-labeled Son/Daughter in birth order) and optional spouses. Multiple marriages connect siblings and half-siblings automatically.</p>
+              <div class="grid-form">
+                <div><label class="field-label" for="branchTitle">Branch label (optional)</label><input id="branchTitle" placeholder="e.g., First Marriage" /></div>
+                <div><label class="field-label" for="fatherSelect">Father</label><select id="fatherSelect"></select></div>
+                <div><label class="field-label" for="motherSelect">Mother</label><select id="motherSelect"></select></div>
+                <div>
+                  <label class="field-label" for="branchType">Family link type</label>
+                  <select id="branchType">
+                    <option value="primary">Primary Household</option>
+                    <option value="marriage_1">1st Marriage Branch</option>
+                    <option value="marriage_2">2nd Marriage Branch</option>
+                    <option value="extended">Extended / Sibling Family Branch</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:16px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+                  <label class="field-label" style="margin:0">Children &amp; spouses</label>
+                  <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')"><svg class="ic sm"><use href="#i-plus"/></svg>Add child</button>
+                </div>
+                <div id="childBuilderContainer"></div>
+              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button></div>
+              <div id="treeStatus" class="status-msg"></div>
             </div>
-            <p class="muted">
-              Select <strong>Father</strong> and <strong>Mother</strong> from family members, then add their <strong>Children</strong> (automatically labeled <strong>Son</strong> or <strong>Daughter</strong> in birth order) and optional <strong>Spouses</strong>. Parents with multiple marriages automatically connect all siblings and half-siblings in one family, and grandchildren display their original parents as <strong>Grandpa &amp; Grandma</strong>.
-            </p>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="branchTitle">Branch / Household Label (Optional)</label>
-                <input id="branchTitle" placeholder="e.g., First Marriage / Second Marriage" />
-              </div>
-              <div>
-                <label class="field-label" for="fatherSelect">Father</label>
-                <select id="fatherSelect"></select>
-              </div>
-              <div>
-                <label class="field-label" for="motherSelect">Mother</label>
-                <select id="motherSelect"></select>
-              </div>
-              <div>
-                <label class="field-label" for="branchType">Family Link Type</label>
-                <select id="branchType">
-                  <option value="primary">Primary Household</option>
-                  <option value="marriage_1">1st Marriage Branch</option>
-                  <option value="marriage_2">2nd Marriage Branch</option>
-                  <option value="extended">Extended / Sibling Family Branch</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="margin-top:14px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <label class="field-label" style="margin:0">Children &amp; Spouses (Sorted Automatically by Birthday)</label>
-                <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')">+ Add Child</button>
-              </div>
-              <div id="childBuilderContainer"></div>
-            </div>
-
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button>
-            </div>
-            <div id="treeStatus" class="status-msg"></div>
-          </div>
+          </details>
 
           <div class="card">
-            <div class="card-header">
-              <h2>Generational &amp; Unified Family Tree</h2>
-              <span class="item-meta">Oldest child first · Full &amp; half-siblings connected</span>
-            </div>
+            <div class="card-header"><h2>Our Family Tree</h2><span class="item-meta">Oldest child first</span></div>
             <div id="treeVisual"></div>
           </div>
         </section>
 
-        <!-- EVENTS & CALENDAR -->
+        <!-- EVENTS -->
         <section id="tab-events" class="tab-panel hidden">
-          <div class="page-head"><h1>Events & Calendar</h1></div>
+          <div class="page-head"><h1>Calendar</h1></div>
 
-          <div class="card">
-            <div class="card-header"><h2>Add Event</h2></div>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="eventTitle">Event Title</label>
-                <input id="eventTitle" placeholder="Family dinner, Eid, birthday..." />
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Add event<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <div class="grid-form">
+                <div><label class="field-label" for="eventTitle">Title</label><input id="eventTitle" placeholder="Family dinner, Eid, birthday..." /></div>
+                <div><label class="field-label" for="eventDate">Date</label><input id="eventDate" type="date" /></div>
+                <div><label class="field-label" for="eventNotes">Location / notes</label><input id="eventNotes" placeholder="Location or details" /></div>
               </div>
-              <div>
-                <label class="field-label" for="eventDate">Date</label>
-                <input id="eventDate" type="date" />
-              </div>
-              <div>
-                <label class="field-label" for="eventNotes">Location / Notes</label>
-                <input id="eventNotes" placeholder="Location or details" />
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="addEvent()">Add to Calendar</button></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="addEvent()">Add to Calendar</button>
-            </div>
-          </div>
+          </details>
 
           <div class="grid-2">
             <div class="card">
               <div class="cal-header">
-                <button class="btn-sm" onclick="changeMonth(-1)">&larr; Prev</button>
+                <button class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month"><svg class="ic sm"><use href="#i-left"/></svg></button>
                 <strong id="calMonthLabel"></strong>
-                <button class="btn-sm" onclick="changeMonth(1)">Next &rarr;</button>
+                <button class="cal-nav" onclick="changeMonth(1)" aria-label="Next month"><svg class="ic sm"><use href="#i-right"/></svg></button>
               </div>
               <div class="cal-grid">
-                <div class="cal-dow">Sun</div>
-                <div class="cal-dow">Mon</div>
-                <div class="cal-dow">Tue</div>
-                <div class="cal-dow">Wed</div>
-                <div class="cal-dow">Thu</div>
-                <div class="cal-dow">Fri</div>
-                <div class="cal-dow">Sat</div>
+                <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
               </div>
-              <div id="calendarDays" class="cal-grid" style="margin-top:6px"></div>
+              <div id="calendarDays" class="cal-grid" style="margin-top:4px"></div>
             </div>
-
             <div class="card">
               <div class="card-header">
                 <h2 id="eventsListTitle">All Scheduled Events</h2>
-                <button id="clearDateFilterBtn" class="btn-sm hidden" onclick="clearDateFilter()">Show All</button>
+                <button id="clearDateFilterBtn" class="btn-sm hidden" onclick="clearDateFilter()">Show all</button>
               </div>
               <div id="eventsList"></div>
             </div>
           </div>
         </section>
 
-        <!-- FAMILY FINANCE -->
+        <!-- FINANCE -->
         <section id="tab-finance" class="tab-panel hidden">
-          <div class="page-head"><h1>Family Finance</h1></div>
+          <div class="page-head"><h1>Finance</h1></div>
           <div class="stats-row">
             <div class="stat-box">
-              <div class="stat-label">Total Income</div>
+              <div class="stat-top"><div class="stat-ic green"><svg class="ic"><use href="#i-arrow-down"/></svg></div><div class="stat-label">Income</div></div>
               <div id="statIncome" class="stat-value" style="color:var(--success)">0.00</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Total Expense</div>
+              <div class="stat-top"><div class="stat-ic red"><svg class="ic"><use href="#i-arrow-up"/></svg></div><div class="stat-label">Expense</div></div>
               <div id="statExpense" class="stat-value" style="color:var(--danger)">0.00</div>
             </div>
-            <div class="stat-box">
-              <div class="stat-label">Net Balance</div>
+            <div class="stat-box" style="grid-column: span 1">
+              <div class="stat-top"><div class="stat-ic blue"><svg class="ic"><use href="#i-scale"/></svg></div><div class="stat-label">Net Balance</div></div>
               <div id="statBalance" class="stat-value">0.00</div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-header"><h2>Record Income or Expense</h2></div>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="txType">Type</label>
-                <select id="txType">
-                  <option value="expense">Expense</option>
-                  <option value="income">Income</option>
-                </select>
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Record income or expense<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <div class="grid-form">
+                <div><label class="field-label" for="txType">Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+                <div><label class="field-label" for="txAmount">Amount</label><input id="txAmount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" /></div>
+                <div><label class="field-label" for="txCategory">Category / description</label><input id="txCategory" placeholder="Groceries, Bills, Salary..." /></div>
               </div>
-              <div>
-                <label class="field-label" for="txAmount">Amount</label>
-                <input id="txAmount" type="number" step="0.01" placeholder="0.00" />
-              </div>
-              <div>
-                <label class="field-label" for="txCategory">Category / Description</label>
-                <input id="txCategory" placeholder="Groceries, Bills, Salary..." />
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="addTransaction()">Record Entry</button></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="addTransaction()">Record Entry</button>
-            </div>
-            <div id="financeList" style="margin-top:18px"></div>
-          </div>
+          </details>
+          <div class="card"><div class="card-header"><h2>Transactions</h2></div><div id="financeList"></div></div>
         </section>
 
-        <!-- FAMILY TASKS -->
+        <!-- TASKS -->
         <section id="tab-tasks" class="tab-panel hidden">
-          <div class="page-head"><h1>Family Tasks</h1></div>
-          <div class="card">
-            <div class="card-header"><h2>Assign a Task</h2></div>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="taskTitle">Task</label>
-                <input id="taskTitle" placeholder="Buy groceries, clean living room..." />
+          <div class="page-head"><h1>Tasks</h1></div>
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Assign a task<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <div class="grid-form">
+                <div><label class="field-label" for="taskTitle">Task</label><input id="taskTitle" placeholder="Buy groceries, clean living room..." /></div>
+                <div><label class="field-label" for="taskAssignee">Assign to</label><select id="taskAssignee"></select></div>
               </div>
-              <div>
-                <label class="field-label" for="taskAssignee">Assign To</label>
-                <select id="taskAssignee"></select>
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="addTask()">Add Task</button></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="addTask()">Add Task</button>
-            </div>
-            <div id="tasksList" style="margin-top:18px"></div>
-          </div>
+          </details>
+          <div class="card"><div id="tasksList"></div></div>
         </section>
 
-        <!-- FAMILY POLLS -->
+        <!-- POLLS -->
         <section id="tab-polls" class="tab-panel hidden">
-          <div class="page-head"><h1>Family Polls</h1></div>
-          <div class="card">
-            <div class="card-header"><h2>Start a Poll</h2></div>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="pollQuestion">Question</label>
-                <input id="pollQuestion" placeholder="Where should we go this Friday?" />
+          <div class="page-head"><h1>Polls</h1></div>
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Start a poll<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <div class="grid-form">
+                <div><label class="field-label" for="pollQuestion">Question</label><input id="pollQuestion" placeholder="Where should we go this Friday?" /></div>
+                <div><label class="field-label" for="pollOptions">Options (comma-separated)</label><input id="pollOptions" placeholder="Beach, Park, Dinner Out" /></div>
               </div>
-              <div>
-                <label class="field-label" for="pollOptions">Options (comma-separated)</label>
-                <input id="pollOptions" placeholder="Beach, Park, Dinner Out" />
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="createPoll()">Create Poll</button></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="createPoll()">Create Poll</button>
-            </div>
-            <div id="pollsList" style="margin-top:18px"></div>
-          </div>
+          </details>
+          <div class="card"><div id="pollsList"></div></div>
         </section>
 
-        <!-- FAMILY NEWS -->
+        <!-- NEWS -->
         <section id="tab-news" class="tab-panel hidden">
-          <div class="page-head"><h1>Family News</h1></div>
-          <div class="card">
-            <div class="card-header"><h2>Post Announcement</h2></div>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="newsTitle">Headline</label>
-                <input id="newsTitle" placeholder="Announcement title" />
+          <div class="page-head"><h1>News</h1></div>
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Post announcement<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <div class="grid-form">
+                <div><label class="field-label" for="newsTitle">Headline</label><input id="newsTitle" placeholder="Announcement title" /></div>
+                <div><label class="field-label" for="newsBody">Message</label><input id="newsBody" placeholder="Write update for the family" /></div>
               </div>
-              <div>
-                <label class="field-label" for="newsBody">Message</label>
-                <input id="newsBody" placeholder="Write update for the family" />
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="addNews()">Post News</button></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="addNews()">Post News</button>
-            </div>
-            <div id="newsList" style="margin-top:18px"></div>
-          </div>
+          </details>
+          <div class="card"><div id="newsList"></div></div>
         </section>
 
-        <!-- SUPER ADMIN -->
+        <!-- ADMIN -->
         <section id="tab-admin" class="tab-panel hidden">
           <div class="page-head">
-            <h1>Super Admin Control Center</h1>
-            <span class="badge admin">Full Edit, Approval &amp; Delete Access</span>
+            <h1>Super Admin</h1>
+            <span class="badge admin">Full edit, approval &amp; delete access</span>
           </div>
 
-          <!-- PENDING SIGN-UP REQUESTS -->
           <div class="card">
-            <div class="card-header">
-              <h2>Pending Sign-Up Requests</h2>
-              <span id="pendingHeaderBadge" class="badge admin">0 Pending</span>
-            </div>
-            <p class="muted">Review sign-up requests submitted from the login page. You can <strong>Edit</strong> their details (including Father &amp; Mother), <strong>Confirm &amp; Approve</strong> to create their account and link them to the Family Tree, or <strong>Reject</strong>.</p>
+            <div class="card-header"><h2>Pending Sign-Up Requests</h2><span id="pendingHeaderBadge" class="badge admin">0 Pending</span></div>
+            <p class="muted">Edit details (including Father &amp; Mother), <strong>Confirm &amp; Approve</strong> to create the account and link them into the tree, or <strong>Reject</strong>.</p>
             <div id="signupRequestsList"></div>
           </div>
 
-          <!-- CREATE & MANAGE USERS -->
-          <div class="card">
-            <div class="card-header"><h2>Create Family Member / Ancestor Record</h2></div>
-            <p class="muted">Create active login accounts or memorial/ancestor entries (mark <strong>Passed Away</strong> for deceased parents/grandparents so they can still be linked in the Family Tree).</p>
-            <div class="grid-form">
-              <div>
-                <label class="field-label" for="newUserName">Full Name</label>
-                <input id="newUserName" placeholder="Full name" />
+          <details class="card add-card">
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Create member / ancestor record<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <div class="add-body">
+              <p class="muted">Create login accounts or memorial entries (mark <strong>Passed Away</strong> for deceased relatives so they can still be linked in the tree).</p>
+              <div class="grid-form">
+                <div><label class="field-label" for="newUserName">Full name</label><input id="newUserName" placeholder="Full name" /></div>
+                <div><label class="field-label" for="newUserUsername">Username</label><input id="newUserUsername" placeholder="Login username" autocapitalize="none" /></div>
+                <div><label class="field-label" for="newUserPassword">Password</label><input id="newUserPassword" type="password" placeholder="Password" /></div>
+                <div><label class="field-label" for="newUserGender">Gender</label>
+                  <select id="newUserGender"><option value="male">Male (Father / Son / Grandpa)</option><option value="female">Female (Mother / Daughter / Grandma)</option></select></div>
+                <div><label class="field-label" for="newUserBirthday">Birthday (for birth order)</label><input id="newUserBirthday" type="date" /></div>
+                <div><label class="field-label" for="newUserStatus">Living status</label>
+                  <select id="newUserStatus"><option value="living">Living</option><option value="deceased">Passed Away</option></select></div>
+                <div><label class="field-label" for="newUserRole">Role</label>
+                  <select id="newUserRole"><option value="member">Family Member</option><option value="super_admin">Super Admin</option></select></div>
               </div>
-              <div>
-                <label class="field-label" for="newUserUsername">Username</label>
-                <input id="newUserUsername" placeholder="Login username" />
-              </div>
-              <div>
-                <label class="field-label" for="newUserPassword">Password</label>
-                <input id="newUserPassword" type="password" placeholder="Password" />
-              </div>
-              <div>
-                <label class="field-label" for="newUserGender">Gender</label>
-                <select id="newUserGender">
-                  <option value="male">Male (Father / Son / Grandpa)</option>
-                  <option value="female">Female (Mother / Daughter / Grandma)</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="newUserBirthday">Birthday (For Birth Order)</label>
-                <input id="newUserBirthday" type="date" />
-              </div>
-              <div>
-                <label class="field-label" for="newUserStatus">Living Status</label>
-                <select id="newUserStatus">
-                  <option value="living">Living</option>
-                  <option value="deceased">Passed Away</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="newUserRole">Role</label>
-                <select id="newUserRole">
-                  <option value="member">Family Member</option>
-                  <option value="super_admin">Super Admin</option>
-                </select>
-              </div>
+              <div class="add-actions"><button class="btn-primary" onclick="createDbUser()">Create Member</button></div>
+              <div id="adminStatus" class="status-msg"></div>
             </div>
-            <div style="margin-top:14px">
-              <button class="btn-primary" onclick="createDbUser()">Create Member</button>
-            </div>
-            <div id="adminStatus" class="status-msg"></div>
-            <div id="usersList" style="margin-top:18px"></div>
-          </div>
+          </details>
+          <div class="card"><div id="usersList"></div></div>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- UNIVERSAL SUPER ADMIN EDIT MODAL -->
+  <!-- Mobile bottom tab bar -->
+  <nav class="bottom-nav hidden" id="mobileNav" aria-label="Main">
+    <button class="active" data-tab="home" onclick="switchTab('home')"><span class="pill"><svg class="ic"><use href="#i-home"/></svg></span>Home</button>
+    <button data-tab="tree" onclick="switchTab('tree')"><span class="pill"><svg class="ic"><use href="#i-tree"/></svg></span>Tree</button>
+    <button data-tab="events" onclick="switchTab('events')"><span class="pill"><svg class="ic"><use href="#i-calendar"/></svg></span>Calendar</button>
+    <button data-tab="tasks" onclick="switchTab('tasks')"><span class="pill"><svg class="ic"><use href="#i-check"/></svg></span>Tasks</button>
+    <button id="moreBtn" onclick="openMore()"><span class="pill"><svg class="ic"><use href="#i-more"/></svg><span id="moreDot" class="dot-badge hidden"></span></span>More</button>
+  </nav>
+
+  <!-- More sheet (mobile) -->
+  <div id="moreSheet" class="modal-backdrop hidden" onclick="if(event.target===this) closeMore()">
+    <div class="modal-card">
+      <div class="sheet-grab"></div>
+      <div class="more-user">
+        <span id="moreAvatar"></span>
+        <div>
+          <strong id="moreUserName"></strong>
+          <span id="mobileUserBadge" class="badge"></span>
+        </div>
+      </div>
+      <div class="more-list" id="moreList">
+        <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')"><svg class="ic"><use href="#i-wallet"/></svg><span>Finance</span></button>
+        <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
+        <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
+        <button id="adminNavMobile" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
+          <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
+          <span id="pendingBadgeMobile" class="badge count hidden">0</span>
+        </button>
+        <button class="nav-btn hidden" data-install onclick="installApp()"><svg class="ic"><use href="#i-download"/></svg><span>Install app</span></button>
+      </div>
+      <button class="btn-block btn-ghost" onclick="signOut()"><svg class="ic sm"><use href="#i-logout"/></svg>Sign Out</button>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
   <div id="editModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
     <div class="modal-card">
+      <div class="sheet-grab"></div>
       <div class="card-header">
         <h2 id="editModalTitle">Edit Item</h2>
         <button class="btn-sm" onclick="closeEditModal()">Close</button>
@@ -944,6 +884,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const firebaseConfig = {
@@ -958,32 +900,6 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-
-    /* Block Pinch-Zoom & Multi-Touch Zoom Gestures */
-    document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
-    document.addEventListener("gesturechange", e => e.preventDefault(), { passive: false });
-    document.addEventListener("gestureend", e => e.preventDefault(), { passive: false });
-    document.addEventListener("touchmove", e => {
-      if (e.touches && e.touches.length > 1) e.preventDefault();
-    }, { passive: false });
-
-    /* PWA & iPhone Home Screen Detection */
-    function isStandaloneMode() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; //
-    }
-    function isMobileDevice() {
-      return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth <= 860;
-    }
-    function dismissInstallBanner() {
-      sessionStorage.setItem("our_family_install_dismissed", "1");
-      document.getElementById("authInstallBanner").classList.add("hidden");
-      document.getElementById("appInstallBanner").classList.add("hidden");
-    }
-    function syncInstallBanners() {
-      const show = !isStandaloneMode() && isMobileDevice() && !sessionStorage.getItem("our_family_install_dismissed"); //
-      document.getElementById("authInstallBanner").classList.toggle("hidden", !show);
-      document.getElementById("appInstallBanner").classList.toggle("hidden", !show);
-    }
 
     let currentUser = null;
     let usersMap = {};
@@ -1013,6 +929,31 @@
         .replace(/"/g, "&quot;");
     }
 
+    function initials(name = "") {
+      const p = String(name).trim().split(/\s+/).filter(Boolean);
+      return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+    }
+    const AV_COLORS = [["#10b981","#0d9488"],["#3b82f6","#6366f1"],["#ec4899","#db2777"],["#f59e0b","#ea580c"],["#8b5cf6","#6d28d9"],["#06b6d4","#0284c7"]];
+    function avatarHtml(name, size = "") {
+      let h = 0;
+      for (const ch of String(name || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      const [a, b] = AV_COLORS[h % AV_COLORS.length];
+      return `<span class="avatar ${size}" style="background:linear-gradient(135deg,${a},${b})">${escapeHtml(initials(name))}</span>`;
+    }
+    function dateTile(dateStr) {
+      const d = new Date((dateStr || "") + "T00:00:00");
+      if (isNaN(d.getTime())) return `<div class="date-tile"><b>–</b></div>`;
+      return `<div class="date-tile"><small>${d.toLocaleString("en", { month: "short" })}</small><b>${d.getDate()}</b></div>`;
+    }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", finance: "Finance", tasks: "Tasks", polls: "Polls", news: "News", admin: "Super Admin" };
+
     function adminControls(type, key, allowDelete = true) {
       if (!isSuperAdmin()) return "";
       const editBtn = `<button class="btn-sm btn-edit" onclick="openEditModal('${type}', '${escapeHtml(key)}')">Edit</button>`;
@@ -1027,6 +968,50 @@
       if (!confirm("Delete this item permanently?")) return;
       db.ref(path).remove();
     }
+
+
+    /* ---------- Installable app (PWA) ---------- */
+    let deferredInstall = null;
+    const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    function showInstallButtons(show) {
+      document.querySelectorAll("[data-install]").forEach(b => b.classList.toggle("hidden", !show));
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstall = e;
+      if (!isStandalone()) showInstallButtons(true);
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstall = null;
+      showInstallButtons(false);
+      toast("Our Family installed");
+    });
+    async function installApp() {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        try { await deferredInstall.userChoice; } catch (_) {}
+        deferredInstall = null;
+        showInstallButtons(false);
+        closeMore();
+      } else if (isIOS) {
+        closeMore();
+        toast("Tap the Share button, then “Add to Home Screen”");
+      }
+    }
+    if (isIOS && !isStandalone()) showInstallButtons(true);
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+
+    // Open "add" panels by default on wide screens
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.matchMedia("(min-width: 900px)").matches) {
+        document.querySelectorAll("details.add-card").forEach(d => d.open = true);
+      }
+    });
 
     /* Login Page Existing Users Directory + Request Sign-Up */
     function switchAuthMode(mode) {
@@ -1085,8 +1070,8 @@
         const selectedCls = currentTyped === uname ? "selected" : "";
         const roleTag = u.role === "super_admin" ? " · Super Admin" : "";
         return `<button type="button" class="login-user-chip ${selectedCls}" data-username="${escapeHtml(uname)}" onclick="selectLoginUser('${escapeHtml(uname)}')">
-          <strong>${escapeHtml(u.name || uname)}</strong>
-          <span>@${escapeHtml(uname)}${roleTag}</span>
+          ${avatarHtml(u.name || uname, "sm")}
+          <span class="chip-text"><strong>${escapeHtml(u.name || uname)}</strong><span class="chip-sub">@${escapeHtml(uname)}${roleTag}</span></span>
         </button>`;
       }).join("");
     }
@@ -1219,7 +1204,7 @@
     /* App Entry & Session */
     function enterApp(user) {
       currentUser = user;
-      sessionStorage.setItem("our_family_user", JSON.stringify({
+      localStorage.setItem("our_family_user", JSON.stringify({
         id: user.id,
         name: user.name,
         username: user.username,
@@ -1228,17 +1213,22 @@
 
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
-      syncInstallBanners();
 
       const admin = isSuperAdmin(user);
-      document.getElementById("welcomeHeading").textContent = `Welcome, ${user.name}`;
+      document.getElementById("welcomeHeading").textContent = `Hello, ${(user.name || "").split(" ")[0]}`;
+      document.getElementById("homeDate").textContent = new Date().toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric" });
       document.getElementById("sidebarUserName").textContent = user.name;
+      document.getElementById("moreUserName").textContent = user.name;
+      document.getElementById("sidebarAvatar").innerHTML = avatarHtml(user.name);
+      document.getElementById("moreAvatar").innerHTML = avatarHtml(user.name, "lg");
+      document.getElementById("topAvatar").innerHTML = avatarHtml(user.name, "sm");
+      document.getElementById("mobileNav").classList.remove("hidden");
       const roleEl = document.getElementById("sidebarUserRole");
       roleEl.textContent = admin ? "Super Admin" : "Family Member";
       roleEl.className = admin ? "badge admin" : "badge";
 
       const mobileBadge = document.getElementById("mobileUserBadge");
-      mobileBadge.textContent = `${user.name} · ${admin ? "Super Admin" : "Member"}`;
+      mobileBadge.textContent = admin ? "Super Admin" : "Family Member";
       mobileBadge.className = admin ? "badge admin" : "badge";
 
       document.getElementById("adminNavDesktop").classList.toggle("hidden", !admin);
@@ -1284,7 +1274,7 @@
     }
 
     function signOut() {
-      sessionStorage.removeItem("our_family_user");
+      localStorage.removeItem("our_family_user");
       currentUser = null;
       location.reload();
     }
@@ -1306,8 +1296,7 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      syncInstallBanners();
-      const saved = sessionStorage.getItem("our_family_user");
+      const saved = localStorage.getItem("our_family_user");
       if (saved) {
         try {
           enterApp(JSON.parse(saved));
@@ -1317,10 +1306,17 @@
 
     function switchTab(tab) {
       document.querySelectorAll("#desktopNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      document.querySelectorAll("#mobileNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll("#mobileNav button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll("#moreList button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      const primary = ["home", "tree", "events", "tasks"].includes(tab);
+      document.getElementById("moreBtn").classList.toggle("active", !primary);
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
-      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("topTitle").textContent = TAB_TITLES[tab] || "Our Family";
+      closeMore();
+      window.scrollTo({ top: 0 });
     }
+    function openMore() { document.getElementById("moreSheet").classList.remove("hidden"); }
+    function closeMore() { document.getElementById("moreSheet").classList.add("hidden"); }
 
     function formatUserOptionLabel(u) {
       const g = u.gender === "male" ? "M" : u.gender === "female" ? "F" : "";
@@ -1467,6 +1463,7 @@
       });
 
       statusEl.textContent = "Family branch saved and linked across generations.";
+      toast("Family branch saved");
       document.getElementById("branchTitle").value = "";
       document.getElementById("fatherSelect").value = "";
       document.getElementById("motherSelect").value = "";
@@ -1810,6 +1807,8 @@
       if (badgeHeader) {
         badgeHeader.textContent = `${count} Pending`;
       }
+      const moreDot = document.getElementById("moreDot");
+      if (moreDot) moreDot.classList.toggle("hidden", !(isSuperAdmin() && count > 0));
       if (homeBanner) {
         const showBanner = isSuperAdmin() && count > 0;
         homeBanner.classList.toggle("hidden", !showBanner);
@@ -1850,16 +1849,18 @@
       const adminList = document.getElementById("usersList");
       if (!isSuperAdmin() || !adminList) return;
 
-      let adminHtml = "<h3>Registered Family Members &amp; Ancestors</h3>";
+      let adminHtml = "<h3 style=\"margin-bottom:6px\">Family Members &amp; Ancestors</h3>";
       Object.entries(usersMap).forEach(([key, u]) => {
         const isSelf = currentUser && key === currentUser.id;
         const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "Unspecified";
         adminHtml += `<div class="list-item">
-          <div>
-            <strong>${escapeHtml(u.name || "")}</strong>
-            <span class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</span>
-            <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>
-            ${u.status === "deceased" ? `<span class="badge slate">Passed Away</span>` : ""}
+          <div class="li-main">
+            ${avatarHtml(u.name)}
+            <div class="li-text">
+              <strong>${escapeHtml(u.name || "")}</strong>
+              <div class="item-meta">@${escapeHtml(u.username || "")} · ${gLabel}${u.birthday ? " · Born " + escapeHtml(u.birthday) : ""}</div>
+              <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge ${u.role === "super_admin" ? "admin" : ""}">${escapeHtml(u.role || "member")}</span>${u.status === "deceased" ? `<span class="badge slate">Passed Away</span>` : ""}</div>
+            </div>
           </div>
           ${adminControls("users", key, !isSelf)}
         </div>`;
@@ -1952,7 +1953,7 @@
         }
 
         return `<div class="person-chip ${chipCls}">
-          <span class="item-meta"><strong>${escapeHtml(roleLabel)}</strong></span>
+          <span class="item-meta" style="margin:0"><strong>${escapeHtml(roleLabel)}</strong></span>
           <strong>${escapeHtml(u.name)}</strong>
           ${dobStr ? `<span class="item-meta">${escapeHtml(dobStr)}</span>` : ""}
           ${spouse ? `<div class="spouse-tag">Spouse: ${escapeHtml(spouse.name)}</div>` : ""}
@@ -2004,7 +2005,7 @@
       if (!el) return;
       const entries = Object.entries(treeData);
       if (!entries.length) {
-        el.innerHTML = `<p class="muted">No family branches created yet. Start with Father and Mother above, then add their Children in birth order.</p>`;
+        el.innerHTML = `<p class="empty">No family branches created yet. Start with Father and Mother above, then add their Children in birth order.</p>`;
         return;
       }
 
@@ -2112,15 +2113,18 @@
         .sort((a, b) => (a[1].date || "").localeCompare(b[1].date || ""));
 
       if (!entries.length) {
-        el.innerHTML = `<p class="muted">${selectedCalDate ? "No events on this date." : "No events scheduled yet."}</p>`;
+        el.innerHTML = `<p class="empty">${selectedCalDate ? "No events on this date." : "No events scheduled yet."}</p>`;
         return;
       }
 
       el.innerHTML = entries.map(([key, v]) => `
         <div class="list-item">
-          <div>
-            <strong>${escapeHtml(v.title || "")}</strong>
-            <div class="item-meta">Date: ${escapeHtml(v.date || "")}${v.notes ? " · " + escapeHtml(v.notes) : ""}</div>
+          <div class="li-main">
+            ${dateTile(v.date)}
+            <div class="li-text">
+              <strong>${escapeHtml(v.title || "")}</strong>
+              <div class="item-meta">${escapeHtml(v.date || "")}${v.notes ? " · " + escapeHtml(v.notes) : ""}</div>
+            </div>
           </div>
           ${adminControls("events", key)}
         </div>
@@ -2134,32 +2138,30 @@
       document.getElementById("homeEventsCount").textContent = sortedEvents.length;
       document.getElementById("homeEventsPreview").innerHTML = sortedEvents.slice(0, 4).map(ev => `
         <div class="list-item">
-          <div><strong>${escapeHtml(ev.title || "")}</strong><div class="item-meta">${escapeHtml(ev.date || "")}${ev.notes ? " · " + escapeHtml(ev.notes) : ""}</div></div>
+          <div class="li-main">${dateTile(ev.date)}<div class="li-text"><strong>${escapeHtml(ev.title || "")}</strong><div class="item-meta">${escapeHtml(ev.notes || ev.date || "")}</div></div></div>
         </div>
-      `).join("") || `<p class="muted">No upcoming events.</p>`;
+      `).join("") || `<p class="empty">No upcoming events.</p>`;
 
       const openTasks = Object.entries(tasksData).filter(([, t]) => !t.done);
       document.getElementById("homeTasksCount").textContent = openTasks.length;
       document.getElementById("homeTasksPreview").innerHTML = openTasks.slice(0, 4).map(([key, t]) => `
         <div class="list-item">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-            <input type="checkbox" style="width:auto" onchange="toggleTask('${escapeHtml(key)}', false)" />
-            <span>${escapeHtml(t.title || "")}</span>
-            <span class="badge">${escapeHtml(t.assignee || "Everyone")}</span>
+          <label class="task-row">
+            <input type="checkbox" onchange="toggleTask('${escapeHtml(key)}', false)" />
+            <span class="li-text"><span class="t-title">${escapeHtml(t.title || "")}</span><span class="item-meta" style="display:block">${escapeHtml(t.assignee || "Everyone")}</span></span>
           </label>
         </div>
-      `).join("") || `<p class="muted">All tasks completed.</p>`;
+      `).join("") || `<p class="empty">All tasks completed.</p>`;
 
       const newsEntries = Object.values(newsData).reverse();
       document.getElementById("homeNewsPreview").innerHTML = newsEntries.slice(0, 3).map(n => `
         <div class="list-item">
-          <div>
-            <strong>${escapeHtml(n.title || "")}</strong>
-            <div>${escapeHtml(n.body || "")}</div>
-            <div class="item-meta">By ${escapeHtml(n.author || "")}</div>
+          <div class="li-main" style="align-items:flex-start">
+            ${avatarHtml(n.author, "sm")}
+            <div class="li-text"><strong>${escapeHtml(n.title || "")}</strong><div class="news-body">${escapeHtml(n.body || "")}</div><div class="item-meta">${escapeHtml(n.author || "")}</div></div>
           </div>
         </div>
-      `).join("") || `<p class="muted">No family news posted yet.</p>`;
+      `).join("") || `<p class="empty">No family news posted yet.</p>`;
     }
 
     function bindAppListeners() {
@@ -2188,13 +2190,13 @@
         Object.entries(financeData).reverse().forEach(([key, v]) => {
           const amt = Number(v.amount) || 0;
           if (v.type === "income") income += amt; else expense += amt;
+          const isInc = v.type === "income";
           html += `<div class="list-item">
-            <div>
-              <span class="badge ${v.type === "income" ? "income" : "expense"}">${escapeHtml(v.type || "")}</span>
-              <strong>${escapeHtml(v.category || "")}</strong>
-              <span style="margin-left:8px;font-weight:700">${v.type === "income" ? "+" : "-"}${amt.toFixed(2)}</span>
-              <div class="item-meta">Recorded by ${escapeHtml(v.addedBy || "")}</div>
+            <div class="li-main">
+              <div class="tx-ic ${isInc ? "income" : "expense"}"><svg class="ic"><use href="#i-${isInc ? "arrow-down" : "arrow-up"}"/></svg></div>
+              <div class="li-text"><strong>${escapeHtml(v.category || "")}</strong><div class="item-meta">${escapeHtml(v.addedBy || "")}</div></div>
             </div>
+            <span class="tx-amt ${isInc ? "income" : "expense"}">${isInc ? "+" : "−"}${amt.toFixed(2)}</span>
             ${adminControls("finance", key)}
           </div>`;
         });
@@ -2204,7 +2206,7 @@
         document.getElementById("statExpense").textContent = expense.toFixed(2);
         document.getElementById("statBalance").textContent = net;
         document.getElementById("homeBalance").textContent = net;
-        el.innerHTML = html || `<p class="muted">No finance records yet.</p>`;
+        el.innerHTML = html || `<p class="empty">No finance records yet.</p>`;
       });
 
       db.ref("tasks").on("value", snap => {
@@ -2213,14 +2215,13 @@
         const entries = Object.entries(tasksData);
         el.innerHTML = entries.map(([key, v]) => `
           <div class="list-item">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
-              <input type="checkbox" style="width:auto" ${v.done ? "checked" : ""} onchange="toggleTask('${escapeHtml(key)}', ${!!v.done})" />
-              <span style="${v.done ? "text-decoration:line-through;color:var(--muted)" : "font-weight:600"}">${escapeHtml(v.title || "")}</span>
-              <span class="badge">${escapeHtml(v.assignee || "Everyone")}</span>
+            <label class="task-row">
+              <input type="checkbox" ${v.done ? "checked" : ""} onchange="toggleTask('${escapeHtml(key)}', ${!!v.done})" />
+              <span class="li-text"><span class="t-title ${v.done ? "done" : ""}">${escapeHtml(v.title || "")}</span><span class="item-meta" style="display:block">${escapeHtml(v.assignee || "Everyone")}</span></span>
             </label>
             ${adminControls("tasks", key)}
           </div>
-        `).join("") || `<p class="muted">No tasks yet.</p>`;
+        `).join("") || `<p class="empty">No tasks yet.</p>`;
         renderHomeDashboard();
       });
 
@@ -2229,17 +2230,21 @@
         const el = document.getElementById("pollsList");
         const entries = Object.entries(pollsData);
         el.innerHTML = entries.map(([key, p]) => {
-          const optsHtml = Object.entries(p.options || {})
-            .map(([k, o]) => `<button class="btn-sm" onclick="votePoll('${escapeHtml(key)}', '${escapeHtml(k)}')">${escapeHtml(o.label)} (${o.votes || 0})</button>`)
-            .join(" ");
+          const pollOpts = Object.entries(p.options || {});
+          const totalVotes = pollOpts.reduce((s, [, o]) => s + (o.votes || 0), 0);
+          const optsHtml = pollOpts.map(([k, o]) => {
+            const v = o.votes || 0;
+            const pct = totalVotes ? Math.round(v * 100 / totalVotes) : 0;
+            return `<button type="button" class="poll-opt" onclick="votePoll('${escapeHtml(key)}', '${escapeHtml(k)}')"><span class="poll-bar" style="width:${pct}%"></span><span class="poll-label">${escapeHtml(o.label)}</span><span class="poll-pct">${pct}% · ${v}</span></button>`;
+          }).join("");
           return `<div class="list-item">
             <div style="width:100%">
               <strong>${escapeHtml(p.question || "")}</strong>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${optsHtml}</div>
+              <div class="poll-opts">${optsHtml}</div>
             </div>
             ${adminControls("polls", key)}
           </div>`;
-        }).join("") || `<p class="muted">No polls created yet.</p>`;
+        }).join("") || `<p class="empty">No polls created yet.</p>`;
       });
 
       db.ref("news").on("value", snap => {
@@ -2248,14 +2253,13 @@
         const entries = Object.entries(newsData).reverse();
         el.innerHTML = entries.map(([key, n]) => `
           <div class="list-item">
-            <div>
-              <strong>${escapeHtml(n.title || "")}</strong>
-              <div style="margin-top:4px">${escapeHtml(n.body || "")}</div>
-              <div class="item-meta">Posted by ${escapeHtml(n.author || "")}</div>
+            <div class="li-main" style="align-items:flex-start">
+              ${avatarHtml(n.author, "sm")}
+              <div class="li-text"><strong>${escapeHtml(n.title || "")}</strong><div class="news-body">${escapeHtml(n.body || "")}</div><div class="item-meta">Posted by ${escapeHtml(n.author || "")}</div></div>
             </div>
             ${adminControls("news", key)}
           </div>
-        `).join("") || `<p class="muted">No family news yet.</p>`;
+        `).join("") || `<p class="empty">No family news yet.</p>`;
         renderHomeDashboard();
       });
     }
