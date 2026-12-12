@@ -19,12 +19,12 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141a30" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Our Family" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
 
   <!-- App icons: browser tab, iOS / Android home screen -->
@@ -638,6 +638,13 @@
       /* the top bar already shows the page name: don't repeat it */
       .page-head { display: none; }
       .modal-card { max-height: calc(92dvh / var(--ui-zoom, 1)); }
+    }
+
+    /* ---------- Fixed header on phones, seamless with the status bar ---------- */
+    html { background: var(--bg); overscroll-behavior-y: none; }
+    @media (max-width: 899px) {
+      header.mobile-bar { position: fixed; top: 0; left: 0; right: 0; border-bottom: 0; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .content-area { padding-top: var(--header-h, calc(58px + var(--safe-top))); }
     }
   </style>
 </head>
@@ -1348,6 +1355,21 @@
     }
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (getThemePref() === "system") applyTheme("system"); });
     window.addEventListener("DOMContentLoaded", () => applyTheme(getThemePref()));
+
+    /* ---------- Fixed header height (so page content starts right under it) ---------- */
+    function syncHeaderHeight() {
+      const h = document.querySelector("header.mobile-bar");
+      if (!h) return;
+      const v = h.offsetHeight;
+      if (v) document.documentElement.style.setProperty("--header-h", v + "px");
+    }
+    window.addEventListener("resize", syncHeaderHeight);
+    window.addEventListener("orientationchange", () => setTimeout(syncHeaderHeight, 200));
+    window.addEventListener("DOMContentLoaded", () => {
+      syncHeaderHeight();
+      const h = document.querySelector("header.mobile-bar");
+      if (h && window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(h);
+    });
 
     /* ---------- App size ---------- */
     const UI_SCALE_KEY = "our_family_ui_scale";
@@ -3375,7 +3397,7 @@
     /* ================= Push notifications (Cloudflare Worker) ================= */
     // 1) Deploy the Worker in /worker, then put its address here:
     const PUSH_API = "https://our-family.sa-noo12247.workers.dev";
-    const VAPID_PUBLIC_KEY = "BPzmYZ4OouMjLMcxnnoi-LegUHMxpOj7DFAHen8mJaLN7kfsmJ2TaqprZ2k1n5Igbntm8v-QFPV3z_2111uga7k";
+    const VAPID_PUBLIC_KEY = "PASTE_YOUR_PUBLIC_KEY_HERE";
     const NOTIF_SNOOZE_KEY = "our_family_notif_snooze";
 
     function pushConfigured() { return !/YOUR-SUBDOMAIN/.test(PUSH_API) && !!VAPID_PUBLIC_KEY; }
@@ -3473,11 +3495,20 @@
       refreshNotifUi();
     }
     async function sendTestNotification() {
+      let r;
       try {
-        const r = await fetch(PUSH_API + "/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: currentUser.id }) });
-        const j = await r.json();
-        toast(j.sent ? "Test sent. It should arrive in a moment." : "No registered device found. Turn notifications off and on again.");
-      } catch (_) { toast("Couldn’t reach the notification service"); }
+        r = await fetch(PUSH_API + "/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: currentUser.id }) });
+      } catch (e) {
+        console.warn("test: request failed", e);
+        toast("The notification service didn’t answer. If the notification arrived anyway, it’s working.");
+        return;
+      }
+      let j = null;
+      try { j = await r.json(); } catch (_) {}
+      if (!r.ok) { console.warn("test: HTTP", r.status, j); toast("Notification service error (" + r.status + (j && j.error ? ": " + j.error : "") + ")"); return; }
+      if (j && j.sent) toast("Test sent. It should arrive in a moment.");
+      else if (j && j.errors && j.errors.length) toast("Couldn’t deliver: " + j.errors[0]);
+      else toast("No registered device found. Turn notifications off and on again.");
     }
 
     /* Pop-up that asks people to enable notifications (and explains what to do if they're blocked) */
