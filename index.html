@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Our Family</title>
   <meta name="application-name" content="Our Family" />
-  <meta name="description" content="Our Family — family tree, calendar, tasks, polls and news in one place." />
+  <meta name="description" content="Our Family — family tree, events, tasks, polls and news in one place." />
 
   <!-- Installable web app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -81,11 +81,11 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { -webkit-text-size-adjust: 100%; touch-action: pan-x pan-y; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
       font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; touch-action: pan-x pan-y;
+      -webkit-font-smoothing: antialiased; overscroll-behavior-y: none;
     }
     h1, h2, h3, p { margin: 0; }
     .hidden { display: none !important; }
@@ -313,12 +313,6 @@
     .date-tile { width: 48px; height: 52px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1; }
     .date-tile small { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
     .date-tile b { font-size: 20px; font-weight: 850; margin-top: 3px; }
-    .tx-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
-    .tx-ic.income { background: var(--success-soft); color: var(--success); }
-    .tx-ic.expense { background: var(--danger-soft); color: var(--danger); }
-    .tx-amt { font-weight: 800; font-size: 15px; white-space: nowrap; }
-    .tx-amt.income { color: var(--success); }
-    .tx-amt.expense { color: var(--danger); }
     .task-row { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; flex: 1; }
     .task-row .t-title { font-weight: 650; overflow-wrap: anywhere; }
     .task-row .t-title.done { text-decoration: line-through; color: var(--muted); font-weight: 500; }
@@ -416,100 +410,107 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 380px) { .user-chips-grid { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-    /* ================= v2 additions ================= */
-    :root { --tree-line: #2fa37c; }
-    @media (prefers-color-scheme: dark) { :root { --tree-line: #3fb08a; } }
+    /* ---------- Fixed screen: no pinch / double-tap zoom ---------- */
+    html, body { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; }
+    input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
+    .tree-scroll { touch-action: pan-x pan-y; }
 
-    .avatar.xl { width: 84px; height: 84px; font-size: 28px; }
-    .badge.ok { background: var(--success-soft); color: var(--success); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber); }
-    .badge.bad { background: var(--danger-soft); color: var(--danger); }
+    :root { --line: #b7c0d8; }
+    @media (prefers-color-scheme: dark) { :root { --line: #3a4676; } }
+
     .segmented.three { grid-template-columns: repeat(3, 1fr); }
-    .segmented.three button { padding: 10px 4px; font-size: 13px; }
+    .badge.ok { background: var(--success-soft); color: var(--success); }
+    .badge.no { background: var(--danger-soft); color: var(--danger); }
+    .badge.wait { background: var(--amber-soft); color: var(--amber); }
+    .avatar.xl { width: 84px; height: 84px; font-size: 30px; }
 
-    /* ---------- Family tree (a real tree) ---------- */
-    .tree-scroll {
-      overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
-      border-radius: 18px; border: 1px solid var(--border); background:
-        radial-gradient(70% 60% at 50% 0%, rgba(16,185,129,.10), transparent 70%), var(--surface-alt);
-    }
-    .ftree { display: inline-block; min-width: 100%; text-align: center; padding: 22px 18px 26px; }
-    .ftree ul { list-style: none; margin: 0; padding: 26px 0 0; display: flex; justify-content: center; position: relative; }
-    .ftree > ul { padding-top: 0; gap: 44px; align-items: flex-start; }
-    .ftree li { list-style: none; position: relative; padding: 26px 8px 0; display: flex; flex-direction: column; align-items: center; }
-    .ftree > ul > li { padding: 0; }
-    .ftree ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 26px; border-left: 2px solid var(--tree-line); }
-    .ftree li::before, .ftree li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 26px; border-top: 2px solid var(--tree-line); }
-    .ftree li::after { right: auto; left: 50%; border-left: 2px solid var(--tree-line); }
-    .ftree > ul > li::before, .ftree > ul > li::after { display: none; }
+    /* ---------- Visual family tree ---------- */
+    .tree-card { padding: 8px 4px; }
+    .tree-card .card-header { padding: 12px 16px 0; }
+    .tree-scroll { overflow: auto; -webkit-overflow-scrolling: touch; padding: 6px 0 4px; cursor: grab; }
+    .ftree { width: max-content; min-width: 100%; display: flex; justify-content: center; padding: 14px 18px 22px; }
+    .ftree ul { display: flex; justify-content: center; align-items: flex-start; margin: 0; padding: 24px 0 0; list-style: none; position: relative; }
+    .ftree ul.root { padding-top: 0; gap: 56px; }
+    .ftree li { position: relative; padding: 24px 9px 0; display: flex; flex-direction: column; align-items: center; }
+    .ftree ul.root > li { padding: 0; }
+    .ftree li::before, .ftree li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 24px; border-top: 2px solid var(--line); }
+    .ftree li::after { right: auto; left: 50%; border-left: 2px solid var(--line); }
     .ftree li:only-child::before, .ftree li:only-child::after { display: none; }
     .ftree li:only-child { padding-top: 0; }
+    .ftree ul.root > li::before, .ftree ul.root > li::after { display: none; }
     .ftree li:first-child::before, .ftree li:last-child::after { border: 0 none; }
-    .ftree li:last-child::before { border-right: 2px solid var(--tree-line); border-radius: 0 12px 0 0; }
-    .ftree li:first-child::after { border-radius: 12px 0 0 0; }
-    .ftree > ul > li:first-child::after, .ftree > ul > li:last-child::before { display: none; }
-
-    .couple { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-    .couple-join { position: relative; width: 36px; align-self: center; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--pink); }
-    .couple-join::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--pink); opacity: .4; }
-    .couple-join svg { position: relative; background: var(--surface-alt); border-radius: 50%; padding: 2px; width: 22px; height: 22px; }
-
-    .pn {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 12px 9px;
-      width: 124px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-      box-shadow: var(--shadow-sm); transition: transform .12s, border-color .15s, box-shadow .15s;
+    .ftree li:last-child::before { border-right: 2px solid var(--line); border-radius: 0 14px 0 0; }
+    .ftree li:first-child::after { border-radius: 14px 0 0 0; }
+    .ftree .tnode { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .ftree .tnode > ul::before { content: ""; position: absolute; top: 0; left: 50%; border-left: 2px solid var(--line); height: 24px; }
+    .tnode-title { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .hh { display: flex; align-items: center; justify-content: center; }
+    .tp-link { color: var(--pink); display: grid; place-items: center; width: 24px; flex-shrink: 0; }
+    .tp-link .ic { width: 14px; height: 14px; }
+    button.tp {
+      display: flex; align-items: center; gap: 9px; text-align: left; width: 168px; min-height: 0; padding: 9px 11px;
+      border-radius: 18px; background: var(--surface); border: 2px solid var(--border); box-shadow: var(--shadow-sm);
     }
-    .pn:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .pn:active { transform: scale(.97); }
-    .pn.male { border-top: 4px solid var(--primary); }
-    .pn.female { border-top: 4px solid var(--pink); }
-    .pn.me { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-sm); }
-    .pn.focus { animation: pnPulse 1.4s ease 2; }
-    @keyframes pnPulse { 50% { box-shadow: 0 0 0 7px var(--primary-soft), var(--shadow-sm); } }
-    .pn.deceased { opacity: .78; }
-    .pn.linked { border-style: dashed; }
-    .pn b { font-size: 13px; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
-    .pn small { font-size: 11px; color: var(--muted); line-height: 1.3; }
-    .pn .note { color: var(--teal); font-weight: 650; }
-    .unlinked { margin-top: 16px; }
-    .unlinked-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.tp.m { border-color: rgba(59,109,240,.45); }
+    button.tp.f { border-color: rgba(236,72,153,.5); }
+    button.tp.me { background: var(--primary-soft); box-shadow: 0 0 0 4px var(--primary-soft); }
+    button.tp.dead { opacity: .75; }
+    button.tp.dead .avatar { filter: grayscale(1); }
+    button.tp:hover { transform: translateY(-2px); }
+    .tp-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .tp-text strong { font-size: 13.5px; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tp-cap { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tp-sub { font-size: 11.5px; color: var(--muted); }
 
     /* ---------- Profile ---------- */
-    .profile-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .profile-top h1 { font-size: 26px; font-weight: 850; letter-spacing: -.03em; line-height: 1.15; }
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
-    .fact { background: var(--surface-alt); border-radius: 14px; padding: 10px 12px; min-width: 0; }
-    .fact small { display: block; font-size: 11px; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
-    .fact span { overflow-wrap: anywhere; font-size: 14.5px; }
-    .rel-row { cursor: pointer; }
-    .rel-row:hover .li-text strong { color: var(--primary); }
+    .profile-hero { text-align: center; padding: 26px 18px 20px; position: relative; }
+    .profile-hero .avatar { margin: 0 auto 12px; box-shadow: 0 10px 24px rgba(59,109,240,.25); }
+    .profile-hero h1 { font-size: 26px; font-weight: 850; letter-spacing: -.03em; }
+    .profile-hero .badges { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .profile-back { position: absolute; left: 12px; top: 12px; }
+    .kv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .kv { background: var(--surface-alt); border-radius: 14px; padding: 10px 6px; }
+    .kv small { display: block; font-size: 11px; font-weight: 750; color: var(--muted); letter-spacing: .03em; }
+    .kv b { font-size: 14px; font-weight: 750; }
+    .fam-h { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 4px; }
+    .fam-h:first-of-type { margin-top: 0; }
+    button.fam-row { width: 100%; justify-content: flex-start; text-align: left; border: none; background: transparent; border-radius: 14px; padding: 9px 8px; min-height: 0; gap: 12px; }
+    button.fam-row:hover { background: var(--surface-alt); }
+    .task-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .task-sum div { background: var(--surface-alt); border-radius: 14px; padding: 12px 6px; text-align: center; }
+    .task-sum b { display: block; font-size: 22px; font-weight: 850; }
+    .task-sum small { font-size: 11.5px; color: var(--muted); font-weight: 700; }
 
-    /* ---------- Tasks ---------- */
-    .list-item.task-item { flex-wrap: wrap; }
-    .list-item.task-item > .li-main, .list-item.task-item > .li-text { flex: 1 1 100%; min-width: 0; }
-    .task-actions { margin-left: auto; }
-    .task-item .li-text strong { overflow-wrap: anywhere; word-break: normal; }
-    .reason-note { margin-top: 6px; font-size: 13px; color: var(--muted); background: var(--surface-alt); border-radius: 10px; padding: 6px 10px; overflow-wrap: anywhere; }
-    .t-title.done { text-decoration: line-through; color: var(--muted); }
-    .t-title.rejected { color: var(--muted); }
-
-    /* ---------- Event requests ---------- */
-    .invite-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-    .invite-chip {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1.5px solid var(--border);
-      border-radius: 999px; background: var(--surface-alt); cursor: pointer; font-size: 14px; font-weight: 650;
+    /* ---------- Tasks & events (rows) ---------- */
+    .row-card { border-top: 1px solid var(--border); padding: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .row-card:first-child { border-top: none; padding-top: 2px; }
+    .row-card:last-child { padding-bottom: 2px; }
+    .row-top { display: flex; align-items: flex-start; gap: 12px; }
+    .row-top .li-text { flex: 1; }
+    .task-ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; }
+    .task-ic.pending { background: var(--amber-soft); color: var(--amber); }
+    .task-ic.completed { background: var(--success-soft); color: var(--success); }
+    .task-ic.rejected { background: var(--danger-soft); color: var(--danger); }
+    .li-text strong.done { text-decoration: line-through; color: var(--muted); font-weight: 600; }
+    .reason-box { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 9px 12px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+    .reason-box.small { font-size: 12.5px; padding: 6px 10px; }
+    .rsvp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rsvp-list { margin-top: 4px; }
+    .rsvp-list summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--primary); list-style: none; }
+    .rsvp-list summary::-webkit-details-marker { display: none; }
+    .rsvp-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; }
+    #reasonModal { z-index: 90; }
+    #reasonConfirm { background: var(--danger); color: #fff; border-color: transparent; }
+    .quick-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .quick-row:first-child { border-top: none; padding-top: 0; }
+    .quick-row .li-main { flex: 1 1 180px; }
+    @media (max-width: 899px) {
+      button.tp { width: 140px; padding: 8px 9px; gap: 7px; }
+      button.tp .avatar { width: 28px; height: 28px; font-size: 11px; }
+      .ftree ul.root { gap: 36px; }
     }
-    .invite-chip:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
-    .invite-chip input { width: 20px !important; height: 20px; border-radius: 7px; }
-    .list-item.ev-item { flex-direction: column; align-items: stretch; gap: 10px; }
-    .ev-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .ev-mine { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface-alt); border-radius: 14px; padding: 10px 12px; }
-    details.rsvp summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .rsvp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 7px 0; font-size: 14px; }
-    .rsvp-row .item-meta { flex-basis: 100%; margin: 0 0 0 36px; }
-    .invite-tools { display: flex; gap: 6px; margin-left: auto; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -525,6 +526,7 @@
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V19a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
       <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5.5" cy="19" r="2.6"/><circle cx="18.5" cy="19" r="2.6"/><path d="M12 7.6V12m0 0H5.5v4.4M12 12h6.5v4.4"/></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18v3"/><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19 8H5.5A2.5 2.5 0 0 1 3 7.5z"/><circle cx="16.5" cy="14" r="1.1" fill="currentColor"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12.2 2.8 2.8L16 9.5"/></symbol>
       <symbol id="i-poll" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
       <symbol id="i-news" viewBox="0 0 24 24"><path d="M3 11v2.2a1 1 0 0 0 1 1h2.2L12 18.5V5.8L6.2 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.7a4.8 4.8 0 0 1 0 6.6M18.4 6a8.8 8.8 0 0 1 0 12"/></symbol>
@@ -536,9 +538,14 @@
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
-      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 4.9a3.3 3.3 0 0 1 0 6.2M18.5 14.3A6.2 6.2 0 0 1 21.3 20"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
     </defs>
   </svg>
 
@@ -636,11 +643,11 @@
         <nav class="nav-list" id="desktopNav">
           <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
           <button class="nav-btn" data-tab="tree" onclick="switchTab('tree')"><svg class="ic"><use href="#i-tree"/></svg><span>Family Tree</span></button>
-          <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><svg class="ic"><use href="#i-calendar"/></svg><span>Calendar</span><span id="calBadgeDesktop" class="badge count hidden">0</span></button>
-          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><svg class="ic"><use href="#i-check"/></svg><span>Tasks</span><span id="taskBadgeDesktop" class="badge count hidden">0</span></button>
+          <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><svg class="ic"><use href="#i-calendar"/></svg><span>Calendar</span></button>
+          <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><svg class="ic"><use href="#i-check"/></svg><span>Tasks</span></button>
           <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
           <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
-          <button class="nav-btn" data-tab="profile" onclick="openMyProfile()"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
+          <button class="nav-btn" data-tab="profile" onclick="openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
           <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
             <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
             <span id="pendingBadgeDesktop" class="badge count hidden">0</span>
@@ -649,7 +656,7 @@
       </div>
       <div class="user-footer">
         <button class="nav-btn hidden" data-install onclick="installApp()"><svg class="ic"><use href="#i-download"/></svg><span>Install app</span></button>
-        <div class="user-pill" style="cursor:pointer" onclick="openMyProfile()">
+        <div class="user-pill">
           <span id="sidebarAvatar"></span>
           <div style="min-width:0">
             <strong id="sidebarUserName"></strong>
@@ -669,7 +676,7 @@
             <div class="logo-tile sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
             <h2 id="topTitle">Our Family</h2>
           </div>
-          <button class="avatar-btn" onclick="openMore()" aria-label="Menu"><span id="topAvatar"></span></button>
+          <button class="avatar-btn" onclick="openProfile(currentUser.id)" aria-label="My profile"><span id="topAvatar"></span></button>
         </div>
       </header>
 
@@ -679,7 +686,7 @@
           <div class="hero">
             <small id="homeDate"></small>
             <h1 id="welcomeHeading">Welcome Home</h1>
-            <p>Your family's tree, schedule, tasks and news — live in one place.</p>
+            <p>Your family's schedule, tasks, budget and news — live in one place.</p>
           </div>
 
           <div class="stats-row">
@@ -696,8 +703,8 @@
               <div id="homeTasksCount" class="stat-value">0</div>
             </div>
             <div class="stat-box">
-              <div class="stat-top"><div class="stat-ic green"><svg class="ic"><use href="#i-bell"/></svg></div><div class="stat-label">Invitations</div></div>
-              <div id="homeInvitesCount" class="stat-value">0</div>
+              <div class="stat-top"><div class="stat-ic green"><svg class="ic"><use href="#i-tick"/></svg></div><div class="stat-label">Need Your Reply</div></div>
+              <div id="homeReplyCount" class="stat-value">0</div>
             </div>
           </div>
 
@@ -709,12 +716,9 @@
             <button class="btn-sm btn-primary" onclick="switchTab('admin')">Review</button>
           </div>
 
-          <div id="homeInviteBanner" class="request-card hidden" style="margin-bottom:16px">
-            <div>
-              <strong>Family event invitations</strong>
-              <p id="homeInviteText" class="item-meta"></p>
-            </div>
-            <button class="btn-sm btn-primary" onclick="switchTab('events')">Respond</button>
+          <div id="homeReplyCard" class="card hidden">
+            <div class="card-header"><h2>Needs your reply</h2><button class="btn-sm" onclick="switchTab('events')">All events</button></div>
+            <div id="homeReplyList"></div>
           </div>
 
           <div class="grid-2">
@@ -738,51 +742,66 @@
         <section id="tab-tree" class="tab-panel hidden">
           <div class="page-head">
             <h1>Family Tree</h1>
-            <span class="badge purple">Tap anyone to open their profile</span>
           </div>
 
-
-          <div class="card">
-            <div class="card-header"><h2>Our Family Tree</h2><button class="btn-sm" onclick="centerTree(currentUser.id)"><svg class="ic sm"><use href="#i-user"/></svg>Find me</button></div>
-            <p class="muted" style="margin-bottom:12px">Parents at the top, children below · oldest on the left · swipe to look around.</p>
-            <div id="treeScroll" class="tree-scroll"><div id="treeVisual" class="ftree"></div></div>
-            <div id="treeUnlinked"></div>
+          <div class="segmented" id="treeSeg">
+            <button type="button" class="active" data-v="tree" onclick="setTreeView('tree')">Family Tree</button>
+            <button type="button" data-v="members" onclick="setTreeView('members')">Members</button>
           </div>
 
-          <div id="branchAdminCard" class="card hidden">
-            <div class="card-header"><h2>Manage branches</h2><span class="badge admin">Super Admin</span></div>
-            <div id="branchAdminList"></div>
-          </div>
-
-          <details class="card add-card">
-            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Create family branch<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
-            <div class="add-body">
-              <p class="muted">Pick a <strong>Father</strong> and <strong>Mother</strong>, then add their <strong>Children</strong> (auto-labeled Son/Daughter in birth order) and optional spouses. Multiple marriages connect siblings and half-siblings automatically.</p>
-              <div class="grid-form">
-                <div><label class="field-label" for="branchTitle">Branch label (optional)</label><input id="branchTitle" placeholder="e.g., First Marriage" /></div>
-                <div><label class="field-label" for="fatherSelect">Father</label><select id="fatherSelect"></select></div>
-                <div><label class="field-label" for="motherSelect">Mother</label><select id="motherSelect"></select></div>
-                <div>
-                  <label class="field-label" for="branchType">Family link type</label>
-                  <select id="branchType">
-                    <option value="primary">Primary Household</option>
-                    <option value="marriage_1">1st Marriage Branch</option>
-                    <option value="marriage_2">2nd Marriage Branch</option>
-                    <option value="extended">Extended / Sibling Family Branch</option>
-                  </select>
-                </div>
-              </div>
-              <div style="margin-top:16px">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
-                  <label class="field-label" style="margin:0">Children &amp; spouses</label>
-                  <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')"><svg class="ic sm"><use href="#i-plus"/></svg>Add child</button>
-                </div>
-                <div id="childBuilderContainer"></div>
-              </div>
-              <div class="add-actions"><button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button></div>
-              <div id="treeStatus" class="status-msg"></div>
+          <div id="treeView">
+            <div class="card tree-card">
+              <div class="card-header"><h2>Our Family</h2><span class="item-meta">Swipe to explore · tap a person</span></div>
+              <div id="treeVisual"></div>
             </div>
-          </details>
+
+            <details class="card add-card">
+              <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Add family branch<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+              <div class="add-body">
+                <p class="muted">Pick a <strong>Father</strong> and <strong>Mother</strong>, then add their <strong>Children</strong> (auto-ordered by birthday) and optional spouses. Parents with several marriages are joined into one tree automatically.</p>
+                <div class="grid-form">
+                  <div><label class="field-label" for="branchTitle">Branch label (optional)</label><input id="branchTitle" placeholder="e.g., First Marriage" /></div>
+                  <div><label class="field-label" for="fatherSelect">Father</label><select id="fatherSelect"></select></div>
+                  <div><label class="field-label" for="motherSelect">Mother</label><select id="motherSelect"></select></div>
+                  <div>
+                    <label class="field-label" for="branchType">Family link type</label>
+                    <select id="branchType">
+                      <option value="primary">Primary Household</option>
+                      <option value="marriage_1">1st Marriage Branch</option>
+                      <option value="marriage_2">2nd Marriage Branch</option>
+                      <option value="extended">Extended / Sibling Family Branch</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:16px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+                    <label class="field-label" style="margin:0">Children &amp; spouses</label>
+                    <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')"><svg class="ic sm"><use href="#i-plus"/></svg>Add child</button>
+                  </div>
+                  <div id="childBuilderContainer"></div>
+                </div>
+                <div class="add-actions"><button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button></div>
+                <div id="treeStatus" class="status-msg"></div>
+              </div>
+            </details>
+
+            <div id="manageBranchesCard" class="card hidden">
+              <div class="card-header"><h2>Manage branches</h2><span class="badge admin">Super Admin</span></div>
+              <div id="manageBranchesList"></div>
+            </div>
+          </div>
+
+          <div id="membersView" class="hidden">
+            <div class="card">
+              <input id="membersSearch" type="search" placeholder="Search family members" oninput="renderMembers()" style="margin-bottom:10px" />
+              <div id="membersList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="tab-profile" class="tab-panel hidden">
+          <div id="profileContent"></div>
         </section>
 
         <!-- EVENTS -->
@@ -792,23 +811,13 @@
           <details class="card add-card">
             <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Request a family event<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
             <div class="add-body">
-              <p class="muted">Everyone you invite gets a request and can <strong>accept</strong>, or <strong>decline with a reason</strong>. You can see every reply.</p>
+              <p class="muted">Everyone in the family will be asked to <strong>accept</strong> or <strong>decline</strong> (with a reason).</p>
               <div class="grid-form">
                 <div><label class="field-label" for="eventTitle">Title</label><input id="eventTitle" placeholder="Family dinner, Eid, birthday..." /></div>
                 <div><label class="field-label" for="eventDate">Date</label><input id="eventDate" type="date" /></div>
                 <div><label class="field-label" for="eventNotes">Location / notes</label><input id="eventNotes" placeholder="Location or details" /></div>
               </div>
-              <div style="margin-top:16px">
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                  <label class="field-label" style="margin:0">Invite</label>
-                  <div class="invite-tools">
-                    <button type="button" class="btn-sm" onclick="toggleAllInvitees(true)">All</button>
-                    <button type="button" class="btn-sm" onclick="toggleAllInvitees(false)">None</button>
-                  </div>
-                </div>
-                <div id="eventInvitees" class="invite-grid"></div>
-              </div>
-              <div class="add-actions"><button class="btn-primary" onclick="addEvent()">Send request</button></div>
+              <div class="add-actions"><button class="btn-primary" onclick="addEvent()">Send Event Request</button></div>
             </div>
           </details>
 
@@ -826,7 +835,7 @@
             </div>
             <div class="card">
               <div class="card-header">
-                <h2 id="eventsListTitle">All Scheduled Events</h2>
+                <h2 id="eventsListTitle">Family Events</h2>
                 <button id="clearDateFilterBtn" class="btn-sm hidden" onclick="clearDateFilter()">Show all</button>
               </div>
               <div id="eventsList"></div>
@@ -838,19 +847,19 @@
         <section id="tab-tasks" class="tab-panel hidden">
           <div class="page-head"><h1>Tasks</h1></div>
           <details class="card add-card">
-            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Assign a task<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Assign a task to someone<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
             <div class="add-body">
               <div class="grid-form">
                 <div><label class="field-label" for="taskTitle">Task</label><input id="taskTitle" placeholder="Buy groceries, clean living room..." /></div>
                 <div><label class="field-label" for="taskAssignee">Assign to</label><select id="taskAssignee"></select></div>
               </div>
-              <div class="add-actions"><button class="btn-primary" onclick="addTask()">Assign Task</button></div>
+              <div class="add-actions"><button class="btn-primary" onclick="addTask()">Add Task</button></div>
             </div>
           </details>
-          <div class="segmented three" id="taskFilters">
-            <button type="button" data-f="mine" class="active" onclick="setTaskFilter('mine')">My tasks</button>
-            <button type="button" data-f="assigned" onclick="setTaskFilter('assigned')">Assigned by me</button>
-            <button type="button" data-f="all" onclick="setTaskFilter('all')">Everyone</button>
+          <div class="segmented three" id="taskFilter">
+            <button type="button" class="active" data-f="mine" onclick="setTaskFilter('mine')">My Tasks</button>
+            <button type="button" data-f="assigned" onclick="setTaskFilter('assigned')">By me</button>
+            <button type="button" data-f="all" onclick="setTaskFilter('all')">All</button>
           </div>
           <div class="card"><div id="tasksList"></div></div>
         </section>
@@ -885,11 +894,6 @@
             </div>
           </details>
           <div class="card"><div id="newsList"></div></div>
-        </section>
-
-        <!-- PROFILE -->
-        <section id="tab-profile" class="tab-panel hidden">
-          <div id="profileView"></div>
         </section>
 
         <!-- ADMIN -->
@@ -935,8 +939,8 @@
   <nav class="bottom-nav hidden" id="mobileNav" aria-label="Main">
     <button class="active" data-tab="home" onclick="switchTab('home')"><span class="pill"><svg class="ic"><use href="#i-home"/></svg></span>Home</button>
     <button data-tab="tree" onclick="switchTab('tree')"><span class="pill"><svg class="ic"><use href="#i-tree"/></svg></span>Tree</button>
-    <button data-tab="events" onclick="switchTab('events')"><span class="pill"><svg class="ic"><use href="#i-calendar"/></svg><span id="calDot" class="dot-badge hidden"></span></span>Calendar</button>
-    <button data-tab="tasks" onclick="switchTab('tasks')"><span class="pill"><svg class="ic"><use href="#i-check"/></svg><span id="taskDot" class="dot-badge hidden"></span></span>Tasks</button>
+    <button data-tab="events" onclick="switchTab('events')"><span class="pill"><svg class="ic"><use href="#i-calendar"/></svg></span>Calendar</button>
+    <button data-tab="tasks" onclick="switchTab('tasks')"><span class="pill"><svg class="ic"><use href="#i-check"/></svg></span>Tasks</button>
     <button id="moreBtn" onclick="openMore()"><span class="pill"><svg class="ic"><use href="#i-more"/></svg><span id="moreDot" class="dot-badge hidden"></span></span>More</button>
   </nav>
 
@@ -944,7 +948,7 @@
   <div id="moreSheet" class="modal-backdrop hidden" onclick="if(event.target===this) closeMore()">
     <div class="modal-card">
       <div class="sheet-grab"></div>
-      <div class="more-user" style="cursor:pointer" onclick="openMyProfile()">
+      <div class="more-user">
         <span id="moreAvatar"></span>
         <div>
           <strong id="moreUserName"></strong>
@@ -952,7 +956,7 @@
         </div>
       </div>
       <div class="more-list" id="moreList">
-        <button class="nav-btn" data-tab="profile" onclick="openMyProfile()"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
+        <button class="nav-btn" onclick="closeMore();openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
         <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span></button>
         <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span></button>
         <button id="adminNavMobile" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
@@ -981,21 +985,17 @@
     </div>
   </div>
 
-  <!-- REASON MODAL (decline event / reject task) -->
-  <div id="reasonModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReasonModal()">
+  <!-- Reason modal (reject task / decline event) -->
+  <div id="reasonModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReason()">
     <div class="modal-card">
       <div class="sheet-grab"></div>
-      <div class="card-header">
-        <h2 id="reasonTitle">Reason</h2>
-        <button class="btn-sm" onclick="closeReasonModal()">Close</button>
-      </div>
-      <p id="reasonSub" class="muted"></p>
-      <label id="reasonLabel" class="field-label" for="reasonInput">Reason</label>
-      <textarea id="reasonInput" rows="3" maxlength="300" placeholder="Write a short reason"></textarea>
-      <div id="reasonError" class="error-msg"></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px">
-        <button onclick="closeReasonModal()">Cancel</button>
-        <button id="reasonSubmit" class="btn-danger" onclick="submitReason()">Confirm</button>
+      <div class="card-header"><h2 id="reasonTitle">Reason</h2></div>
+      <p id="reasonHint" class="muted"></p>
+      <textarea id="reasonText" rows="3" placeholder="Write your reason..."></textarea>
+      <div id="reasonErr" class="error-msg"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+        <button onclick="closeReason()">Cancel</button>
+        <button id="reasonConfirm" class="btn-danger" onclick="confirmReason()">Confirm</button>
       </div>
     </div>
   </div>
@@ -1025,13 +1025,10 @@
     let pollsData = {};
     let newsData = {};
     let appListenersBound = false;
-
-    let viewingProfileId = null;
-    let profileEditing = false;
     let taskFilter = "mine";
-    let treeFocusId = null;
-    let reasonCtx = null;
-    const inviteeUnchecked = new Set();
+    let profileViewId = null;
+    let currentTab = "home";
+    let prevTab = null;
 
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
@@ -1073,7 +1070,7 @@
       clearTimeout(toast._t);
       toast._t = setTimeout(() => t.classList.remove("show"), 3200);
     }
-    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "News", profile: "Profile", admin: "Super Admin" };
+    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "News", admin: "Super Admin", profile: "Profile" };
 
     function adminControls(type, key, allowDelete = true) {
       if (!isSuperAdmin()) return "";
@@ -1090,6 +1087,14 @@
       db.ref(path).remove();
     }
 
+
+    /* ---------- Fixed screen: block pinch / ctrl+wheel / keyboard zoom ---------- */
+    ["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+    document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    window.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+    window.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "0", "_"].includes(e.key)) e.preventDefault();
+    });
 
     /* ---------- Installable app (PWA) ---------- */
     let deferredInstall = null;
@@ -1123,20 +1128,10 @@
     }
     if (isIOS && !isStandalone()) showInstallButtons(true);
 
-    /* ---------- Fixed scale: no pinch, double-tap or Ctrl-zoom ---------- */
-    ["gesturestart", "gesturechange", "gestureend"].forEach(t =>
-      document.addEventListener(t, e => e.preventDefault(), { passive: false }));
-    document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
-    window.addEventListener("wheel", e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
-    window.addEventListener("keydown", e => {
-      if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "_", "0"].includes(e.key)) e.preventDefault();
-    });
-
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
     }
 
-    // Open "add" panels by default on wide screens
     window.addEventListener("DOMContentLoaded", () => {
       if (window.matchMedia("(min-width: 900px)").matches) {
         document.querySelectorAll("details.add-card").forEach(d => d.open = true);
@@ -1370,12 +1365,6 @@
       }
       renderSignUpRequests();
       renderUsersAdminList();
-      populateUserSelectors();
-      renderTree();
-      renderHomeDashboard();
-      renderTasks();
-      renderEventsList();
-      updateBadges();
     }
 
     async function signIn() {
@@ -1430,8 +1419,6 @@
         renderUsersAdminList();
         renderTasks();
         renderEventsList();
-        updateBadges();
-        refreshProfileIfVisible();
       }
     });
 
@@ -1445,25 +1432,17 @@
     });
 
     function switchTab(tab) {
+      currentTab = tab;
       document.querySelectorAll("#desktopNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#mobileNav button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#moreList button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      const primary = ["home", "tree", "events", "tasks"].includes(tab);
-      document.getElementById("moreBtn").classList.toggle("active", !primary);
+      document.getElementById("moreBtn").classList.toggle("active", ["polls", "news", "admin"].includes(tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
       document.getElementById("topTitle").textContent = TAB_TITLES[tab] || "Our Family";
+      if (tab === "tree") requestAnimationFrame(() => centerTree());
       closeMore();
       window.scrollTo({ top: 0 });
-      if (tab === "profile") renderProfile();
-      if (tab === "tree") {
-        const id = treeFocusId || (currentUser && currentUser.id);
-        treeFocusId = null;
-        requestAnimationFrame(() => centerTree(id));
-      }
     }
-    function openProfile(uid) { viewingProfileId = uid; profileEditing = false; switchTab("profile"); }
-    function openMyProfile() { openProfile(currentUser.id); }
-    function showInTree(uid) { treeFocusId = uid; switchTab("tree"); }
     function openMore() { document.getElementById("moreSheet").classList.remove("hidden"); }
     function closeMore() { document.getElementById("moreSheet").classList.add("hidden"); }
 
@@ -1530,11 +1509,10 @@
         .filter(([, u]) => u.status !== "deceased")
         .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
       const taskSel = document.getElementById("taskAssignee");
-      const prevAssignee = taskSel.value;
-      taskSel.innerHTML = entries.map(([id, u]) =>
-        `<option value="${escapeHtml(id)}">${escapeHtml(u.name)}${currentUser && id === currentUser.id ? " (me)" : ""}</option>`).join("");
-      if (prevAssignee) taskSel.value = prevAssignee;
-      renderInviteeChips();
+      const keepSel = taskSel.value;
+      taskSel.innerHTML = `<option value="everyone">Everyone</option>` +
+        entries.map(([id, u]) => `<option value="${escapeHtml(id)}">${escapeHtml(u.name)}</option>`).join("");
+      if (keepSel) taskSel.value = keepSel;
     }
 
     function normalizeBranchChildren(branch) {
@@ -1654,232 +1632,6 @@
       document.getElementById("newUserPassword").value = "";
       document.getElementById("newUserBirthday").value = "";
       document.getElementById("newUserStatus").value = "living";
-    }
-
-    /* ---------- Family event requests ---------- */
-    function addEvent() {
-      const title = document.getElementById("eventTitle").value.trim();
-      const date = document.getElementById("eventDate").value;
-      const notes = document.getElementById("eventNotes").value.trim();
-      if (!title || !date) { toast("Add a title and a date"); return; }
-      const invitees = {};
-      document.querySelectorAll("#eventInvitees input:checked").forEach(i => { invitees[i.value] = true; });
-      const n = Object.keys(invitees).length;
-      const payload = { title, date, notes, createdBy: currentUser.name, createdById: currentUser.id, ts: Date.now() };
-      if (n) payload.invitees = invitees;
-      db.ref("events").push(payload);
-      document.getElementById("eventTitle").value = "";
-      document.getElementById("eventNotes").value = "";
-      toast(n ? `Request sent to ${n} ${n === 1 ? "person" : "people"}` : "Event added to the calendar");
-    }
-
-    function renderInviteeChips() {
-      const el = document.getElementById("eventInvitees");
-      if (!el || !currentUser) return;
-      const entries = Object.entries(usersMap)
-        .filter(([id, u]) => u.status !== "deceased" && id !== currentUser.id)
-        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
-      el.innerHTML = entries.map(([id, u]) => `
-        <label class="invite-chip">
-          <input type="checkbox" value="${escapeHtml(id)}" ${inviteeUnchecked.has(id) ? "" : "checked"} onchange="onInviteeToggle(this)" />
-          ${avatarHtml(u.name, "xs")}<span>${escapeHtml(u.name)}</span>
-        </label>`).join("") || `<span class="item-meta">No other members yet.</span>`;
-    }
-    function onInviteeToggle(cb) { if (cb.checked) inviteeUnchecked.delete(cb.value); else inviteeUnchecked.add(cb.value); }
-    function toggleAllInvitees(on) {
-      document.querySelectorAll("#eventInvitees input").forEach(i => {
-        i.checked = on;
-        if (on) inviteeUnchecked.delete(i.value); else inviteeUnchecked.add(i.value);
-      });
-    }
-
-    function respondToEvent(key, status) {
-      const ev = eventsData[key];
-      if (!ev || !ev.invitees || !ev.invitees[currentUser.id]) return;
-      const path = `events/${key}/responses/${currentUser.id}`;
-      if (status === "accepted") {
-        db.ref(path).set({ status: "accepted", name: currentUser.name, ts: Date.now() });
-        toast("You accepted this event");
-      } else {
-        openReasonModal({
-          title: "Decline event",
-          sub: `${ev.title || "Event"} · ${ev.date || ""}`,
-          label: "Reason for declining",
-          required: true,
-          confirmText: "Decline event",
-          onSubmit: reason => {
-            db.ref(path).set({ status: "declined", reason, name: currentUser.name, ts: Date.now() });
-            toast("Your reply was sent");
-          }
-        });
-      }
-    }
-
-    function creatorDelete(type, key) {
-      const item = (type === "events" ? eventsData : tasksData)[key];
-      if (!item || !isCreator(item)) return;
-      if (!confirm(type === "events" ? "Cancel this event?" : "Delete this task?")) return;
-      db.ref(`${type}/${key}`).remove();
-    }
-    function isCreator(item) {
-      return Boolean(currentUser && (item.createdById ? item.createdById === currentUser.id : item.createdBy === currentUser.name));
-    }
-
-    /* ---------- Reason modal (decline event / reject task) ---------- */
-    function openReasonModal(ctx) {
-      reasonCtx = ctx;
-      document.getElementById("reasonTitle").textContent = ctx.title || "Reason";
-      document.getElementById("reasonSub").textContent = ctx.sub || "";
-      document.getElementById("reasonLabel").textContent = ctx.label || "Reason";
-      document.getElementById("reasonSubmit").textContent = ctx.confirmText || "Confirm";
-      document.getElementById("reasonInput").value = "";
-      document.getElementById("reasonError").textContent = "";
-      document.getElementById("reasonModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("reasonInput").focus(), 50);
-    }
-    function closeReasonModal() {
-      reasonCtx = null;
-      document.getElementById("reasonModal").classList.add("hidden");
-    }
-    function submitReason() {
-      if (!reasonCtx) return;
-      const reason = document.getElementById("reasonInput").value.trim();
-      if (reasonCtx.required && !reason) {
-        document.getElementById("reasonError").textContent = "Please write a reason.";
-        return;
-      }
-      const cb = reasonCtx.onSubmit;
-      closeReasonModal();
-      cb(reason);
-    }
-
-    /* ---------- Tasks: assign, complete, reject ---------- */
-    function taskStatus(t) { return t.status || (t.done ? "completed" : "pending"); }
-    function isTaskFor(t, uid, u) {
-      if (t.assigneeId) return t.assigneeId === uid;
-      return t.assignee === "Everyone" || (u && t.assignee === u.name);
-    }
-    function isMyTask(t) { return Boolean(currentUser) && isTaskFor(t, currentUser.id, currentUser); }
-    function shortDate(ts) { return ts ? new Date(ts).toLocaleDateString("en", { month: "short", day: "numeric" }) : ""; }
-
-    function addTask() {
-      const title = document.getElementById("taskTitle").value.trim();
-      const assigneeId = document.getElementById("taskAssignee").value;
-      const u = usersMap[assigneeId];
-      if (!title || !u) { toast("Write the task and choose who it is for"); return; }
-      db.ref("tasks").push({
-        title, assignee: u.name, assigneeId, status: "pending", done: false,
-        createdBy: currentUser.name, createdById: currentUser.id, ts: Date.now()
-      });
-      document.getElementById("taskTitle").value = "";
-      toast(`Task assigned to ${u.name}`);
-    }
-
-    function setTaskStatus(key, status, reason) {
-      const t = tasksData[key];
-      if (!t || !(isMyTask(t) || isSuperAdmin())) return;
-      db.ref("tasks/" + key).update({
-        status,
-        done: status === "completed",
-        statusBy: currentUser.name,
-        statusAt: Date.now(),
-        rejectReason: status === "rejected" && reason ? reason : null
-      });
-    }
-    function completeTask(key) { setTaskStatus(key, "completed"); toast("Task marked as completed"); }
-    function reopenTask(key) { setTaskStatus(key, "pending"); toast("Task is pending again"); }
-    function rejectTask(key) {
-      const t = tasksData[key];
-      if (!t) return;
-      openReasonModal({
-        title: "Reject task",
-        sub: t.title || "",
-        label: "Reason (optional)",
-        required: false,
-        confirmText: "Reject task",
-        onSubmit: reason => { setTaskStatus(key, "rejected", reason); toast("Task rejected"); }
-      });
-    }
-    function setTaskFilter(f) { taskFilter = f; renderTasks(); }
-
-    function taskStatusBadge(st) {
-      if (st === "completed") return `<span class="badge ok">Completed</span>`;
-      if (st === "rejected") return `<span class="badge bad">Rejected</span>`;
-      return `<span class="badge warn">Pending</span>`;
-    }
-    function taskActionsHtml(key, t) {
-      if (!isMyTask(t)) return "";
-      const k = escapeHtml(key);
-      if (taskStatus(t) === "pending") {
-        return `<div class="actions-row task-actions">
-          <button class="btn-sm btn-success" onclick="completeTask('${k}')">Complete</button>
-          <button class="btn-sm btn-danger" onclick="rejectTask('${k}')">Reject</button>
-        </div>`;
-      }
-      return `<div class="actions-row task-actions"><button class="btn-sm btn-ghost" onclick="reopenTask('${k}')">Undo</button></div>`;
-    }
-    function taskItemHtml(key, t, compact) {
-      const st = taskStatus(t);
-      const k = escapeHtml(key);
-      const when = st === "pending" ? shortDate(t.ts) : shortDate(t.statusAt || t.ts);
-      const meta = `For <b>${escapeHtml(t.assignee || "Everyone")}</b>${t.createdBy ? ` · from ${escapeHtml(t.createdBy)}` : ""}${when ? ` · ${when}` : ""}`;
-      const reason = st === "rejected" && t.rejectReason
-        ? `<div class="reason-note">Reason: ${escapeHtml(t.rejectReason)}</div>` : "";
-      let ctrl = "";
-      if (!compact) {
-        if (isSuperAdmin()) ctrl = adminControls("tasks", key);
-        else if (isCreator(t)) ctrl = `<div class="actions-row"><button class="btn-sm btn-ghost" onclick="creatorDelete('tasks','${k}')">Delete</button></div>`;
-      }
-      return `<div class="list-item task-item">
-        <div class="li-main" style="align-items:flex-start">
-          ${avatarHtml(t.assignee || "?", "sm")}
-          <div class="li-text">
-            <strong class="t-title ${st === "completed" ? "done" : st === "rejected" ? "rejected" : ""}">${escapeHtml(t.title || "")}</strong>
-            <div class="item-meta">${meta}</div>
-            <div style="margin-top:6px">${taskStatusBadge(st)}</div>
-            ${reason}
-          </div>
-        </div>
-        ${taskActionsHtml(key, t)}
-        ${ctrl}
-      </div>`;
-    }
-
-    function renderTasks() {
-      const el = document.getElementById("tasksList");
-      if (!el || !currentUser) return;
-      const rank = t => (taskStatus(t) === "pending" ? 0 : 1);
-      const all = Object.entries(tasksData).sort((a, b) => rank(a[1]) - rank(b[1]) || (b[1].ts || 0) - (a[1].ts || 0));
-      const mine = all.filter(([, t]) => isMyTask(t));
-      const byMe = all.filter(([, t]) => isCreator(t));
-      const list = taskFilter === "mine" ? mine : taskFilter === "assigned" ? byMe : all;
-
-      const pendingMine = mine.filter(([, t]) => taskStatus(t) === "pending").length;
-      document.querySelectorAll("#taskFilters button").forEach(b => {
-        b.classList.toggle("active", b.dataset.f === taskFilter);
-        if (b.dataset.f === "mine") b.textContent = pendingMine ? `My tasks (${pendingMine})` : "My tasks";
-      });
-
-      const emptyMsg = taskFilter === "mine" ? "Nothing assigned to you right now."
-        : taskFilter === "assigned" ? "You haven't assigned any tasks yet." : "No tasks yet.";
-      el.innerHTML = list.map(([key, t]) => taskItemHtml(key, t, false)).join("") || `<p class="empty">${emptyMsg}</p>`;
-    }
-
-    function pendingInviteCount() {
-      if (!currentUser) return 0;
-      return Object.values(eventsData).filter(ev =>
-        ev.invitees && ev.invitees[currentUser.id] && !(ev.responses && ev.responses[currentUser.id])).length;
-    }
-    function updateBadges() {
-      if (!currentUser) return;
-      const pt = Object.values(tasksData).filter(t => isMyTask(t) && taskStatus(t) === "pending").length;
-      const pi = pendingInviteCount();
-      const setBadge = (id, n) => { const e = document.getElementById(id); if (e) { e.textContent = n; e.classList.toggle("hidden", !n); } };
-      setBadge("taskBadgeDesktop", pt);
-      setBadge("calBadgeDesktop", pi);
-      const dot = (id, n) => { const e = document.getElementById(id); if (e) e.classList.toggle("hidden", !n); };
-      dot("taskDot", pt);
-      dot("calDot", pi);
     }
 
     function createPoll() {
@@ -2003,23 +1755,22 @@
           <div><label class="field-label">Notes</label><input id="ed_notes" value="${escapeHtml(ev.notes || "")}" /></div>`;
       } else if (type === "tasks") {
         const t = tasksData[key] || {};
-        const living = Object.entries(usersMap).filter(([, u]) => u.status !== "deceased");
-        const curId = t.assigneeId || (living.find(([, u]) => u.name === t.assignee) || [""])[0];
-        const legacy = !curId ? `<option value="" selected>${escapeHtml(t.assignee || "Everyone")} (old task)</option>` : "";
-        const opts = legacy + living.map(([id, u]) =>
-          `<option value="${escapeHtml(id)}" ${id === curId ? "selected" : ""}>${escapeHtml(u.name)}</option>`).join("");
+        const people = [{ id: "everyone", name: "Everyone" }, ...Object.entries(usersMap).filter(([, u]) => u.status !== "deceased").map(([id, u]) => ({ id, name: u.name }))];
+        const curId = t.assigneeId || (people.find(p => p.name === t.assignee) || {}).id || "everyone";
+        const opts = people.map(p => `<option value="${escapeHtml(p.id)}" ${curId === p.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
         const st = taskStatus(t);
         titleEl.textContent = "Edit Task";
         bodyEl.innerHTML = `
           <div><label class="field-label">Task</label><input id="ed_title" value="${escapeHtml(t.title || "")}" /></div>
-          <div><label class="field-label">Assigned to</label><select id="ed_assignee">${opts}</select></div>
+          <div><label class="field-label">Assignee</label><select id="ed_assignee">${opts}</select></div>
           <div><label class="field-label">Status</label>
             <select id="ed_status">
               <option value="pending" ${st === "pending" ? "selected" : ""}>Pending</option>
               <option value="completed" ${st === "completed" ? "selected" : ""}>Completed</option>
               <option value="rejected" ${st === "rejected" ? "selected" : ""}>Rejected</option>
             </select>
-          </div>`;
+          </div>
+          <div><label class="field-label">Reject reason (if rejected)</label><input id="ed_reason" value="${escapeHtml(t.rejectReason || "")}" /></div>`;
       } else if (type === "polls") {
         const p = pollsData[key] || {};
         const labels = Object.values(p.options || {}).map(o => o.label).join(", ");
@@ -2092,13 +1843,12 @@
         await db.ref("events/" + key).update({ title, date, notes });
       } else if (type === "tasks") {
         const title = document.getElementById("ed_title").value.trim();
-        const assigneeId = document.getElementById("ed_assignee").value;
+        const aid = document.getElementById("ed_assignee").value;
         const status = document.getElementById("ed_status").value;
+        const reason = document.getElementById("ed_reason").value.trim();
         if (!title) return;
-        const upd = { title, status, done: status === "completed" };
-        if (assigneeId && usersMap[assigneeId]) { upd.assigneeId = assigneeId; upd.assignee = usersMap[assigneeId].name; }
-        if (status !== "rejected") upd.rejectReason = null;
-        await db.ref("tasks/" + key).update(upd);
+        const aname = aid === "everyone" ? "Everyone" : ((usersMap[aid] || {}).name || "Everyone");
+        await db.ref("tasks/" + key).update({ title, assignee: aname, assigneeId: aid, status, done: status === "completed", rejectReason: status === "rejected" ? reason : null });
       } else if (type === "polls") {
         const question = document.getElementById("ed_question").value.trim();
         const rawOpts = document.getElementById("ed_options").value.split(",").map(s => s.trim()).filter(Boolean);
@@ -2202,342 +1952,398 @@
       adminList.innerHTML = adminHtml;
     }
 
-    /* ================= Family tree (graphical) ================= */
-    function getBranchTypeBadge(branchType) {
-      if (branchType === "marriage_1") return `<span class="badge">1st Marriage</span>`;
-      if (branchType === "marriage_2") return `<span class="badge teal">2nd Marriage</span>`;
-      if (branchType === "extended") return `<span class="badge purple">Extended Family</span>`;
-      return "";
-    }
+    /* ================= Family tree (visual) ================= */
+    function firstName(n = "") { return String(n).trim().split(/\s+/)[0] || ""; }
 
-    function ageFromBirthday(b) {
-      const dob = new Date((b || "") + "T00:00:00");
-      if (isNaN(dob.getTime())) return null;
-      const now = new Date();
-      let age = now.getFullYear() - dob.getFullYear();
-      const m = now.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
-      return age >= 0 ? age : null;
-    }
-    function lifeText(u) {
+    function ageText(u) {
       if (!u) return "";
-      const y = u.birthday ? u.birthday.slice(0, 4) : "";
-      if (u.status === "deceased") return y ? `${y} · Passed away` : "Passed away";
-      const age = ageFromBirthday(u.birthday);
-      return age === null ? "" : `${age} yrs`;
+      if (u.status === "deceased") return "Passed away";
+      if (!u.birthday) return "";
+      const d = new Date(u.birthday + "T00:00:00");
+      if (isNaN(d.getTime())) return "";
+      const now = new Date();
+      let a = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) a--;
+      return a >= 0 ? `${a} yrs` : "";
     }
 
-    function buildTreeModel() {
-      const branches = Object.entries(treeData).map(([key, b]) => ({ ...b, key, kids: normalizeBranchChildren(b) }));
-      const childOf = {}, parentIn = {};
-      branches.forEach(b => {
-        b.kids.forEach(c => { (childOf[c.userId] = childOf[c.userId] || []).push(b); });
-        [b.fatherId, b.motherId].forEach(p => { if (p) (parentIn[p] = parentIn[p] || []).push(b); });
-      });
-      return { branches, childOf, parentIn };
-    }
+    const HEART_LINK = `<span class="tp-link"><svg class="ic fill"><use href="#i-heart"/></svg></span>`;
 
-    function byBirthThenName(ua, ub) {
-      const da = (ua && ua.birthday) || "9999-12-31", dbb = (ub && ub.birthday) || "9999-12-31";
-      if (da !== dbb) return da.localeCompare(dbb);
-      return ((ua && ua.name) || "").localeCompare((ub && ub.name) || "");
-    }
-
-    function buildPersonNode(uid, model, used, opts) {
-      opts = opts || {};
-      const node = { id: uid, user: usersMap[uid], note: opts.note || "", partners: [], children: [] };
-      const all = model.parentIn[uid] || [];
-      const already = all.filter(b => used.has(b.key));
-      const own = all.filter(b => !used.has(b.key));
-      own.forEach(b => used.add(b.key));
-
-      const otherParent = b => (b.fatherId === uid ? b.motherId : b.fatherId);
-      const addPartner = (pid, linked) => {
-        if (pid && pid !== uid && usersMap[pid] && !node.partners.some(p => p.id === pid)) {
-          node.partners.push({ id: pid, user: usersMap[pid], linked: !!linked });
-        }
-      };
-      own.forEach(b => addPartner(otherParent(b), false));
-      if (opts.spouseId) addPartner(opts.spouseId, false);
-      already.forEach(b => addPartner(otherParent(b), true));
-
-      const multi = all.length > 1;
-      const kids = [];
-      own.forEach(b => {
-        const pid = otherParent(b);
-        const pn = pid && usersMap[pid] ? (usersMap[pid].name || "").split(" ")[0] : "";
-        b.kids.forEach(c => { if (usersMap[c.userId]) kids.push({ c, note: multi && pn ? "with " + pn : "" }); });
-      });
-      kids.sort((a, b) => byBirthThenName(usersMap[a.c.userId], usersMap[b.c.userId]));
-      node.children = kids.map(k => buildPersonNode(k.c.userId, model, used, { spouseId: k.c.spouseId, note: k.note }));
-      return node;
-    }
-
-    function buildTreeForest(model) {
-      const used = new Set();
-      const isRoot = b => !(b.fatherId && model.childOf[b.fatherId]) && !(b.motherId && model.childOf[b.motherId]);
-      const pickAnchor = b => {
-        const f = b.fatherId && usersMap[b.fatherId] ? b.fatherId : null;
-        const m = b.motherId && usersMap[b.motherId] ? b.motherId : null;
-        if (f && m) return model.parentIn[f].length >= model.parentIn[m].length ? f : m;
-        return f || m || null;
-      };
-      const roots = [];
-      const build = b => {
-        if (used.has(b.key)) return;
-        const a = pickAnchor(b);
-        if (!a) { used.add(b.key); return; }
-        roots.push(buildPersonNode(a, model, used));
-      };
-      model.branches.filter(isRoot).forEach(build);
-      model.branches.forEach(build);
-      roots.sort((a, b) => byBirthThenName(a.user, b.user));
-      return roots;
-    }
-
-    function personCardHtml(uid, u, note, linked) {
-      const g = u.gender === "male" ? "male" : u.gender === "female" ? "female" : "";
-      const isMe = currentUser && uid === currentUser.id;
-      const life = lifeText(u);
-      const cls = ["pn", g, isMe ? "me" : "", u.status === "deceased" ? "deceased" : "", linked ? "linked" : ""].filter(Boolean).join(" ");
-      return `<div class="${cls}" data-uid="${escapeHtml(uid)}" role="button" tabindex="0" onclick="openProfile('${escapeHtml(uid)}')" onkeydown="if(event.key==='Enter')openProfile('${escapeHtml(uid)}')">
+    function treeCard(uid, caption = "") {
+      const u = usersMap[uid];
+      if (!u) return `<div class="tp"><span class="tp-text"><strong>Unknown</strong></span></div>`;
+      const g = u.gender === "male" ? "m" : u.gender === "female" ? "f" : "";
+      const me = currentUser && currentUser.id === uid ? " me" : "";
+      const dead = u.status === "deceased" ? " dead" : "";
+      const sub = ageText(u);
+      return `<button type="button" class="tp ${g}${me}${dead}" onclick="openProfile('${escapeHtml(uid)}')">
         ${avatarHtml(u.name, "sm")}
-        <b>${escapeHtml(u.name || "")}${isMe ? " (you)" : ""}</b>
-        ${life ? `<small>${escapeHtml(life)}</small>` : ""}
-        ${note ? `<small class="note">${escapeHtml(note)}</small>` : ""}
+        <span class="tp-text">
+          ${caption ? `<span class="tp-cap">${escapeHtml(caption)}</span>` : ""}
+          <strong>${escapeHtml(u.name)}</strong>
+          ${sub ? `<span class="tp-sub">${escapeHtml(sub)}</span>` : ""}
+        </span>
+      </button>`;
+    }
+
+    /* Join branches that share a parent into one "household" so half-siblings hang from the same node */
+    function treeGroups() {
+      const entries = Object.entries(treeData);
+      const par = {};
+      entries.forEach(([k]) => { par[k] = k; });
+      const find = k => { while (par[k] !== k) { par[k] = par[par[k]]; k = par[k]; } return k; };
+      const byPerson = {};
+      entries.forEach(([k, b]) => {
+        [b.fatherId, b.motherId].forEach(pid => {
+          if (!pid) return;
+          if (byPerson[pid] !== undefined) par[find(k)] = find(byPerson[pid]);
+          else byPerson[pid] = k;
+        });
+      });
+      const map = {};
+      entries.forEach(([k, b]) => {
+        const r = find(k);
+        (map[r] = map[r] || { id: r, branches: [] }).branches.push({ key: k, ...b });
+      });
+      const groups = Object.values(map);
+      groups.forEach(g => {
+        const cnt = {};
+        g.branches.forEach(b => [b.fatherId, b.motherId].forEach(p => { if (p) cnt[p] = (cnt[p] || 0) + 1; }));
+        if (g.branches.length === 1) {
+          g.people = [g.branches[0].fatherId, g.branches[0].motherId].filter(Boolean);
+          g.anchor = null;
+        } else {
+          const anchor = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+          const others = [];
+          g.branches.forEach(b => [b.fatherId, b.motherId].forEach(p => {
+            if (p && p !== anchor && !others.includes(p)) others.push(p);
+          }));
+          g.anchor = anchor;
+          g.people = [];
+          if (others.length) g.people.push(others[0]);
+          g.people.push(anchor);
+          g.people.push(...others.slice(1));
+        }
+        const kids = [];
+        g.branches.forEach(b => normalizeBranchChildren(b).forEach(c => {
+          if (!usersMap[c.userId] || kids.find(k => k.userId === c.userId)) return;
+          kids.push({ userId: c.userId, spouseId: c.spouseId || null, parents: [b.fatherId, b.motherId].filter(Boolean) });
+        }));
+        g.kids = sortChildrenByBirthOrder(kids);
+      });
+      return groups;
+    }
+
+    function treeNode(g, ctx, asChildId, childCaption) {
+      ctx.visited.add(g.id);
+      const multi = g.people.length > 2;
+      const cards = g.people.map((pid, i) => {
+        let cap;
+        if (asChildId) cap = pid === asChildId ? childCaption : "Spouse";
+        else {
+          const u = usersMap[pid] || {};
+          cap = u.gender === "male" ? "Father" : u.gender === "female" ? "Mother" : "Parent";
+        }
+        return (i ? HEART_LINK : "") + treeCard(pid, cap);
+      }).join("");
+
+      const titles = [...new Set(g.branches.map(b => b.title).filter(Boolean))].join(" · ");
+
+      const kidsHtml = g.kids.map((k, idx) => {
+        const u = usersMap[k.userId];
+        if (!u) return "";
+        let caption = getChildRoleLabel(u, idx);
+        if (multi) {
+          const others = k.parents.filter(p => p !== g.anchor).map(p => firstName((usersMap[p] || {}).name)).filter(Boolean);
+          if (others.length) caption += ` · with ${others.join(" & ")}`;
+        }
+        const cg = ctx.personGroup[k.userId];
+        if (cg && !ctx.visited.has(cg.id)) {
+          return `<li>${treeNode(cg, ctx, k.userId, caption)}</li>`;
+        }
+        const spouse = k.spouseId && usersMap[k.spouseId] ? HEART_LINK + treeCard(k.spouseId, "Spouse") : "";
+        return `<li><div class="hh">${treeCard(k.userId, caption)}${spouse}</div></li>`;
+      }).join("");
+
+      return `<div class="tnode">
+        ${titles ? `<span class="tnode-title">${escapeHtml(titles)}</span>` : ""}
+        <div class="hh">${cards}</div>
+        ${kidsHtml ? `<ul>${kidsHtml}</ul>` : ""}
       </div>`;
     }
 
-    function renderTreeNode(node) {
-      const join = `<span class="couple-join"><svg class="ic sm fill"><use href="#i-heart"/></svg></span>`;
-      const cards = [personCardHtml(node.id, node.user, node.note, false)];
-      node.partners.forEach(p => cards.push(join + personCardHtml(p.id, p.user, "", p.linked)));
-      let html = `<li><div class="couple">${cards.join("")}</div>`;
-      if (node.children.length) html += `<ul>${node.children.map(renderTreeNode).join("")}</ul>`;
-      return html + "</li>";
+    function enableDragScroll(el) {
+      if (!el) return;
+      let down = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+      el.addEventListener("pointerdown", e => {
+        if (e.pointerType !== "mouse") return;
+        down = true; moved = false; sx = e.clientX; sy = e.clientY; sl = el.scrollLeft; st = el.scrollTop;
+      });
+      window.addEventListener("pointermove", e => {
+        if (!down) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+        el.scrollLeft = sl - dx; el.scrollTop = st - dy;
+      });
+      window.addEventListener("pointerup", () => { down = false; });
+      el.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     }
 
     function renderTree() {
       const el = document.getElementById("treeVisual");
-      if (!el) return;
-      const model = buildTreeModel();
-      const roots = buildTreeForest(model);
-      el.innerHTML = roots.length
-        ? `<ul>${roots.map(renderTreeNode).join("")}</ul>`
-        : `<p class="empty">No family branches yet. Create one above: pick a Father and Mother, then add their children.</p>`;
-
-      const linked = new Set();
-      model.branches.forEach(b => {
-        [b.fatherId, b.motherId].forEach(p => p && linked.add(p));
-        b.kids.forEach(c => { linked.add(c.userId); if (c.spouseId) linked.add(c.spouseId); });
-      });
-      const loose = Object.entries(usersMap).filter(([id]) => !linked.has(id));
-      const lo = document.getElementById("treeUnlinked");
-      if (lo) {
-        lo.innerHTML = loose.length && roots.length
-          ? `<div class="unlinked"><div class="item-meta" style="margin-bottom:8px">Not linked to the tree yet</div><div class="unlinked-row">${loose.map(([id, u]) => personCardHtml(id, u)).join("")}</div></div>`
-          : "";
+      if (el) {
+        const groups = treeGroups();
+        if (!groups.length) {
+          el.innerHTML = `<p class="empty">No family tree yet.<br>Use “Add family branch” below to link parents and children.</p>`;
+        } else {
+          const personGroup = {};
+          groups.forEach(g => g.people.forEach(p => { personGroup[p] = g; }));
+          const childSet = new Set();
+          groups.forEach(g => g.kids.forEach(k => childSet.add(k.userId)));
+          let roots = groups.filter(g => !g.people.some(p => childSet.has(p)));
+          if (!roots.length) roots = [groups[0]];
+          const ctx = { personGroup, visited: new Set() };
+          let html = roots.map(g => `<li>${treeNode(g, ctx, null)}</li>`).join("");
+          groups.forEach(g => { if (!ctx.visited.has(g.id)) html += `<li>${treeNode(g, ctx, null)}</li>`; });
+          const prevScroll = document.getElementById("treeScroll");
+          const keepL = prevScroll ? prevScroll.scrollLeft : 0, keepT = prevScroll ? prevScroll.scrollTop : 0;
+          el.innerHTML = `<div class="tree-scroll" id="treeScroll"><div class="ftree"><ul class="root">${html}</ul></div></div>`;
+          const sc = document.getElementById("treeScroll");
+          sc.dataset.centered = prevScroll ? (prevScroll.dataset.centered || "") : "";
+          if (prevScroll) { sc.scrollLeft = keepL; sc.scrollTop = keepT; }
+          enableDragScroll(sc);
+        }
       }
-      renderBranchAdminList(model);
+      renderMembers();
+      renderManageBranches();
+      renderProfile();
     }
 
-    function centerTree(uid) {
+    function centerTree() {
       const sc = document.getElementById("treeScroll");
-      if (!sc || !uid) return;
-      const el = sc.querySelector(`.pn[data-uid="${uid}"]`);
-      if (!el) return;
-      const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect();
-      sc.scrollLeft += (r.left - b.left) - (b.width / 2 - r.width / 2);
-      sc.querySelectorAll(".pn.focus").forEach(x => x.classList.remove("focus"));
-      el.classList.add("focus");
+      if (!sc || sc.dataset.centered === "1" || !sc.clientWidth) return;
+      const target = sc.querySelector(".tp.me") || sc.querySelector(".tp");
+      if (!target) return;
+      const r = target.getBoundingClientRect(), s = sc.getBoundingClientRect();
+      sc.scrollLeft = sc.scrollLeft + (r.left - s.left) - (s.width - r.width) / 2;
+      sc.dataset.centered = "1";
     }
 
-    function renderBranchAdminList(model) {
-      const card = document.getElementById("branchAdminCard");
-      const list = document.getElementById("branchAdminList");
-      if (!card || !list) return;
-      card.classList.toggle("hidden", !isSuperAdmin());
-      if (!isSuperAdmin()) return;
-      list.innerHTML = model.branches.map(b => {
-        const parents = [usersMap[b.fatherId], usersMap[b.motherId]].filter(Boolean).map(u => u.name).join(" & ") || "Unknown parents";
-        const kids = b.kids.map(c => usersMap[c.userId] && usersMap[c.userId].name).filter(Boolean).join(", ") || "No children yet";
+    function setTreeView(v) {
+      document.querySelectorAll("#treeSeg button").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+      document.getElementById("treeView").classList.toggle("hidden", v !== "tree");
+      document.getElementById("membersView").classList.toggle("hidden", v !== "members");
+      if (v === "members") renderMembers();
+    }
+
+    function renderMembers() {
+      const el = document.getElementById("membersList");
+      if (!el) return;
+      const q = ((document.getElementById("membersSearch") || {}).value || "").trim().toLowerCase();
+      const entries = Object.entries(usersMap)
+        .filter(([, u]) => !q || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q))
+        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      el.innerHTML = entries.map(([id, u]) => `
+        <button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
+          ${avatarHtml(u.name)}
+          <span class="li-text"><strong>${escapeHtml(u.name || "")}</strong>
+            <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span></span>
+          <svg class="ic sm" style="margin-left:auto;color:var(--muted)"><use href="#i-right"/></svg>
+        </button>`).join("") || `<p class="empty">No members found.</p>`;
+    }
+
+    function renderManageBranches() {
+      const card = document.getElementById("manageBranchesCard");
+      if (!card) return;
+      const admin = isSuperAdmin();
+      card.classList.toggle("hidden", !admin);
+      if (!admin) return;
+      const entries = Object.entries(treeData);
+      document.getElementById("manageBranchesList").innerHTML = entries.map(([key, b]) => {
+        const f = b.fatherId && usersMap[b.fatherId] ? usersMap[b.fatherId].name : "—";
+        const m = b.motherId && usersMap[b.motherId] ? usersMap[b.motherId].name : "—";
+        const n = normalizeBranchChildren(b).length;
         return `<div class="list-item">
-          <div class="li-main"><div class="li-text">
-            <strong>${escapeHtml(b.title || parents)}</strong> ${getBranchTypeBadge(b.branchType)}
-            <div class="item-meta">${escapeHtml(parents)} → ${escapeHtml(kids)}</div>
-          </div></div>
-          ${adminControls("tree", b.key)}
+          <div class="li-main"><div class="li-text"><strong>${escapeHtml(f)} &amp; ${escapeHtml(m)}</strong>
+            <div class="item-meta">${n} ${n === 1 ? "child" : "children"}${b.title ? " · " + escapeHtml(b.title) : ""}</div></div></div>
+          ${adminControls("tree", key)}
         </div>`;
       }).join("") || `<p class="empty">No branches yet.</p>`;
     }
 
-    /* ================= Profile ================= */
-    function cap(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+    /* ================= Family relations (for profile pages) ================= */
+    function getFamilyOf(uid) {
+      const res = { father: [], mother: [], siblings: [], spouses: [], children: [], grandparents: [] };
+      const branches = Object.entries(treeData).map(([key, b]) => ({ key, ...b, kids: normalizeBranchChildren(b) }));
+      const add = (arr, id, extra = {}) => { if (id && usersMap[id] && !arr.some(x => x.id === id)) arr.push({ id, ...extra }); };
 
-    function getRelations(uid) {
-      const model = buildTreeModel();
-      const me = usersMap[uid] || {};
-      const myBranches = model.childOf[uid] || [];
-      const myKeys = new Set(myBranches.map(b => b.key));
+      const parentBranches = branches.filter(b => b.kids.some(c => c.userId === uid));
+      parentBranches.forEach(b => { add(res.father, b.fatherId); add(res.mother, b.motherId); });
 
-      const parents = [];
-      const seen = new Set();
-      myBranches.forEach(b => {
-        if (b.fatherId && usersMap[b.fatherId] && !seen.has(b.fatherId)) { seen.add(b.fatherId); parents.push({ id: b.fatherId, label: "Father" }); }
-        if (b.motherId && usersMap[b.motherId] && !seen.has(b.motherId)) { seen.add(b.motherId); parents.push({ id: b.motherId, label: "Mother" }); }
+      const fIds = new Set(parentBranches.map(b => b.fatherId).filter(Boolean));
+      const mIds = new Set(parentBranches.map(b => b.motherId).filter(Boolean));
+      branches.forEach(b => {
+        const sf = b.fatherId && fIds.has(b.fatherId);
+        const sm = b.motherId && mIds.has(b.motherId);
+        if (!sf && !sm) return;
+        const own = parentBranches.some(pb => pb.key === b.key);
+        const full = own || (sf && sm);
+        b.kids.forEach(c => {
+          if (c.userId === uid || !usersMap[c.userId]) return;
+          const ex = res.siblings.find(s => s.id === c.userId);
+          if (!ex) res.siblings.push({ id: c.userId, half: !full, via: sf ? "father" : "mother" });
+          else if (full) ex.half = false;
+        });
       });
+      res.siblings = sortChildrenByBirthOrder(res.siblings.map(s => ({ ...s, userId: s.id }))).map(s => ({ id: s.id, half: s.half, via: s.via }));
 
-      const sib = new Map(); // id -> isHalf
-      myBranches.forEach(b => b.kids.forEach(c => { if (c.userId !== uid && usersMap[c.userId]) sib.set(c.userId, false); }));
-      model.branches.forEach(b => {
-        if (myKeys.has(b.key)) return;
-        const shares = (b.fatherId && seen.has(b.fatherId)) || (b.motherId && seen.has(b.motherId));
-        if (!shares) return;
-        b.kids.forEach(c => { if (c.userId !== uid && usersMap[c.userId] && !sib.has(c.userId)) sib.set(c.userId, true); });
+      branches.forEach(b => {
+        if (b.fatherId === uid) add(res.spouses, b.motherId);
+        if (b.motherId === uid) add(res.spouses, b.fatherId);
+        if (b.fatherId === uid || b.motherId === uid) b.kids.forEach(c => add(res.children, c.userId));
+        b.kids.forEach(c => {
+          if (c.userId === uid) add(res.spouses, c.spouseId);
+          if (c.spouseId === uid) add(res.spouses, c.userId);
+        });
       });
-      const siblings = [...sib].map(([id, half]) => {
-        const u = usersMap[id];
-        const base = u.gender === "male" ? "brother" : u.gender === "female" ? "sister" : "sibling";
-        let label = (half ? "half-" : "") + base;
-        if (me.birthday && u.birthday && me.birthday !== u.birthday) label = (u.birthday < me.birthday ? "older " : "younger ") + label;
-        return { id, label: cap(label) };
-      }).sort((a, b) => byBirthThenName(usersMap[a.id], usersMap[b.id]));
+      res.children = sortChildrenByBirthOrder(res.children.map(c => ({ userId: c.id }))).map(c => ({ id: c.userId }));
 
-      const sp = new Set();
-      (model.parentIn[uid] || []).forEach(b => {
-        const o = b.fatherId === uid ? b.motherId : b.fatherId;
-        if (o && usersMap[o]) sp.add(o);
+      [...res.father, ...res.mother].forEach(p => {
+        branches.filter(b => b.kids.some(c => c.userId === p.id)).forEach(b => {
+          add(res.grandparents, b.fatherId, { side: "Grandpa" });
+          add(res.grandparents, b.motherId, { side: "Grandma" });
+        });
       });
-      model.branches.forEach(b => b.kids.forEach(c => {
-        if (c.userId === uid && c.spouseId && usersMap[c.spouseId]) sp.add(c.spouseId);
-        if (c.spouseId === uid && usersMap[c.userId]) sp.add(c.userId);
-      }));
-      const spouses = [...sp].map(id => {
-        const g = usersMap[id].gender;
-        return { id, label: g === "male" ? "Husband" : g === "female" ? "Wife" : "Spouse" };
-      });
-
-      const kidIds = new Set();
-      (model.parentIn[uid] || []).forEach(b => b.kids.forEach(c => { if (usersMap[c.userId]) kidIds.add(c.userId); }));
-      const children = [...kidIds].map(id => {
-        const g = usersMap[id].gender;
-        return { id, label: g === "male" ? "Son" : g === "female" ? "Daughter" : "Child" };
-      }).sort((a, b) => byBirthThenName(usersMap[a.id], usersMap[b.id]));
-
-      return { parents, siblings, spouses, children };
+      return res;
     }
 
-    function relRowHtml(r) {
-      const u = usersMap[r.id];
-      const life = lifeText(u);
-      return `<div class="list-item rel-row" onclick="openProfile('${escapeHtml(r.id)}')">
-        <div class="li-main">
-          ${avatarHtml(u.name)}
-          <div class="li-text"><strong>${escapeHtml(u.name || "")}</strong><div class="item-meta">${escapeHtml(r.label)}${life ? " · " + escapeHtml(life) : ""}</div></div>
-        </div>
-        <svg class="ic sm" style="color:var(--muted)"><use href="#i-right"/></svg>
-      </div>`;
+    /* ================= Profile page ================= */
+    function openProfile(uid) {
+      if (!uid || !usersMap[uid]) return;
+      profileViewId = uid;
+      if (currentTab !== "profile") prevTab = currentTab;
+      renderProfile(true);
+      switchTab("profile");
     }
-    function relCardHtml(title, rows, emptyMsg) {
-      return `<div class="card">
-        <div class="card-header"><h2>${title}</h2>${rows.length ? `<span class="badge">${rows.length}</span>` : ""}</div>
-        ${rows.map(relRowHtml).join("") || `<p class="empty">${emptyMsg}</p>`}
-      </div>`;
+    function profileBack() { switchTab(prevTab && prevTab !== "profile" ? prevTab : "home"); }
+
+    function famRow(id, label, note = "") {
+      const u = usersMap[id];
+      if (!u) return "";
+      const sub = [label, note, ageText(u)].filter(Boolean).join(" · ");
+      return `<button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
+        ${avatarHtml(u.name)}
+        <span class="li-text"><strong>${escapeHtml(u.name)}</strong><span class="item-meta" style="display:block">${escapeHtml(sub)}</span></span>
+        <svg class="ic sm" style="margin-left:auto;color:var(--muted)"><use href="#i-right"/></svg>
+      </button>`;
     }
 
-    function refreshProfileIfVisible() {
-      const p = document.getElementById("tab-profile");
-      if (p && !p.classList.contains("hidden") && !profileEditing) renderProfile();
-    }
-
-    function renderProfile() {
-      const el = document.getElementById("profileView");
+    function renderProfile(force) {
+      const el = document.getElementById("profileContent");
       if (!el || !currentUser) return;
-      const uid = viewingProfileId && usersMap[viewingProfileId] ? viewingProfileId : currentUser.id;
-      const u = usersMap[uid] || currentUser;
-      const isSelf = uid === currentUser.id;
-      const rel = getRelations(uid);
-      const admin = isSuperAdmin(u);
-      const age = u.status === "deceased" ? null : ageFromBirthday(u.birthday);
-      const gender = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "—";
+      const ae = document.activeElement;
+      if (!force && ae && el.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return;
 
-      const counts = { pending: 0, completed: 0, rejected: 0 };
-      Object.values(tasksData).forEach(t => { if (isTaskFor(t, uid, u)) counts[taskStatus(t)] = (counts[taskStatus(t)] || 0) + 1; });
+      const uid = profileViewId || currentUser.id;
+      const u = usersMap[uid];
+      if (!u) { el.innerHTML = `<p class="empty">Profile not found.</p>`; return; }
+      const isMe = uid === currentUser.id;
+      const fam = getFamilyOf(uid);
 
-      const phone = u.phone ? `<a href="tel:${escapeHtml(u.phone)}" style="color:var(--primary)">${escapeHtml(u.phone)}</a>` : "—";
-      const facts = `<div class="facts">
-        <div class="fact"><small>Birthday</small><span>${escapeHtml(u.birthday || "—")}</span></div>
-        <div class="fact"><small>Age</small><span>${age === null ? (u.status === "deceased" ? "Passed away" : "—") : age + " years"}</span></div>
-        <div class="fact"><small>Gender</small><span>${gender}</span></div>
-        <div class="fact"><small>Phone</small><span>${phone}</span></div>
-      </div>
-      ${u.bio ? `<div class="fact" style="margin-top:10px"><small>About</small><span>${escapeHtml(u.bio).replace(/\n/g, "<br>")}</span></div>` : ""}`;
+      const gLabel = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "—";
+      const bday = u.birthday ? new Date(u.birthday + "T00:00:00").toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }) : "—";
+      const age = u.status === "deceased" ? "—" : (ageText(u) || "—");
 
-      const editForm = `<div class="stack" style="margin-top:16px">
-        <div class="grid-form">
-          <div><label class="field-label" for="pf_phone">Phone</label><input id="pf_phone" type="tel" value="${escapeHtml(u.phone || "")}" placeholder="e.g., 7771234" /></div>
-          <div><label class="field-label" for="pf_birthday">Birthday</label><input id="pf_birthday" type="date" value="${escapeHtml(u.birthday || "")}" /></div>
-        </div>
-        <div><label class="field-label" for="pf_bio">About me</label><textarea id="pf_bio" rows="3" maxlength="300" placeholder="A few words about you">${escapeHtml(u.bio || "")}</textarea></div>
-        <div><label class="field-label" for="pf_password">New password (leave empty to keep)</label><input id="pf_password" type="password" autocomplete="new-password" /></div>
-        <div class="actions-row"><button class="btn-primary" onclick="saveProfile()">Save profile</button><button onclick="cancelProfileEdit()">Cancel</button></div>
-      </div>`;
+      const sections = [];
+      const fatherRows = fam.father.map(p => famRow(p.id, "Father")).join("");
+      const motherRows = fam.mother.map(p => famRow(p.id, "Mother")).join("");
+      if (fatherRows || motherRows) sections.push(`<div class="fam-h">Parents</div>${fatherRows}${motherRows}`);
+      if (fam.siblings.length) {
+        sections.push(`<div class="fam-h">Siblings (${fam.siblings.length})</div>` + fam.siblings.map(s => {
+          const sib = usersMap[s.id] || {};
+          const base = sib.gender === "male" ? "Brother" : sib.gender === "female" ? "Sister" : "Sibling";
+          return famRow(s.id, s.half ? `Half-${base.toLowerCase()}` : base, s.half ? `same ${s.via}` : "");
+        }).join(""));
+      }
+      if (fam.spouses.length) {
+        sections.push(`<div class="fam-h">Spouse</div>` + fam.spouses.map(p => {
+          const sp = usersMap[p.id] || {};
+          return famRow(p.id, sp.gender === "male" ? "Husband" : sp.gender === "female" ? "Wife" : "Spouse");
+        }).join(""));
+      }
+      if (fam.children.length) {
+        sections.push(`<div class="fam-h">Children (${fam.children.length})</div>` + fam.children.map(c => {
+          const ch = usersMap[c.id] || {};
+          return famRow(c.id, ch.gender === "male" ? "Son" : ch.gender === "female" ? "Daughter" : "Child");
+        }).join(""));
+      }
+      if (fam.grandparents.length) {
+        sections.push(`<div class="fam-h">Grandparents</div>` + fam.grandparents.map(g => famRow(g.id, g.side)).join(""));
+      }
+      const famHtml = sections.join("") ||
+        `<p class="empty">No family links yet.<br>${isSuperAdmin() ? "Add this person in the Family Tree." : "Ask the admin to add you to the Family Tree."}</p>`;
+
+      let taskCard = "";
+      if (isMe) {
+        const mine = Object.values(tasksData).filter(isForMe);
+        const c = { pending: 0, completed: 0, rejected: 0 };
+        mine.forEach(t => { c[taskStatus(t)]++; });
+        taskCard = `<div class="card">
+          <div class="card-header"><h2>My tasks</h2><button class="btn-sm" onclick="setTaskFilter('mine');switchTab('tasks')">Open</button></div>
+          <div class="task-sum"><div><b>${c.pending}</b><small>Pending</small></div><div><b>${c.completed}</b><small>Completed</small></div><div><b>${c.rejected}</b><small>Rejected</small></div></div>
+        </div>`;
+      }
+
+      const editCard = isMe ? `
+        <details class="card add-card">
+          <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Edit my details<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+          <div class="add-body">
+            <div class="grid-form">
+              <div><label class="field-label" for="pf_birthday">Birthday</label><input id="pf_birthday" type="date" value="${escapeHtml(u.birthday || "")}" /></div>
+              <div><label class="field-label" for="pf_password">New password (leave empty to keep)</label><input id="pf_password" type="password" placeholder="New password" autocomplete="new-password" /></div>
+            </div>
+            <div class="add-actions"><button class="btn-primary" onclick="saveMyProfile()">Save</button></div>
+          </div>
+        </details>` : "";
 
       el.innerHTML = `
-        <div class="card">
-          ${isSelf ? "" : `<button class="btn-sm btn-ghost" style="margin-bottom:14px" onclick="openMyProfile()"><svg class="ic sm"><use href="#i-left"/></svg>My profile</button>`}
-          <div class="profile-top">
-            ${avatarHtml(u.name, "xl")}
-            <div style="min-width:0">
-              <h1>${escapeHtml(u.name || "")}</h1>
-              <div class="item-meta">@${escapeHtml(u.username || "")}</div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-                <span class="badge ${admin ? "admin" : ""}">${admin ? "Super Admin" : "Family Member"}</span>
-                ${u.status === "deceased" ? `<span class="badge slate">Passed Away</span>` : ""}
-                ${isSelf ? `<span class="badge teal">You</span>` : ""}
-              </div>
-            </div>
+        <div class="card profile-hero">
+          ${!isMe ? `<button class="btn-sm profile-back" onclick="profileBack()"><svg class="ic sm"><use href="#i-left"/></svg>Back</button>` : ""}
+          ${avatarHtml(u.name, "xl")}
+          <h1>${escapeHtml(u.name || "")}</h1>
+          <div class="item-meta">@${escapeHtml(u.username || "")}</div>
+          <div class="badges">
+            <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${u.role === "super_admin" ? "Super Admin" : "Family Member"}</span>
+            ${u.status === "deceased" ? `<span class="badge slate">Passed Away</span>` : `<span class="badge ok">Living</span>`}
+            ${isMe ? `<span class="badge purple">You</span>` : ""}
           </div>
-          ${profileEditing && isSelf ? editForm : facts}
-          ${profileEditing && isSelf ? "" : `<div class="actions-row" style="margin-top:16px">
-            ${isSelf ? `<button class="btn-edit" onclick="startProfileEdit()">Edit profile</button>` : ""}
-            <button onclick="showInTree('${escapeHtml(uid)}')"><svg class="ic sm"><use href="#i-tree"/></svg>Show in family tree</button>
-          </div>`}
+          <div class="kv-row">
+            <div class="kv"><small>Gender</small><b>${gLabel}</b></div>
+            <div class="kv"><small>Birthday</small><b>${escapeHtml(bday)}</b></div>
+            <div class="kv"><small>Age</small><b>${escapeHtml(age)}</b></div>
+          </div>
+          ${isSuperAdmin() && !isMe ? `<div style="margin-top:14px"><button class="btn-sm btn-edit" onclick="openEditModal('users','${escapeHtml(uid)}')">Edit (admin)</button></div>` : ""}
         </div>
-
-        <h3 style="margin:18px 2px 10px">Family</h3>
-        <div class="grid-2">
-          ${relCardHtml("Parents", rel.parents, "No parents linked yet.")}
-          ${relCardHtml("Siblings", rel.siblings, "No siblings linked yet.")}
-          ${rel.spouses.length ? relCardHtml("Spouse", rel.spouses, "") : ""}
-          ${rel.children.length ? relCardHtml("Children", rel.children, "") : ""}
-        </div>
-
-        <h3 style="margin:18px 2px 10px">Tasks</h3>
-        <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
-          <div class="stat-box" style="padding:14px"><div class="stat-label">Pending</div><div class="stat-value" style="color:var(--amber)">${counts.pending}</div></div>
-          <div class="stat-box" style="padding:14px"><div class="stat-label">Completed</div><div class="stat-value" style="color:var(--success)">${counts.completed}</div></div>
-          <div class="stat-box" style="padding:14px"><div class="stat-label">Rejected</div><div class="stat-value" style="color:var(--danger)">${counts.rejected}</div></div>
-        </div>
-        ${isSelf ? `<button class="btn-primary" onclick="setTaskFilter('mine');switchTab('tasks')">Open my tasks</button>` : ""}`;
+        ${taskCard}
+        ${editCard}
+        <div class="card">
+          <div class="card-header"><h2>${isMe ? "My family" : escapeHtml(firstName(u.name)) + "’s family"}</h2></div>
+          ${famHtml}
+        </div>`;
     }
 
-    function startProfileEdit() { profileEditing = true; renderProfile(); }
-    function cancelProfileEdit() { profileEditing = false; renderProfile(); }
-    async function saveProfile() {
-      const phone = document.getElementById("pf_phone").value.trim();
+    async function saveMyProfile() {
       const birthday = document.getElementById("pf_birthday").value;
-      const bio = document.getElementById("pf_bio").value.trim();
       const pw = document.getElementById("pf_password").value;
-      const upd = { phone, birthday, bio };
+      const upd = { birthday };
       if (pw) {
         if (pw.length < 4) { toast("Password must be at least 4 characters"); return; }
         upd.password = pw;
       }
       await db.ref("users/" + currentUser.id).update(upd);
-      profileEditing = false;
-      toast("Profile saved");
-      renderProfile();
+      document.getElementById("pf_password").value = "";
+      toast("Profile updated");
     }
 
     /* Calendar Rendering */
@@ -2599,67 +2405,205 @@
       document.getElementById("calendarDays").innerHTML = cellsHtml;
     }
 
-    function eventItemHtml(key, v) {
+    /* ================= Reason modal (decline event / reject task) ================= */
+    let reasonCb = null, reasonRequired = false;
+    function askReason({ title, hint, required, confirm }, cb) {
+      reasonCb = cb;
+      reasonRequired = !!required;
+      document.getElementById("reasonTitle").textContent = title;
+      document.getElementById("reasonHint").textContent = hint || "";
+      document.getElementById("reasonText").value = "";
+      document.getElementById("reasonText").placeholder = required ? "Reason (required)" : "Reason (optional)";
+      document.getElementById("reasonErr").textContent = "";
+      document.getElementById("reasonConfirm").textContent = confirm || "Confirm";
+      document.getElementById("reasonModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("reasonText").focus(), 80);
+    }
+    function closeReason() {
+      reasonCb = null;
+      document.getElementById("reasonModal").classList.add("hidden");
+    }
+    function confirmReason() {
+      const text = document.getElementById("reasonText").value.trim();
+      if (reasonRequired && !text) {
+        document.getElementById("reasonErr").textContent = "Please write a reason.";
+        return;
+      }
+      const cb = reasonCb;
+      closeReason();
+      if (cb) cb(text);
+    }
+
+    /* ================= Tasks ================= */
+    function taskStatus(t) { return t.status || (t.done ? "completed" : "pending"); }
+    function isEveryoneTask(t) { return t.assigneeId === "everyone" || (!t.assigneeId && (!t.assignee || t.assignee === "Everyone")); }
+    function isMyTask(t) {
+      if (!currentUser || isEveryoneTask(t)) return false;
+      return t.assigneeId ? t.assigneeId === currentUser.id : (t.assignee || "") === currentUser.name;
+    }
+    function isForMe(t) { return isMyTask(t) || isEveryoneTask(t); }
+    function isByMe(t) {
+      if (!currentUser) return false;
+      return t.createdById ? t.createdById === currentUser.id : (t.createdBy || "") === currentUser.name;
+    }
+    function taskAssigneeName(t) {
+      if (isEveryoneTask(t)) return "Everyone";
+      return (t.assigneeId && usersMap[t.assigneeId] ? usersMap[t.assigneeId].name : t.assignee) || "Everyone";
+    }
+    const STATUS_LABEL = { pending: "Pending", completed: "Completed", rejected: "Rejected" };
+    const STATUS_BADGE = { pending: "wait", completed: "ok", rejected: "no" };
+    const STATUS_ICON = { pending: "i-check", completed: "i-tick", rejected: "i-x" };
+
+    function addTask() {
+      const title = document.getElementById("taskTitle").value.trim();
+      const aid = document.getElementById("taskAssignee").value || "everyone";
+      if (!title) return;
+      const aname = aid === "everyone" ? "Everyone" : ((usersMap[aid] || {}).name || "Everyone");
+      db.ref("tasks").push({
+        title, assignee: aname, assigneeId: aid, status: "pending", done: false,
+        createdBy: currentUser.name, createdById: currentUser.id, ts: Date.now()
+      });
+      document.getElementById("taskTitle").value = "";
+      toast(`Task assigned to ${aname}`);
+    }
+    function completeTask(key) {
+      db.ref("tasks/" + key).update({
+        status: "completed", done: true, rejectReason: null,
+        respondedBy: currentUser.name, respondedById: currentUser.id, respondedAt: Date.now()
+      });
+      toast("Task marked as completed");
+    }
+    function rejectTask(key) {
+      askReason({ title: "Reject task", hint: "Let the family know why you can’t do this task.", required: false, confirm: "Reject task" }, reason => {
+        db.ref("tasks/" + key).update({
+          status: "rejected", done: false, rejectReason: reason || "",
+          respondedBy: currentUser.name, respondedById: currentUser.id, respondedAt: Date.now()
+        });
+        toast("Task rejected");
+      });
+    }
+    function reopenTask(key) {
+      db.ref("tasks/" + key).update({ status: "pending", done: false, rejectReason: null, respondedAt: Date.now() });
+      toast("Task reopened");
+    }
+
+    function setTaskFilter(f) {
+      taskFilter = f;
+      document.querySelectorAll("#taskFilter button").forEach(b => b.classList.toggle("active", b.dataset.f === f));
+      renderTasks();
+    }
+
+    function taskActions(key, t) {
+      const st = taskStatus(t);
+      if (!canRespondTask(t)) return "";
       const k = escapeHtml(key);
-      const meId = currentUser && currentUser.id;
-      const inv = v.invitees ? Object.keys(v.invitees) : [];
-      const resp = v.responses || {};
-      const invited = inv.includes(meId);
-      const myStatus = invited ? (resp[meId] ? resp[meId].status : "pending") : null;
-
-      let mine = "";
-      if (invited) {
-        const badge = myStatus === "accepted" ? `<span class="badge ok">You accepted</span>`
-          : myStatus === "declined" ? `<span class="badge bad">You declined</span>`
-          : `<span class="badge warn">Invited · reply needed</span>`;
-        const accept = myStatus !== "accepted" ? `<button class="btn-sm btn-success" onclick="respondToEvent('${k}','accepted')">Accept</button>` : "";
-        const decline = myStatus !== "declined" ? `<button class="btn-sm btn-danger" onclick="respondToEvent('${k}','declined')">Decline</button>` : "";
-        const myReason = myStatus === "declined" && resp[meId].reason ? `<div class="item-meta" style="flex-basis:100%">Your reason: ${escapeHtml(resp[meId].reason)}</div>` : "";
-        mine = `<div class="ev-mine">${badge}<div class="actions-row">${accept}${decline}</div>${myReason}</div>`;
+      if (st === "pending") {
+        return `<button class="btn-sm btn-success" onclick="completeTask('${k}')"><svg class="ic sm"><use href="#i-tick"/></svg>Complete</button>` +
+          (isEveryoneTask(t) ? "" : `<button class="btn-sm btn-danger" onclick="rejectTask('${k}')"><svg class="ic sm"><use href="#i-x"/></svg>Reject</button>`);
       }
+      return `<button class="btn-sm" onclick="reopenTask('${k}')"><svg class="ic sm"><use href="#i-undo"/></svg>Reopen</button>`;
+    }
+    function canRespondTask(t) { return isForMe(t); }
 
-      let rsvp = "";
-      if (inv.length) {
-        let acc = 0, dec = 0;
-        const rows = inv.map(id => {
-          const r = resp[id];
-          const st = r ? r.status : "pending";
-          if (st === "accepted") acc++; else if (st === "declined") dec++;
-          const name = (usersMap[id] && usersMap[id].name) || (r && r.name) || "Unknown";
-          const b = st === "accepted" ? `<span class="badge ok">Accepted</span>` : st === "declined" ? `<span class="badge bad">Declined</span>` : `<span class="badge warn">Waiting</span>`;
-          return `<div class="rsvp-row">${avatarHtml(name, "xs")}<span>${escapeHtml(name)}</span>${b}${st === "declined" && r.reason ? `<div class="item-meta">“${escapeHtml(r.reason)}”</div>` : ""}</div>`;
-        }).join("");
-        const wait = inv.length - acc - dec;
-        rsvp = `<details class="rsvp"><summary>${acc} accepted · ${dec} declined · ${wait} waiting</summary>${rows}</details>`;
+    function renderTasks() {
+      const el = document.getElementById("tasksList");
+      if (!el || !currentUser) return;
+      const all = Object.entries(tasksData);
+      const mine = all.filter(([, t]) => isForMe(t));
+      const byMe = all.filter(([, t]) => isByMe(t));
+
+      const pendingMine = mine.filter(([, t]) => taskStatus(t) === "pending").length;
+      const labels = { mine: `My Tasks${pendingMine ? ` (${pendingMine})` : ""}`, assigned: "By me", all: "All" };
+      document.querySelectorAll("#taskFilter button").forEach(b => { b.textContent = labels[b.dataset.f]; });
+
+      const list = taskFilter === "mine" ? mine : taskFilter === "assigned" ? byMe : all;
+      const order = { pending: 0, rejected: 1, completed: 2 };
+      list.sort((a, b) => (order[taskStatus(a[1])] - order[taskStatus(b[1])]) || ((b[1].ts || 0) - (a[1].ts || 0)));
+
+      if (!list.length) {
+        el.innerHTML = `<p class="empty">${taskFilter === "mine" ? "No tasks for you right now." : taskFilter === "assigned" ? "You haven’t assigned any tasks yet." : "No tasks yet."}</p>`;
+        return;
       }
-
-      let ctrl = "";
-      if (isSuperAdmin()) ctrl = adminControls("events", key);
-      else if (isCreator(v)) ctrl = `<div class="actions-row"><button class="btn-sm btn-ghost" onclick="creatorDelete('events','${k}')">Cancel event</button></div>`;
-
-      return `<div class="list-item ev-item">
-        <div class="ev-top">
-          <div class="li-main">
-            ${dateTile(v.date)}
-            <div class="li-text">
-              <strong>${escapeHtml(v.title || "")}</strong>
-              <div class="item-meta">${escapeHtml(v.date || "")}${v.notes ? " · " + escapeHtml(v.notes) : ""}${v.createdBy ? " · by " + escapeHtml(v.createdBy) : ""}</div>
-            </div>
+      el.innerHTML = list.map(([key, t]) => {
+        const st = taskStatus(t);
+        const meta = `For ${escapeHtml(taskAssigneeName(t))}${t.createdBy ? " · from " + escapeHtml(t.createdBy) : ""}`;
+        const resp = st === "completed" && t.respondedBy ? `<div class="item-meta">Completed by ${escapeHtml(t.respondedBy)}</div>` : "";
+        const reason = st === "rejected"
+          ? `<div class="reason-box"><strong>${escapeHtml(t.respondedBy || taskAssigneeName(t))} rejected this task</strong>${t.rejectReason ? " — " + escapeHtml(t.rejectReason) : ""}</div>` : "";
+        const acts = taskActions(key, t);
+        const admin = adminControls("tasks", key);
+        return `<div class="row-card">
+          <div class="row-top">
+            <div class="task-ic ${st}"><svg class="ic"><use href="#${STATUS_ICON[st]}"/></svg></div>
+            <div class="li-text"><strong class="${st === "completed" ? "done" : ""}">${escapeHtml(t.title || "")}</strong>
+              <div class="item-meta">${meta}</div>${resp}</div>
+            <span class="badge ${STATUS_BADGE[st]}">${STATUS_LABEL[st]}</span>
           </div>
-          ${ctrl}
-        </div>
-        ${mine}
-        ${rsvp}
-      </div>`;
+          ${reason}
+          ${acts || admin ? `<div class="actions-row">${acts}${admin ? `<span style="margin-left:auto"></span>${admin}` : ""}</div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    /* ================= Events (requests + accept / decline with reason) ================= */
+    function addEvent() {
+      const title = document.getElementById("eventTitle").value.trim();
+      const date = document.getElementById("eventDate").value;
+      const notes = document.getElementById("eventNotes").value.trim();
+      if (!title || !date) { toast("Add a title and a date"); return; }
+      db.ref("events").push({
+        title, date, notes, createdBy: currentUser.name, createdById: currentUser.id, ts: Date.now(),
+        responses: { [currentUser.id]: { name: currentUser.name, status: "accepted", reason: "", ts: Date.now() } }
+      });
+      document.getElementById("eventTitle").value = "";
+      document.getElementById("eventNotes").value = "";
+      toast("Event request sent to the family");
+    }
+
+    function respondEvent(key, status) {
+      const path = `events/${key}/responses/${currentUser.id}`;
+      if (status === "accepted") {
+        db.ref(path).set({ name: currentUser.name, status: "accepted", reason: "", ts: Date.now() });
+        toast("You accepted the event");
+      } else {
+        const ev = eventsData[key] || {};
+        askReason({ title: "Decline event", hint: `Why can’t you join “${ev.title || "this event"}”?`, required: true, confirm: "Decline" }, reason => {
+          db.ref(path).set({ name: currentUser.name, status: "rejected", reason, ts: Date.now() });
+          toast("You declined the event");
+        });
+      }
+    }
+
+    function livingCount() { return Object.values(usersMap).filter(u => u.status !== "deceased").length; }
+    function rsvpSummary(ev) {
+      const r = Object.values(ev.responses || {});
+      const acc = r.filter(x => x.status === "accepted").length;
+      const rej = r.filter(x => x.status === "rejected").length;
+      return { acc, rej, wait: Math.max(livingCount() - acc - rej, 0) };
+    }
+    function myRsvp(ev) { return currentUser && ev.responses ? ev.responses[currentUser.id] : null; }
+    function todayStr() { return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+
+    function rsvpButtons(key, ev) {
+      const my = myRsvp(ev);
+      const k = escapeHtml(key);
+      if (!my) {
+        return `<button class="btn-sm btn-success" onclick="respondEvent('${k}','accepted')"><svg class="ic sm"><use href="#i-tick"/></svg>Accept</button>
+                <button class="btn-sm btn-danger" onclick="respondEvent('${k}','rejected')"><svg class="ic sm"><use href="#i-x"/></svg>Decline</button>`;
+      }
+      if (my.status === "accepted") {
+        return `<span class="badge ok">You accepted</span><button class="btn-sm" onclick="respondEvent('${k}','rejected')">Change to decline</button>`;
+      }
+      return `<span class="badge no">You declined</span><button class="btn-sm" onclick="respondEvent('${k}','accepted')">Accept instead</button>`;
     }
 
     function renderEventsList() {
       const el = document.getElementById("eventsList");
       const titleEl = document.getElementById("eventsListTitle");
       const clearBtn = document.getElementById("clearDateFilterBtn");
-      if (!el) return;
+      if (!el || !currentUser) return;
 
-      titleEl.textContent = selectedCalDate ? `Events on ${selectedCalDate}` : "All Scheduled Events";
+      titleEl.textContent = selectedCalDate ? `Events on ${selectedCalDate}` : "Family Events";
       clearBtn.classList.toggle("hidden", !selectedCalDate);
 
       const entries = Object.entries(eventsData)
@@ -2667,41 +2611,77 @@
         .sort((a, b) => (a[1].date || "").localeCompare(b[1].date || ""));
 
       if (!entries.length) {
-        el.innerHTML = `<p class="empty">${selectedCalDate ? "No events on this date." : "No events scheduled yet."}</p>`;
+        el.innerHTML = `<p class="empty">${selectedCalDate ? "No events on this date." : "No events yet. Request one above."}</p>`;
         return;
       }
-      el.innerHTML = entries.map(([key, v]) => eventItemHtml(key, v)).join("");
+
+      el.innerHTML = entries.map(([key, v]) => {
+        const s = rsvpSummary(v);
+        const my = myRsvp(v);
+        const resp = Object.values(v.responses || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        const respList = resp.length ? `<details class="rsvp-list"><summary>See who replied (${resp.length})</summary>
+          ${resp.map(r => `<div class="rsvp-item">${avatarHtml(r.name, "xs")}
+            <div class="li-text"><strong style="font-size:14px">${escapeHtml(r.name || "")} <span class="badge ${r.status === "accepted" ? "ok" : "no"}" style="margin-left:4px">${r.status === "accepted" ? "Accepted" : "Declined"}</span></strong>
+            ${r.reason ? `<div class="item-meta">“${escapeHtml(r.reason)}”</div>` : ""}</div></div>`).join("")}
+        </details>` : "";
+        const myReason = my && my.status === "rejected" && my.reason ? `<div class="reason-box small">Your reason: ${escapeHtml(my.reason)}</div>` : "";
+        const admin = adminControls("events", key);
+        return `<div class="row-card">
+          <div class="row-top">
+            ${dateTile(v.date)}
+            <div class="li-text"><strong>${escapeHtml(v.title || "")}</strong>
+              <div class="item-meta">${escapeHtml(v.date || "")}${v.notes ? " · " + escapeHtml(v.notes) : ""}</div>
+              ${v.createdBy ? `<div class="item-meta">Requested by ${escapeHtml(v.createdBy)}</div>` : ""}</div>
+          </div>
+          <div class="rsvp-chips">
+            <span class="badge ok">${s.acc} accepted</span><span class="badge no">${s.rej} declined</span><span class="badge wait">${s.wait} waiting</span>
+          </div>
+          <div class="actions-row">${rsvpButtons(key, v)}</div>
+          ${myReason}
+          ${respList}
+          ${admin ? `<div class="actions-row" style="justify-content:flex-end">${admin}</div>` : ""}
+        </div>`;
+      }).join("");
     }
 
+    /* ================= Home dashboard ================= */
     function renderHomeDashboard() {
-      document.getElementById("homeMembersCount").textContent = Object.keys(usersMap).length;
+      if (!currentUser) return;
+      document.getElementById("homeMembersCount").textContent = livingCount();
 
-      const sortedEvents = Object.values(eventsData).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-      document.getElementById("homeEventsCount").textContent = sortedEvents.length;
-      document.getElementById("homeEventsPreview").innerHTML = sortedEvents.slice(0, 4).map(ev => `
-        <div class="list-item">
+      const today = todayStr();
+      const upcoming = Object.entries(eventsData)
+        .filter(([, ev]) => (ev.date || "") >= today)
+        .sort((a, b) => (a[1].date || "").localeCompare(b[1].date || ""));
+      document.getElementById("homeEventsCount").textContent = upcoming.length;
+
+      document.getElementById("homeEventsPreview").innerHTML = upcoming.slice(0, 4).map(([key, ev]) => {
+        const my = myRsvp(ev);
+        const tag = !my ? `<span class="badge wait">Reply</span>` : my.status === "accepted" ? `<span class="badge ok">Going</span>` : `<span class="badge no">Declined</span>`;
+        return `<div class="list-item">
           <div class="li-main">${dateTile(ev.date)}<div class="li-text"><strong>${escapeHtml(ev.title || "")}</strong><div class="item-meta">${escapeHtml(ev.notes || ev.date || "")}</div></div></div>
-        </div>
-      `).join("") || `<p class="empty">No upcoming events.</p>`;
+          ${tag}
+        </div>`;
+      }).join("") || `<p class="empty">No upcoming events.</p>`;
 
-      const myOpen = Object.entries(tasksData).filter(([, t]) => isMyTask(t) && taskStatus(t) === "pending");
+      const needReply = upcoming.filter(([, ev]) => !myRsvp(ev));
+      document.getElementById("homeReplyCount").textContent = needReply.length;
+      document.getElementById("homeReplyCard").classList.toggle("hidden", !needReply.length);
+      document.getElementById("homeReplyList").innerHTML = needReply.slice(0, 3).map(([key, ev]) => `
+        <div class="quick-row">
+          <div class="li-main">${dateTile(ev.date)}<div class="li-text"><strong>${escapeHtml(ev.title || "")}</strong>
+            <div class="item-meta">${ev.createdBy ? "From " + escapeHtml(ev.createdBy) : escapeHtml(ev.date || "")}</div></div></div>
+          <div class="actions-row">${rsvpButtons(key, ev)}</div>
+        </div>`).join("");
+
+      const myOpen = Object.entries(tasksData).filter(([, t]) => isForMe(t) && taskStatus(t) === "pending");
       document.getElementById("homeTasksCount").textContent = myOpen.length;
       document.getElementById("homeTasksPreview").innerHTML = myOpen.slice(0, 4).map(([key, t]) => `
-        <div class="list-item task-item">
-          <div class="li-text">
-            <strong class="t-title">${escapeHtml(t.title || "")}</strong>
-            <div class="item-meta">${t.createdBy ? "From " + escapeHtml(t.createdBy) : "Assigned to you"}</div>
-          </div>
-          ${taskActionsHtml(key, t)}
-        </div>
-      `).join("") || `<p class="empty">You have no open tasks.</p>`;
-
-      const pi = pendingInviteCount();
-      document.getElementById("homeInvitesCount").textContent = pi;
-      const banner = document.getElementById("homeInviteBanner");
-      banner.classList.toggle("hidden", !pi);
-      if (pi) document.getElementById("homeInviteText").textContent =
-        `${pi} family ${pi === 1 ? "event is" : "events are"} waiting for your reply.`;
+        <div class="quick-row">
+          <div class="li-main"><div class="task-ic pending"><svg class="ic"><use href="#i-check"/></svg></div>
+            <div class="li-text"><strong>${escapeHtml(t.title || "")}</strong><div class="item-meta">${t.createdBy ? "From " + escapeHtml(t.createdBy) : ""}</div></div></div>
+          <div class="actions-row">${taskActions(key, t)}</div>
+        </div>`).join("") || `<p class="empty">You have no open tasks.</p>`;
 
       const newsEntries = Object.values(newsData).reverse();
       document.getElementById("homeNewsPreview").innerHTML = newsEntries.slice(0, 3).map(n => `
@@ -2710,8 +2690,7 @@
             ${avatarHtml(n.author, "sm")}
             <div class="li-text"><strong>${escapeHtml(n.title || "")}</strong><div class="news-body">${escapeHtml(n.body || "")}</div><div class="item-meta">${escapeHtml(n.author || "")}</div></div>
           </div>
-        </div>
-      `).join("") || `<p class="empty">No family news posted yet.</p>`;
+        </div>`).join("") || `<p class="empty">No family news posted yet.</p>`;
     }
 
     function bindAppListeners() {
@@ -2723,7 +2702,6 @@
       db.ref("tree").on("value", snap => {
         treeData = snap.val() || {};
         renderTree();
-        refreshProfileIfVisible();
       });
 
       db.ref("events").on("value", snap => {
@@ -2731,15 +2709,13 @@
         renderCalendar();
         renderEventsList();
         renderHomeDashboard();
-        updateBadges();
       });
 
       db.ref("tasks").on("value", snap => {
         tasksData = snap.val() || {};
         renderTasks();
         renderHomeDashboard();
-        updateBadges();
-        refreshProfileIfVisible();
+        renderProfile();
       });
 
       db.ref("polls").on("value", snap => {
