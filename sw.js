@@ -15,13 +15,20 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: "Our Family", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Our Family", {
-    body: d.body || "",
-    icon: "icons/icon-192.png",
-    badge: "icons/favicon-32.png",
-    tag: d.tag || undefined,
-    data: { tab: d.tab || "home" }
-  }));
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.title || "Our Family", {
+      body: d.body || "",
+      icon: "icons/icon-192.png",
+      badge: "icons/favicon-32.png",
+      tag: d.tag || undefined,
+      data: { tab: d.tab || "home" }
+    });
+    // App-icon badge: number of notifications still waiting (the app sets the exact unread total when opened)
+    try {
+      const n = (await self.registration.getNotifications()).length;
+      if (self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(Math.max(n, 1));
+    } catch (_) {}
+  })());
 });
 
 self.addEventListener("notificationclick", (e) => {
