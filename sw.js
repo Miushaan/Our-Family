@@ -1,42 +1,28 @@
-/* Our Family service worker: offline shell + push notifications */
-const CACHE = "our-family-v1";
-const SHELL = ["./", "./index.html"];
+/* Our Family service worker — push notifications.
+   If you already have a sw.js with caching, keep it and just add the two handlers below. */
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener("fetch", (e) => {
-  const r = e.request;
-  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;   // never touch Firebase / Worker calls
-  e.respondWith(fetch(r).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); return res; }).catch(() => caches.match(r).then((m) => m || caches.match("./index.html"))));
-});
-
-self.addEventListener("push", (e) => {
+self.addEventListener("push", event => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: "Our Family", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil((async () => {
-    await self.registration.showNotification(d.title || "Our Family", {
-      body: d.body || "",
-      icon: "icons/icon-192.png",
-      badge: "icons/favicon-32.png",
-      tag: d.tag || undefined,
-      data: { tab: d.tab || "home" }
-    });
-    // App-icon badge: number of notifications still waiting (the app sets the exact unread total when opened)
-    try {
-      const n = (await self.registration.getNotifications()).length;
-      if (self.navigator && self.navigator.setAppBadge) await self.navigator.setAppBadge(Math.max(n, 1));
-    } catch (_) {}
-  })());
+  try { d = event.data ? event.data.json() : {}; } catch (_) { d = { title: "Our Family", body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(d.title || "Our Family", {
+    body: d.body || "",
+    tag: d.tag || undefined,
+    icon: "icons/icon-192.png",
+    badge: "icons/favicon-32.png",
+    data: { tab: d.tab || "home" },
+  }));
 });
 
-self.addEventListener("notificationclick", (e) => {
-  e.notification.close();
-  const tab = (e.notification.data && e.notification.data.tab) || "home";
-  e.waitUntil((async () => {
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const tab = (event.notification.data && event.notification.data.tab) || "home";
+  event.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const c of list) { await c.focus(); c.postMessage({ type: "open-tab", tab }); return; }
+    for (const c of list) {
+      if ("focus" in c) { await c.focus(); c.postMessage({ type: "open-tab", tab }); return; }
+    }
     await self.clients.openWindow("./?tab=" + encodeURIComponent(tab));
   })());
 });

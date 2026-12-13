@@ -493,6 +493,99 @@
     .tp-cap { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tp-sub { font-size: 11.5px; color: var(--muted); }
 
+
+    /* ---------- Family tree v3: children hang from their own parent(s) ---------- */
+    .ftree { position: relative; color: var(--line); }
+    .ftree .froot { display: flex; align-items: flex-start; justify-content: center; gap: 56px; }
+    .ftree .tnode { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .ftree .kids { display: flex; align-items: flex-start; justify-content: center; gap: 44px; margin-top: 76px; }
+    .ftree .kc { display: flex; align-items: flex-start; justify-content: center; gap: 30px; }
+    .ftree .kid { display: flex; flex-direction: column; align-items: center; }
+    .ftree svg.tlines { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
+    .ftree .hh, .ftree .tnode-title { position: relative; z-index: 1; }
+
+
+    /* ---------- Family tree v4: modern look, roomier ---------- */
+    .tree-scroll { background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px); background-size: 22px 22px; border-radius: 18px; }
+    .ftree { color: #94a0c4; padding: 40px 56px 56px; }
+    :root[data-theme="dark"] .ftree { color: var(--line); }
+    .ftree .froot { gap: 180px; }
+    .ftree .kids { gap: 120px; margin-top: 120px; }
+    .ftree .kc { gap: 56px; }
+    .ftree .hh { gap: 0; }
+    .ftree .tp-link { width: 34px; height: 34px; margin: 0 -2px; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; box-shadow: var(--shadow-sm); z-index: 2; }
+    .ftree .tp-link .ic { width: 15px; height: 15px; }
+    .ftree button.tp {
+      position: relative; width: 196px; min-width: 196px; max-width: 196px; padding: 12px 14px 12px 16px; gap: 11px;
+      border: 1px solid var(--border); border-radius: 18px; background: var(--surface);
+      box-shadow: 0 1px 2px rgba(15,21,48,.05), 0 10px 26px rgba(15,21,48,.08); overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .ftree button.tp::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--border-strong); }
+    .ftree button.tp.m { border-color: var(--border); } .ftree button.tp.m::before { background: linear-gradient(180deg,#60a5fa,#3b6df0); }
+    .ftree button.tp.f { border-color: var(--border); } .ftree button.tp.f::before { background: linear-gradient(180deg,#f9a8d4,#ec4899); }
+    .ftree button.tp:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,21,48,.06), 0 16px 34px rgba(15,21,48,.16); }
+    .ftree button.tp.me { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft), 0 10px 26px rgba(59,109,240,.2); }
+    .ftree .tp-text { gap: 1px; }
+    .ftree .tp-text strong { font-size: 14px; font-weight: 750; letter-spacing: -.01em; }
+    .ftree .tp-cap { font-size: 9.5px; letter-spacing: .07em; color: var(--primary); }
+    .ftree button.tp.f .tp-cap { color: var(--pink); }
+    .ftree .tp-sub { font-size: 12px; }
+    .ftree .tnode-title { margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+    @media (max-width: 899px) {
+      .ftree { padding: 28px 28px 40px; }
+      .ftree .froot { gap: 110px; } .ftree .kids { gap: 80px; margin-top: 96px; } .ftree .kc { gap: 40px; }
+      .ftree button.tp { width: 176px; min-width: 176px; max-width: 176px; }
+    }
+
+
+    /* ---------- Family tree v5: uniform info cards, sibling types, tools ---------- */
+    .tree-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 14px 12px; }
+    .tree-tools .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+    .tree-tools .lg { display: inline-flex; align-items: center; gap: 7px; }
+    .tree-tools .lg em { font-style: normal; font-weight: 500; opacity: .8; }
+    .tree-tools .ln { display: inline-block; width: 26px; height: 0; border-top: 2px solid #94a0c4; }
+    .tree-tools .ln.dash { border-top: 2px dashed #e29a1d; }
+    .tree-tools .sw { width: 6px; height: 16px; border-radius: 3px; background: #3b6df0; }
+    .tree-tools .sw.f { background: #ec4899; }
+    .tree-tools .zoom { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 3px; box-shadow: var(--shadow-sm); }
+    .tree-tools .zoom button { min-height: 0; height: 32px; min-width: 34px; padding: 0 10px; border-radius: 11px; border: none; background: transparent; font-weight: 750; font-size: 14px; color: var(--text); }
+    .tree-tools .zoom button:hover { background: var(--surface-alt); }
+    .tree-tools .zoom span { min-width: 44px; text-align: center; font-size: 12.5px; font-weight: 750; color: var(--muted); }
+    .tzoom { position: relative; margin: 0 auto; }
+    .tzoom .ftree { min-width: 0; position: absolute; left: 0; top: 0; }
+    .ftree .kc { position: relative; flex-direction: column; align-items: center; gap: 0; }
+    .ftree .kc-row { display: flex; align-items: flex-start; justify-content: center; gap: 56px; }
+    .ftree .kc-tag { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 3; white-space: nowrap; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); box-shadow: var(--shadow-sm); }
+    .ftree .kc-tag.full { color: var(--primary); border-color: var(--primary-soft); background: var(--surface); }
+    .ftree .kc-tag.half { color: #b9770e; border-color: rgba(226,154,29,.45); background: var(--surface); }
+    .ftree .kids { gap: 130px; margin-top: 130px; }
+    .ftree button.tp, .ftree .tp.unknown {
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px;
+      width: 264px; min-width: 264px; max-width: 264px; height: 176px; min-height: 176px; padding: 14px 14px 12px 18px;
+    }
+    .ftree .tp-head { display: flex; align-items: center; gap: 11px; height: 44px; }
+    .ftree .tp-head .avatar { flex-shrink: 0; width: 40px; height: 40px; font-size: 14px; }
+    .ftree .tp-text { min-width: 0; flex: 1; }
+    .ftree .tp-text strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; font-size: 14px; line-height: 1.2; }
+    .ftree .tp-cap { display: block; min-height: 12px; }
+    .ftree .tp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; padding-top: 10px; border-top: 1px dashed var(--border); text-align: left; }
+    .ftree .tp-grid span { display: flex; flex-direction: column; min-width: 0; }
+    .ftree .tp-grid .wide { grid-column: 1 / -1; }
+    .ftree .tp-grid small { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); line-height: 1.1; }
+    .ftree .tp-grid b { font-size: 12.5px; font-weight: 650; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+    .ftree .tp-grid .blank { color: var(--border-strong); font-weight: 500; }
+    .ftree .tp-grid .st.on { color: var(--success); } .ftree .tp-grid .st.off { color: var(--muted); }
+    .ftree .rel-pill { position: absolute; top: 9px; right: 10px; font-size: 9.5px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+    .ftree .rel-pill.full { background: var(--primary-soft); color: var(--primary); }
+    .ftree .rel-pill.half { background: var(--amber-soft); color: var(--amber); }
+    .ftree button.tp.dead { opacity: .82; } .ftree button.tp.dead .avatar { filter: grayscale(1); }
+    @media (max-width: 899px) {
+      .ftree .kids { gap: 90px; margin-top: 110px; }
+      .ftree button.tp { width: 240px; min-width: 240px; max-width: 240px; }
+      .tree-tools { padding: 4px 8px 10px; }
+    }
+
     /* ---------- Profile ---------- */
     .profile-hero { text-align: center; padding: 26px 18px 20px; position: relative; }
     .profile-hero .avatar { margin: 0 auto 12px; box-shadow: 0 10px 24px rgba(59,109,240,.25); }
@@ -1537,7 +1630,7 @@
         return;
       }
 
-      await db.ref("signup_requests").push({
+      const signupRef = db.ref("signup_requests").push({
         name,
         username,
         password,
@@ -1547,6 +1640,8 @@
         motherId,
         requestedAt: Date.now()
       });
+      await signupRef;
+      notifyPush("signup", signupRef.key);
 
       statusEl.textContent = "Sign-up request submitted! You can sign in once approved.";
       document.getElementById("reqFullName").value = "";
@@ -1747,7 +1842,7 @@
       document.getElementById("moreBtn").classList.toggle("active", ["polls", "news", "admin", "settings"].includes(tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
       document.getElementById("topTitle").textContent = TAB_TITLES[tab] || "Our Family";
-      if (tab === "tree") requestAnimationFrame(() => centerTree());
+      if (tab === "tree") requestAnimationFrame(() => { applyTreeZoom(); centerTree(); });
       updateBadges();
       if (tab === "settings") refreshNotifUi();
       closeMore();
@@ -2286,19 +2381,36 @@
 
     const HEART_LINK = `<span class="tp-link"><svg class="ic fill"><use href="#i-heart"/></svg></span>`;
 
-    function treeCard(uid, caption = "") {
+    function fmtBorn(u) {
+      if (!u || !u.birthday) return "";
+      const d = new Date(u.birthday + "T00:00:00");
+      return isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    }
+    function treeCard(uid, caption = "", tag = "") {
       const u = usersMap[uid];
-      if (!u) return `<div class="tp"><span class="tp-text"><strong>Unknown</strong></span></div>`;
+      if (!u) return `<div class="tp unknown"><span class="tp-text"><strong>Unknown</strong></span></div>`;
       const g = u.gender === "male" ? "m" : u.gender === "female" ? "f" : "";
       const me = currentUser && currentUser.id === uid ? " me" : "";
-      const dead = "";
-      const sub = ageText(u);
-      return `<button type="button" class="tp ${g}${me}${dead}" onclick="openProfile('${escapeHtml(uid)}')">
-        ${avatarHtml(u.name, "sm")}
-        <span class="tp-text">
-          ${caption ? `<span class="tp-cap">${escapeHtml(caption)}</span>` : ""}
-          <strong>${escapeHtml(u.name)}</strong>
-          ${sub ? `<span class="tp-sub">${escapeHtml(sub)}</span>` : ""}
+      const dead = u.status === "deceased" ? " dead" : "";
+      const blank = `<span class="blank">—</span>`;
+      const v = x => x ? escapeHtml(x) : blank;
+      const gender = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "";
+      const tagHtml = tag === "full" ? `<span class="rel-pill full">Full</span>` : tag === "half" ? `<span class="rel-pill half">Half</span>` : "";
+      return `<button type="button" class="tp ${g}${me}${dead}" data-uid="${escapeHtml(uid)}" onclick="openProfile('${escapeHtml(uid)}')">
+        ${tagHtml}
+        <span class="tp-head">
+          ${avatarHtml(u.name, "sm")}
+          <span class="tp-text">
+            <span class="tp-cap">${caption ? escapeHtml(caption) : "&nbsp;"}</span>
+            <strong>${escapeHtml(u.name || "")}</strong>
+          </span>
+        </span>
+        <span class="tp-grid">
+          <span><small>Born</small><b>${v(fmtBorn(u))}</b></span>
+          <span><small>Age</small><b>${v(ageText(u))}</b></span>
+          <span><small>Gender</small><b>${v(gender)}</b></span>
+          <span><small>Status</small><b class="st ${u.status === "deceased" ? "off" : "on"}">${u.status === "deceased" ? "Passed away" : "Living"}</b></span>
+          <span class="wide"><small>Phone</small><b>${v(u.phone)}</b></span>
         </span>
       </button>`;
     }
@@ -2351,42 +2463,155 @@
       return groups;
     }
 
-    function treeNode(g, ctx, asChildId, childCaption) {
+    function treeNode(g, ctx, asChildId, childCaption, childTag) {
       ctx.visited.add(g.id);
-      const multi = g.people.length > 2;
-      const cards = g.people.map((pid, i) => {
+      const people = g.people;
+      const cards = people.map((pid, i) => {
         let cap;
         if (asChildId) cap = pid === asChildId ? childCaption : "Spouse";
         else {
           const u = usersMap[pid] || {};
           cap = u.gender === "male" ? "Father" : u.gender === "female" ? "Mother" : "Parent";
         }
-        return (i ? HEART_LINK : "") + treeCard(pid, cap);
+        return (i ? HEART_LINK : "") + treeCard(pid, cap, asChildId && pid === asChildId ? childTag : "");
       }).join("");
 
       const titles = [...new Set(g.branches.map(b => b.title).filter(Boolean))].join(" · ");
 
-      const kidsHtml = g.kids.map((k, idx) => {
-        const u = usersMap[k.userId];
-        if (!u) return "";
-        let caption = getChildRoleLabel(u, idx);
-        if (multi) {
-          const others = k.parents.filter(p => p !== g.anchor).map(p => firstName((usersMap[p] || {}).name)).filter(Boolean);
-          if (others.length) caption += ` · with ${others.join(" & ")}`;
+      // Group children by exactly which parent(s) they belong to, so each child hangs from the right parent
+      const clusters = {};
+      g.kids.forEach(k => {
+        const idx = k.parents.map(p => people.indexOf(p)).filter(i => i >= 0).sort((x, y) => x - y);
+        const key = idx.join(",");
+        (clusters[key] = clusters[key] || { idx, kids: [] }).kids.push(k);
+      });
+      const clusterList = Object.values(clusters).sort((x, y) => {
+        const ax = x.idx.length ? x.idx.reduce((s, v) => s + v, 0) / x.idx.length : 0;
+        const ay = y.idx.length ? y.idx.reduce((s, v) => s + v, 0) / y.idx.length : 0;
+        return ax - ay || x.idx.length - y.idx.length;
+      });
+
+      const kidsHtml = clusterList.map(cl => {
+        const from = cl.idx.map(i => people[i]).join(",");
+        const n = cl.kids.length;
+        let kind, label;
+        if (cl.idx.length >= 2) {
+          kind = "full";
+          const others = people.length > 2 ? cl.idx.map(i => people[i]).filter(pid => pid !== g.anchor).map(pid => firstName((usersMap[pid] || {}).name)).filter(Boolean) : [];
+          label = (n > 1 ? "Full siblings" : "Child of both parents") + (others.length ? ` · with ${others.join(" & ")}` : "");
+        } else if (clusterList.length > 1 && cl.idx.length === 1) {
+          kind = "half";
+          label = `${n > 1 ? "Half siblings" : "Half sibling"} · via ${firstName((usersMap[people[cl.idx[0]]] || {}).name)}`;
+        } else {
+          kind = "plain";
+          label = n > 1 ? "Siblings" : "";
         }
-        const cg = ctx.personGroup[k.userId];
-        if (cg && !ctx.visited.has(cg.id)) {
-          return `<li>${treeNode(cg, ctx, k.userId, caption)}</li>`;
-        }
-        const spouse = k.spouseId && usersMap[k.spouseId] ? HEART_LINK + treeCard(k.spouseId, "Spouse") : "";
-        return `<li><div class="hh">${treeCard(k.userId, caption)}${spouse}</div></li>`;
+        const tag = kind === "plain" ? "" : kind;
+        const lis = cl.kids.map((k, idx) => {
+          const u = usersMap[k.userId];
+          if (!u) return "";
+          const caption = getChildRoleLabel(u, idx);
+          const cg = ctx.personGroup[k.userId];
+          if (cg && !ctx.visited.has(cg.id)) {
+            return `<div class="kid">${treeNode(cg, ctx, k.userId, caption, tag)}</div>`;
+          }
+          const spouse = k.spouseId && usersMap[k.spouseId] ? HEART_LINK + treeCard(k.spouseId, "Spouse") : "";
+          return `<div class="kid"><div class="hh">${treeCard(k.userId, caption, tag)}${spouse}</div></div>`;
+        }).join("");
+        return `<div class="kc ${kind}" data-from="${escapeHtml(from)}" data-kind="${kind}">${label ? `<span class="kc-tag ${kind}">${escapeHtml(label)}</span>` : ""}<div class="kc-row">${lis}</div></div>`;
       }).join("");
 
       return `<div class="tnode">
         ${titles ? `<span class="tnode-title">${escapeHtml(titles)}</span>` : ""}
         <div class="hh">${cards}</div>
-        ${kidsHtml ? `<ul>${kidsHtml}</ul>` : ""}
+        ${kidsHtml ? `<div class="kids">${kidsHtml}</div>` : ""}
       </div>`;
+    }
+
+    /* Draw connector lines: solid = full siblings / plain, dashed amber = half siblings */
+    function drawTreeLines() {
+      const ft = document.querySelector("#treeVisual .ftree");
+      if (!ft || !ft.offsetWidth) return;
+      const old = ft.querySelector("svg.tlines"); if (old) old.remove();
+      const base = ft.getBoundingClientRect();
+      const k = (base.width / ft.offsetWidth) || 1;
+      const R = el => { const r = el.getBoundingClientRect(); return { l: (r.left - base.left) / k, r: (r.right - base.left) / k, t: (r.top - base.top) / k, b: (r.bottom - base.top) / k, cx: ((r.left + r.right) / 2 - base.left) / k, cy: ((r.top + r.bottom) / 2 - base.top) / k }; };
+      const S = { solid: { d: "", h: "", dots: "" }, half: { d: "", h: "", dots: "" } };
+      ft.querySelectorAll(".tnode").forEach(node => {
+        const hh = node.querySelector(":scope > .hh");
+        const clusters = [...node.querySelectorAll(":scope > .kids > .kc")];
+        clusters.forEach((kc, ci) => {
+          const set = kc.dataset.kind === "half" ? S.half : S.solid;
+          const ids = kc.dataset.from.split(",").filter(Boolean);
+          const srcEls = ids.map(id => hh.querySelector(`[data-uid="${CSS.escape(id)}"]`)).filter(Boolean);
+          if (!srcEls.length) return;
+          const rs = srcEls.map(R);
+          let sx, sy = Math.max(...rs.map(r => r.b));
+          if (rs.length === 1) sx = rs[0].cx;
+          else {
+            rs.sort((p, q) => p.l - q.l);
+            sx = rs.length === 2 && rs[1].l >= rs[0].r ? (rs[0].r + rs[1].l) / 2 : (rs[0].cx + rs[rs.length - 1].cx) / 2;
+          }
+          const row = kc.querySelector(":scope > .kc-row");
+          const targets = [];
+          [...row.children].forEach(kid => {
+            const cand = [...kid.querySelectorAll(":scope > .tnode > .hh .tp, :scope > .hh .tp")];
+            const pick = cand.find(c => /^(Son|Daughter|Child)/i.test((c.querySelector(".tp-cap") || {}).textContent || "")) || cand[0];
+            if (pick) targets.push(R(pick));
+          });
+          if (!targets.length) return;
+          const kidsTop = Math.min(...targets.map(t => t.t));
+          const busY = Math.round(kidsTop - 40 - ci * 16);
+          set.dots += `<circle cx="${sx}" cy="${sy}" r="3.5"/>`;
+          targets.forEach(t => {
+            const dx = t.cx - sx, dir = dx > 0 ? 1 : -1, r = Math.min(18, Math.abs(dx) / 2, busY - sy - 2);
+            if (Math.abs(dx) < 2) set.d += `M${sx} ${sy}V${t.t - 1}`;
+            else set.d += `M${sx} ${sy}V${busY - r}Q${sx} ${busY} ${sx + dir * r} ${busY}H${t.cx - dir * r}Q${t.cx} ${busY} ${t.cx} ${busY + r}V${t.t - 1}`;
+            set.h += `M${t.cx - 4.5} ${t.t - 9}L${t.cx + 4.5} ${t.t - 9}L${t.cx} ${t.t - 1}Z`;
+          });
+          // put the label chip on the bus line, centred over the children
+          const tag = kc.querySelector(":scope > .kc-tag");
+          if (tag) tag.style.top = Math.round(busY - R(kc).t) + "px";
+        });
+      });
+      const svg = `<svg class="tlines" width="${ft.scrollWidth}" height="${ft.scrollHeight}" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#94a0c4" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${S.solid.d}"/></g>
+        <path d="${S.solid.h}" fill="#94a0c4"/><g fill="#94a0c4">${S.solid.dots}</g>
+        <g stroke="#e29a1d" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"><path d="${S.half.d}"/></g>
+        <path d="${S.half.h}" fill="#e29a1d"/><g fill="#e29a1d">${S.half.dots}</g></svg>`;
+      ft.insertAdjacentHTML("beforeend", svg);
+    }
+    /* Zoom */
+    let treeZoom = 1;
+    function applyTreeZoom() {
+      const ft = document.querySelector("#treeVisual .ftree"), z = document.getElementById("tzoom");
+      if (!ft || !z) return;
+      ft.style.transformOrigin = "0 0"; ft.style.transform = `scale(${treeZoom})`;
+      z.style.width = ft.offsetWidth * treeZoom + "px"; z.style.height = ft.offsetHeight * treeZoom + "px";
+      const l = document.getElementById("tzLabel"); if (l) l.textContent = Math.round(treeZoom * 100) + "%";
+      drawTreeLines();
+    }
+    function treeZoomBy(f) { treeZoom = Math.min(1.6, Math.max(0.25, +(treeZoom * f).toFixed(3))); applyTreeZoom(); }
+    function treeZoomFit() {
+      const sc = document.getElementById("treeScroll"), ft = document.querySelector("#treeVisual .ftree");
+      if (!sc || !ft) return;
+      treeZoom = Math.min(1, Math.max(0.25, (sc.clientWidth - 8) / ft.offsetWidth)); applyTreeZoom(); sc.scrollLeft = 0;
+    }
+    function treeGoMe() {
+      const sc = document.getElementById("treeScroll"); if (sc) sc.dataset.centered = "";
+      centerTree();
+    }
+    let _treeRO = null;
+    function scheduleTreeLines() {
+      requestAnimationFrame(() => requestAnimationFrame(applyTreeZoom));
+      const ft = document.querySelector("#treeVisual .ftree");
+      if (ft && window.ResizeObserver) {
+        if (_treeRO) _treeRO.disconnect();
+        _treeRO = new ResizeObserver(() => { const z = document.getElementById("tzoom"), f = document.querySelector("#treeVisual .ftree"); if (z && f) { z.style.width = f.offsetWidth * treeZoom + "px"; z.style.height = f.offsetHeight * treeZoom + "px"; } drawTreeLines(); });
+        _treeRO.observe(ft.parentElement);
+        ft.querySelectorAll(".tnode").forEach(n => _treeRO.observe(n));
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyTreeZoom);
     }
 
     function enableDragScroll(el) {
@@ -2420,15 +2645,31 @@
           let roots = groups.filter(g => !g.people.some(p => childSet.has(p)));
           if (!roots.length) roots = [groups[0]];
           const ctx = { personGroup, visited: new Set() };
-          let html = roots.map(g => `<li>${treeNode(g, ctx, null)}</li>`).join("");
-          groups.forEach(g => { if (!ctx.visited.has(g.id)) html += `<li>${treeNode(g, ctx, null)}</li>`; });
+          let html = roots.map(g => `<div class="troot">${treeNode(g, ctx, null)}</div>`).join("");
+          groups.forEach(g => { if (!ctx.visited.has(g.id)) html += `<div class="troot">${treeNode(g, ctx, null)}</div>`; });
           const prevScroll = document.getElementById("treeScroll");
           const keepL = prevScroll ? prevScroll.scrollLeft : 0, keepT = prevScroll ? prevScroll.scrollTop : 0;
-          el.innerHTML = `<div class="tree-scroll" id="treeScroll"><div class="ftree"><ul class="root">${html}</ul></div></div>`;
+          el.innerHTML = `<div class="tree-tools">
+            <div class="legend">
+              <span class="lg"><i class="ln solid"></i>Full siblings</span>
+              <span class="lg"><i class="ln dash"></i>Half siblings <em>(one shared parent)</em></span>
+              <span class="lg"><i class="sw m"></i>Male</span>
+              <span class="lg"><i class="sw f"></i>Female</span>
+            </div>
+            <div class="zoom">
+              <button type="button" onclick="treeGoMe()" title="Jump to me">Me</button>
+              <button type="button" onclick="treeZoomBy(1/1.15)" aria-label="Zoom out">−</button>
+              <span id="tzLabel">${Math.round(treeZoom * 100)}%</span>
+              <button type="button" onclick="treeZoomBy(1.15)" aria-label="Zoom in">+</button>
+              <button type="button" onclick="treeZoomFit()">Fit</button>
+            </div>
+          </div>
+          <div class="tree-scroll" id="treeScroll"><div class="tzoom" id="tzoom"><div class="ftree"><div class="froot">${html}</div></div></div></div>`;
           const sc = document.getElementById("treeScroll");
           sc.dataset.centered = prevScroll ? (prevScroll.dataset.centered || "") : "";
           if (prevScroll) { sc.scrollLeft = keepL; sc.scrollTop = keepT; }
           enableDragScroll(sc);
+          scheduleTreeLines();
         }
       }
       renderMembers();
@@ -3397,10 +3638,10 @@
     /* ================= Push notifications (Cloudflare Worker) ================= */
     // 1) Deploy the Worker in /worker, then put its address here:
     const PUSH_API = "https://our-family.sa-noo12247.workers.dev";
-    const VAPID_PUBLIC_KEY = "PASTE_YOUR_PUBLIC_KEY_HERE";
+    const VAPID_PUBLIC_KEY = "BEBUiZg8KGDnEFryXeFc2P-me1PmBuX2E-t8sJe2ZDV38VTL-CK5zr8xthTpSrxTVtgfQHghmC7_zrIZsj8ZWuw";   // must match VAPID_PUBLIC_KEY in the Worker
     const NOTIF_SNOOZE_KEY = "our_family_notif_snooze";
 
-    function pushConfigured() { return !/YOUR-SUBDOMAIN/.test(PUSH_API) && !!VAPID_PUBLIC_KEY; }
+    function pushConfigured() { return !/YOUR-SUBDOMAIN/.test(PUSH_API) && /^[A-Za-z0-9_-]{86,90}$/.test(VAPID_PUBLIC_KEY); }
     function pushSupported() { return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
     function b64urlToBytes(s) {
       s = String(s).replace(/-/g, "+").replace(/_/g, "/");
@@ -3416,6 +3657,13 @@
     function swReady() {
       return Promise.race([navigator.serviceWorker.ready, new Promise((_, rej) => setTimeout(() => rej(new Error("service worker not ready")), 6000))]);
     }
+    function subKeyMatches(sub) {
+      try {
+        const k = sub.options && sub.options.applicationServerKey; if (!k) return true;
+        const a = new Uint8Array(k), b = b64urlToBytes(VAPID_PUBLIC_KEY);
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+      } catch (_) { return true; }
+    }
     async function getPushSub() {
       try { return await (await swReady()).pushManager.getSubscription(); } catch (_) { return null; }
     }
@@ -3426,7 +3674,7 @@
       if (!pushSupported()) return "unsupported";
       if (!pushConfigured()) return "unconfigured";
       if (Notification.permission === "denied") return "blocked";
-      if (Notification.permission === "granted" && await getPushSub()) return "on";
+      if (Notification.permission === "granted") { const sub = await getPushSub(); if (sub && subKeyMatches(sub)) return "on"; }
       return "off";
     }
 
@@ -3444,6 +3692,7 @@
         }
         const reg = await swReady();
         let sub = await reg.pushManager.getSubscription();
+        if (sub && !subKeyMatches(sub)) { try { await sub.unsubscribe(); } catch (_) {} sub = null; }   // old key -> re-subscribe
         if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlToBytes(VAPID_PUBLIC_KEY) });
         await savePushSub(sub);
         return "on";
@@ -3521,9 +3770,7 @@
         if (st === "on") return;
       }
       if (st === "on" || st === "unsupported" || st === "unconfigured") return;
-      let until = 0;
-      try { until = Number(localStorage.getItem(NOTIF_SNOOZE_KEY) || 0); } catch (_) {}
-      if (Date.now() < until) return;
+      if (notifPromptDismissed) return;   // "Not now" only hides it until the app is opened again
       showNotifModal(st);
     }
     function showNotifModal(st) {
@@ -3545,8 +3792,9 @@
       document.getElementById("notifModal").classList.remove("hidden");
     }
     function hideNotifModal() { document.getElementById("notifModal").classList.add("hidden"); }
+    let notifPromptDismissed = false;
     function snoozeNotifModal() {
-      try { localStorage.setItem(NOTIF_SNOOZE_KEY, String(Date.now() + 3 * 86400000)); } catch (_) {}
+      notifPromptDismissed = true;
       hideNotifModal();
     }
     async function notifModalAction() {
@@ -3558,21 +3806,32 @@
 
     /* Ask the Worker to push a new event / task / news / poll to the family */
     function notifyPush(type, id) {
-      if (!pushConfigured() || !id || !currentUser) return;
+      if (!pushConfigured() || !id) return;
       try {
-        fetch(PUSH_API + "/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type, id, senderId: currentUser.id }), keepalive: true }).catch(() => {});
+        fetch(PUSH_API + "/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type, id, senderId: currentUser ? currentUser.id : null }), keepalive: true }).catch(() => {});
+      } catch (_) {}
+    }
+
+    /* Admin is using the app when a request arrives: show it right away (same tag as the push, so it never shows twice) */
+    async function alertNewSignup(key, r) {
+      toast(`New sign-up request: ${r.name || "someone"}`);
+      try {
+        if ("Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
+          const reg = await swReady();
+          await reg.showNotification("New sign-up request", { body: `${r.name || ""} (@${r.username || ""}) is waiting for your approval.`, tag: "signup-" + key, icon: "icons/icon-192.png", data: { tab: "admin" } });
+        }
       } catch (_) {}
     }
 
     /* Open the right tab when a notification is tapped */
     function handleDeepLink() {
       const tab = new URLSearchParams(location.search).get("tab");
-      if (tab && TAB_TITLES[tab] && tab !== "admin" && tab !== "profile") switchTab(tab);
+      if (tab && TAB_TITLES[tab] && (tab !== "admin" || isSuperAdmin()) && tab !== "profile") switchTab(tab);
     }
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("message", e => {
         const d = e.data || {};
-        if (d.type === "open-tab" && currentUser && TAB_TITLES[d.tab] && d.tab !== "admin" && d.tab !== "profile") switchTab(d.tab);
+        if (d.type === "open-tab" && currentUser && TAB_TITLES[d.tab] && (d.tab !== "admin" || isSuperAdmin()) && d.tab !== "profile") switchTab(d.tab);
       });
     }
 
@@ -3628,9 +3887,16 @@
     }
 
     function bindAppListeners() {
+      let signupFirst = true;
       db.ref("signup_requests").on("value", snap => {
+        const prev = signupRequestsData || {};
         signupRequestsData = snap.val() || {};
+        if (!signupFirst && isSuperAdmin()) {
+          Object.entries(signupRequestsData).forEach(([k, r]) => { if (!prev[k]) alertNewSignup(k, r); });
+        }
+        signupFirst = false;
         renderSignUpRequests();
+        updateBadges();
       });
 
       db.ref("tree").on("value", snap => {
