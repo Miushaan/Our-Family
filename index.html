@@ -802,6 +802,31 @@
     .fc-del { border: none; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px 6px; min-height: 0; }
     .fc-add { display: flex; gap: 8px; margin-top: 10px; }
     .fc-add input { flex: 1; min-width: 0; }
+
+    /* ---------- Full-screen login + PIN pad ---------- */
+    .auth-wrap { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(28px + var(--safe-top)) 22px calc(28px + var(--safe-bottom)); }
+    .auth-card { max-width: 440px; margin: auto 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+    .auth-wrap .user-chips-grid { max-height: 32vh; }
+    .pin-screen { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: calc(24px + var(--safe-top)) 22px calc(24px + var(--safe-bottom));
+      background: radial-gradient(60% 45% at 10% 0%, rgba(16,185,129,.22), transparent 70%), radial-gradient(60% 45% at 95% 10%, rgba(59,130,246,.22), transparent 70%), radial-gradient(70% 50% at 70% 100%, rgba(236,72,153,.20), transparent 70%), var(--bg); }
+    .pin-box { width: 100%; max-width: 380px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: auto 0; }
+    .pin-box .logo-tile { margin-bottom: 10px; }
+    .pin-box h1 { font-size: 26px; font-weight: 850; letter-spacing: -.03em; }
+    .pin-hint { color: var(--muted); font-size: 13.5px; margin: 6px 0 4px; }
+    .pin-block { display: flex; flex-direction: column; align-items: center; }
+    .pin-dots { display: flex; gap: 16px; justify-content: center; margin: 14px 0 18px; }
+    .pin-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border-strong); background: transparent; transition: background .12s, transform .12s, border-color .12s; }
+    .pin-dots i.on { background: var(--primary); border-color: var(--primary); transform: scale(1.1); }
+    .pin-dots.shake { animation: pinShake .35s; }
+    .pin-dots.shake i { border-color: var(--danger); }
+    @keyframes pinShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+    .pin-keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; justify-content: center; }
+    .pin-keys button { width: 72px; height: 72px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 26px; font-weight: 650; box-shadow: var(--shadow-sm); }
+    .pin-keys button:active { background: var(--primary-soft); transform: scale(.94); }
+    .pin-keys button.ghost { border: 0; background: transparent; box-shadow: none; visibility: hidden; }
+    .pin-keys button.del { font-size: 20px; color: var(--muted); }
+    @media (max-height: 700px) { .pin-keys { grid-template-columns: repeat(3, 60px); gap: 10px; } .pin-keys button { width: 60px; height: 60px; font-size: 22px; } .pin-dots { margin: 8px 0 12px; } }
+    .pin-links { display: flex; gap: 10px; margin-top: 18px; justify-content: center; }
   </style>
 </head>
 <body>
@@ -875,11 +900,11 @@
             <label class="field-label" for="loginUsername">Username</label>
             <input id="loginUsername" type="text" placeholder="Tap your name above" autocomplete="username" autocapitalize="none" />
           </div>
-          <div>
-            <label class="field-label" for="loginPassword">Password</label>
-            <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" />
+          <div class="pin-block">
+            <label class="field-label" style="text-align:center">Enter your 4-digit PIN</label>
+            <div id="loginPinPad"></div>
+            <p class="pin-hint">First time signing in? Your PIN is <strong>1234</strong> — you’ll then choose your own.</p>
           </div>
-          <button class="btn-primary btn-block" onclick="signIn()">Sign In</button>
         </div>
         <div id="authError" class="error-msg"></div>
       </div>
@@ -897,8 +922,8 @@
               <input id="reqUsername" type="text" placeholder="e.g., aminath" autocapitalize="none" />
             </div>
             <div>
-              <label class="field-label" for="reqPassword">Password</label>
-              <input id="reqPassword" type="password" placeholder="Create password" />
+              <label class="field-label">Sign-in PIN</label>
+              <input value="1234 (default)" disabled />
             </div>
           </div>
           <div class="grid-form">
@@ -925,6 +950,21 @@
         </div>
         <div id="reqStatus" class="status-msg"></div>
         <div id="reqError" class="error-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SET PIN (full screen) -->
+  <div id="pinSetView" class="pin-screen hidden">
+    <div class="pin-box">
+      <div class="logo-tile lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="url(#familyHeartGrad)"><use href="#i-heart"/></svg></div>
+      <h1 id="pinSetTitle">Create your new PIN</h1>
+      <p id="pinSetSub" class="pin-hint"></p>
+      <div id="setPinPad"></div>
+      <div id="pinSetError" class="error-msg" style="text-align:center"></div>
+      <div class="pin-links">
+        <button type="button" class="btn-sm hidden" id="pinSetCancel" onclick="closeSetPin()">Cancel</button>
+        <button type="button" class="btn-sm" id="pinSetSignOut" onclick="signOut()">Sign out</button>
       </div>
     </div>
   </div>
@@ -1307,7 +1347,7 @@
               <div class="grid-form">
                 <div><label class="field-label" for="newUserName">Full name</label><input id="newUserName" placeholder="Full name" /></div>
                 <div><label class="field-label" for="newUserUsername">Username</label><input id="newUserUsername" placeholder="Login username" autocapitalize="none" /></div>
-                <div><label class="field-label" for="newUserPassword">Password</label><input id="newUserPassword" type="password" placeholder="Password" /></div>
+                <div><label class="field-label">Sign-in PIN</label><input value="1234 (default)" disabled /></div>
                 <div><label class="field-label" for="newUserGender">Gender</label>
                   <select id="newUserGender"><option value="male">Male (Father / Son / Grandpa)</option><option value="female">Female (Mother / Daughter / Grandma)</option></select></div>
                 <div><label class="field-label" for="newUserBirthday">Birthday (for birth order)</label><input id="newUserBirthday" type="date" /></div>
@@ -1626,6 +1666,7 @@
       document.getElementById("signInPanel").classList.toggle("hidden", !isSignIn);
       document.getElementById("signUpPanel").classList.toggle("hidden", isSignIn);
       if (!isSignIn) populateSignUpParentSelectors();
+      activePin = isSignIn ? loginPad : null;
     }
 
     function populateSignUpParentSelectors() {
@@ -1650,7 +1691,7 @@
       document.querySelectorAll(".login-user-chip").forEach(btn => {
         btn.classList.toggle("selected", btn.dataset.username === username);
       });
-      document.getElementById("loginPassword").focus();
+      loginPad.reset(); activePin = loginPad;
     }
 
     function renderLoginExistingUsers() {
@@ -1684,7 +1725,6 @@
     async function submitSignUpRequest() {
       const name = document.getElementById("reqFullName").value.trim();
       const username = document.getElementById("reqUsername").value.trim().toLowerCase();
-      const password = document.getElementById("reqPassword").value;
       const gender = document.getElementById("reqGender").value;
       const birthday = document.getElementById("reqBirthday").value;
       const fatherId = document.getElementById("reqFatherSelect").value || null;
@@ -1695,8 +1735,8 @@
       statusEl.textContent = "";
       errEl.textContent = "";
 
-      if (!name || !username || !password) {
-        errEl.textContent = "Please fill in your full name, desired username, and password.";
+      if (!name || !username) {
+        errEl.textContent = "Please fill in your full name and desired username.";
         return;
       }
 
@@ -1720,7 +1760,6 @@
       const signupRef = db.ref("signup_requests").push({
         name,
         username,
-        password,
         gender,
         birthday,
         fatherId,
@@ -1733,7 +1772,6 @@
       statusEl.textContent = "Sign-up request submitted! You can sign in once approved.";
       document.getElementById("reqFullName").value = "";
       document.getElementById("reqUsername").value = "";
-      document.getElementById("reqPassword").value = "";
       document.getElementById("reqBirthday").value = "";
       document.getElementById("reqFatherSelect").value = "";
       document.getElementById("reqMotherSelect").value = "";
@@ -1754,7 +1792,6 @@
       const newUserRef = await db.ref("users").push({
         name: req.name,
         username: (req.username || "").toLowerCase(),
-        password: req.password,
         gender: req.gender || "male",
         birthday: req.birthday || "",
         status: "living",
@@ -1820,6 +1857,7 @@
 
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
+      activePin = null;
 
       const admin = isSuperAdmin(user);
       document.getElementById("welcomeHeading").textContent = `Hello, ${(user.name || "").split(" ")[0]}`;
@@ -1853,35 +1891,110 @@
       setTimeout(maybeShowNotifPrompt, 2000);
     }
 
-    async function signIn() {
-      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
+    /* ---------- PIN pad + sign-in ---------- */
+    const DEFAULT_PIN = "1234";
+    function createPinPad(root, onDone) {
+      let val = "", busy = false;
+      root.innerHTML = `<div class="pin-dots"><i></i><i></i><i></i><i></i></div>
+        <div class="pin-keys">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join("")}
+        <button type="button" class="ghost" tabindex="-1" aria-hidden="true"></button><button type="button" data-k="0">0</button>
+        <button type="button" class="del" data-k="b" aria-label="Delete">⌫</button></div>`;
+      const dotsEl = root.querySelector(".pin-dots"), dots = [...dotsEl.children];
+      const paint = () => dots.forEach((d, i) => d.classList.toggle("on", i < val.length));
+      const pad = {
+        press(k) {
+          if (busy) return;
+          if (k === "b") val = val.slice(0, -1);
+          else if (val.length < 4) val += k;
+          paint();
+          if (val.length === 4) { busy = true; setTimeout(async () => { try { await onDone(val); } finally { busy = false; } }, 140); }
+        },
+        reset() { val = ""; paint(); },
+        shake() { dotsEl.classList.remove("shake"); void dotsEl.offsetWidth; dotsEl.classList.add("shake"); setTimeout(() => { pad.reset(); dotsEl.classList.remove("shake"); }, 380); }
+      };
+      root.querySelectorAll("button[data-k]").forEach(b => b.addEventListener("click", () => pad.press(b.dataset.k)));
+      return pad;
+    }
+    const loginPad = createPinPad(document.getElementById("loginPinPad"), pin => signInWithPin(pin));
+    const setPad = createPinPad(document.getElementById("setPinPad"), pin => onSetPinDone(pin));
+    let activePin = loginPad;
+    document.addEventListener("keydown", e => {
+      if (!activePin || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (/^\d$/.test(e.key)) activePin.press(e.key);
+      else if (e.key === "Backspace") activePin.press("b");
+    });
+
+    let pinFails = 0, pinLockUntil = 0;
+    async function signInWithPin(pin) {
       const errEl = document.getElementById("authError");
       errEl.textContent = "";
-
-      if (!username || !password) {
-        errEl.textContent = "Enter both username and password.";
-        return;
+      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+      if (!username) { errEl.textContent = "Tap your name first."; loginPad.shake(); return; }
+      if (Date.now() < pinLockUntil) {
+        errEl.textContent = `Too many wrong tries. Wait ${Math.ceil((pinLockUntil - Date.now()) / 1000)}s and try again.`;
+        loginPad.shake(); return;
       }
-
       const snap = await db.ref("users").once("value");
-      let matched = null;
+      let found = null;
       snap.forEach(child => {
         const u = child.val();
-        if (u && (u.username || "").toLowerCase() === username && u.password === password) {
-          matched = { id: child.key, ...u };
-        }
+        if (u && (u.username || "").toLowerCase() === username) found = { id: child.key, ...u };
       });
-
-      if (!matched) {
-        errEl.textContent = "Invalid username or password.";
-        return;
+      const ok = found && (found.pinSet ? String(found.pin) === pin : pin === DEFAULT_PIN);
+      if (!ok) {
+        if (++pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; }
+        errEl.textContent = "Wrong PIN. Try again.";
+        loginPad.shake(); return;
       }
-      if (matched.status === "deceased") {
+      if (found.status === "deceased") {
         errEl.textContent = "This memorial profile does not have active sign-in access.";
-        return;
+        loginPad.shake(); return;
       }
-      enterApp(matched);
+      pinFails = 0;
+      enterApp(found);
+      if (!found.pinSet) showSetPin(true);
+    }
+
+    /* ---------- Create / change PIN (full screen) ---------- */
+    let pinStep = 0, pinFirst = "", pinForced = false;
+    function pinSetText() {
+      const t = document.getElementById("pinSetTitle"), sub = document.getElementById("pinSetSub");
+      if (pinStep === 0) {
+        t.textContent = pinForced ? "Create your new PIN" : "Change your PIN";
+        sub.textContent = pinForced ? "Choose a 4-digit PIN you’ll remember. You’ll use it to sign in from now on." : "Enter a new 4-digit PIN.";
+      } else { t.textContent = "Confirm your PIN"; sub.textContent = "Enter the same 4 digits again."; }
+    }
+    function showSetPin(forced) {
+      pinForced = !!forced; pinStep = 0; pinFirst = "";
+      document.getElementById("pinSetError").textContent = "";
+      document.getElementById("pinSetCancel").classList.toggle("hidden", pinForced);
+      document.getElementById("pinSetSignOut").classList.toggle("hidden", !pinForced);
+      pinSetText();
+      document.getElementById("pinSetView").classList.remove("hidden");
+      setPad.reset(); activePin = setPad;
+    }
+    function closeSetPin() {
+      document.getElementById("pinSetView").classList.add("hidden");
+      activePin = null;
+    }
+    async function onSetPinDone(pin) {
+      const errEl = document.getElementById("pinSetError");
+      errEl.textContent = "";
+      if (pinStep === 0) {
+        if (pin === DEFAULT_PIN) { errEl.textContent = "Pick a PIN other than 1234."; setPad.shake(); return; }
+        pinFirst = pin; pinStep = 1; pinSetText(); setPad.reset(); return;
+      }
+      if (pin !== pinFirst) {
+        errEl.textContent = "The PINs didn’t match. Let’s start again.";
+        pinStep = 0; pinFirst = ""; pinSetText(); setPad.shake(); return;
+      }
+      try {
+        await db.ref("users/" + currentUser.id).update({ pin, pinSet: true, password: null });
+      } catch (e) { errEl.textContent = "Couldn’t save your PIN. Check your connection and try again."; setPad.shake(); pinStep = 0; pinSetText(); return; }
+      closeSetPin();
+      toast("PIN saved");
     }
 
     async function signOut() {
@@ -1899,6 +2012,7 @@
       });
       renderLoginExistingUsers();
       populateSignUpParentSelectors();
+      if (currentUser && usersMap[currentUser.id] && !usersMap[currentUser.id].pinSet && document.getElementById("pinSetView").classList.contains("hidden")) showSetPin(true);
       if (currentUser) {
         populateUserSelectors();
         renderTree();
@@ -2102,14 +2216,13 @@
 
       const name = document.getElementById("newUserName").value.trim();
       const username = document.getElementById("newUserUsername").value.trim().toLowerCase();
-      const password = document.getElementById("newUserPassword").value;
       const gender = document.getElementById("newUserGender").value;
       const birthday = document.getElementById("newUserBirthday").value;
       const status = document.getElementById("newUserStatus").value;
       const role = document.getElementById("newUserRole").value;
 
-      if (!name || !username || !password) {
-        statusEl.textContent = "Fill in full name, username, and password.";
+      if (!name || !username) {
+        statusEl.textContent = "Fill in full name and username.";
         return;
       }
 
@@ -2119,11 +2232,10 @@
         return;
       }
 
-      await db.ref("users").push({ name, username, password, gender, birthday, status, role });
-      statusEl.textContent = `Created member "${name}" (@${username}).`;
+      await db.ref("users").push({ name, username, gender, birthday, status, role });
+      statusEl.textContent = `Created member "${name}" (@${username}). Their starting PIN is 1234.`;
       document.getElementById("newUserName").value = "";
       document.getElementById("newUserUsername").value = "";
-      document.getElementById("newUserPassword").value = "";
       document.getElementById("newUserBirthday").value = "";
       document.getElementById("newUserStatus").value = "living";
     }
@@ -2241,7 +2353,6 @@
         bodyEl.innerHTML = `
           <div><label class="field-label">Full Name</label><input id="ed_name" value="${escapeHtml(r.name || "")}" /></div>
           <div><label class="field-label">Username</label><input id="ed_username" value="${escapeHtml(r.username || "")}" /></div>
-          <div><label class="field-label">Password</label><input id="ed_password" value="${escapeHtml(r.password || "")}" /></div>
           <div><label class="field-label">Gender</label>
             <select id="ed_gender">
               <option value="male" ${r.gender === "male" ? "selected" : ""}>Male (Father / Son / Grandpa)</option>
@@ -2263,7 +2374,9 @@
         bodyEl.innerHTML = `
           <div><label class="field-label">Full Name</label><input id="ed_name" value="${escapeHtml(u.name || "")}" /></div>
           <div><label class="field-label">Username</label><input id="ed_username" value="${escapeHtml(u.username || "")}" /></div>
-          <div><label class="field-label">Password</label><input id="ed_password" value="${escapeHtml(u.password || "")}" /></div>
+          <div><label class="field-label">Sign-in PIN</label>
+            <label style="display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500"><input type="checkbox" id="ed_resetPin" style="width:auto;min-height:0" /> Reset PIN to 1234 — they’ll choose a new one at next sign-in</label>
+            <div class="item-meta">${u.pinSet ? "Has set their own PIN" : "Still on the default PIN (1234)"}</div></div>
           <div><label class="field-label">Gender</label>
             <select id="ed_gender">
               <option value="male" ${u.gender === "male" ? "selected" : ""}>Male (Father / Son / Grandpa)</option>
@@ -2375,24 +2488,24 @@
       if (type === "signup_requests") {
         const name = document.getElementById("ed_name").value.trim();
         const username = document.getElementById("ed_username").value.trim().toLowerCase();
-        const password = document.getElementById("ed_password").value;
         const gender = document.getElementById("ed_gender").value;
         const birthday = document.getElementById("ed_birthday").value;
         const fatherId = document.getElementById("ed_fatherId").value || null;
         const motherId = document.getElementById("ed_motherId").value || null;
         const role = document.getElementById("ed_role").value;
-        if (!name || !username || !password) return;
-        await db.ref("signup_requests/" + key).update({ name, username, password, gender, birthday, fatherId, motherId, role });
+        if (!name || !username) return;
+        await db.ref("signup_requests/" + key).update({ name, username, gender, birthday, fatherId, motherId, role });
       } else if (type === "users") {
         const name = document.getElementById("ed_name").value.trim();
         const username = document.getElementById("ed_username").value.trim().toLowerCase();
-        const password = document.getElementById("ed_password").value;
         const gender = document.getElementById("ed_gender").value;
         const birthday = document.getElementById("ed_birthday").value;
         const status = document.getElementById("ed_status").value;
         const role = document.getElementById("ed_role").value;
-        if (!name || !username || !password) return;
-        await db.ref("users/" + key).update({ name, username, password, gender, birthday, status, role, phone: cleanPhone(document.getElementById("ed_phone").value) || null });
+        if (!name || !username) return;
+        const upd = { name, username, gender, birthday, status, role, phone: cleanPhone(document.getElementById("ed_phone").value) || null };
+        if (document.getElementById("ed_resetPin").checked) { upd.pin = null; upd.pinSet = false; }
+        await db.ref("users/" + key).update(upd);
       } else if (type === "tree") {
         const title = document.getElementById("ed_branchTitle").value.trim();
         const fatherId = document.getElementById("ed_father").value || null;
@@ -3096,7 +3209,7 @@
               <div><label class="field-label" for="pf_phone">Phone number</label><input id="pf_phone" type="tel" inputmode="tel" placeholder="+960 7XX XXXX" value="${escapeHtml(u.phone || "")}" /></div>
               ${isMe ? `
               <div><label class="field-label" for="pf_birthday">Birthday</label><input id="pf_birthday" type="date" value="${escapeHtml(u.birthday || "")}" /></div>
-              <div><label class="field-label" for="pf_password">New password (leave empty to keep)</label><input id="pf_password" type="password" placeholder="New password" autocomplete="new-password" /></div>` : ""}
+              <div><label class="field-label">Sign-in PIN</label><button type="button" class="btn-sm" onclick="showSetPin(false)">Change PIN</button></div>` : ""}
             </div>
             <div class="add-actions"><button class="btn-primary" onclick="saveProfile('${escapeHtml(uid)}')">Save</button></div>
           </div>
@@ -3221,13 +3334,7 @@
       }
       const bEl = document.getElementById("pf_birthday");
       if (bEl) upd.birthday = bEl.value;
-      const pwEl = document.getElementById("pf_password");
-      if (pwEl && pwEl.value) {
-        if (pwEl.value.length < 4) { toast("Password must be at least 4 characters"); return; }
-        upd.password = pwEl.value;
-      }
       await db.ref("users/" + uid).update(upd);
-      if (pwEl) pwEl.value = "";
       toast("Saved");
     }
     function saveMyProfile() { return saveProfile(currentUser.id); }
