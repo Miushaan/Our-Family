@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Our Family</title>
   <meta name="application-name" content="Our Family" />
-  <meta name="description" content="Our Family — family tree, events, tasks, polls and news in one place." />
+  <meta name="description" content="Our Family — family tree, events, tasks, polls and the family feed in one place." />
 
   <!-- Installable web app (PWA) -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -739,6 +739,69 @@
       header.mobile-bar { position: fixed; top: 0; left: 0; right: 0; border-bottom: 0; background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
       .content-area { padding-top: var(--header-h, calc(58px + var(--safe-top))); }
     }
+
+    /* ---------- Family hub + full pages ---------- */
+    .hub-grid { display: grid; gap: 12px; }
+    .hub-btn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); min-height: 0; }
+    .hub-btn:active { transform: scale(.99); }
+    .hub-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0; }
+    .hub-ic.c1 { background: var(--teal-soft); color: var(--teal); }
+    .hub-ic.c2 { background: var(--primary-soft); color: var(--primary); }
+    .hub-ic.c3 { background: var(--purple-soft); color: var(--purple); }
+    .hub-tx { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .hub-tx strong { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+    .hub-tx small { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .hub-go { color: var(--muted); }
+    @media (min-width: 900px) { .hub-grid { grid-template-columns: repeat(3, 1fr); } .hub-btn { flex-direction: column; align-items: flex-start; padding: 24px; } .hub-go { display: none; } }
+    .subpage-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .subpage-head h1 { font-size: 24px; font-weight: 850; letter-spacing: -.03em; }
+    .tree-full .tree-scroll { min-height: 60vh; max-height: calc(100vh - 230px); }
+
+    /* ---------- Tree: cleaner cards, easier-to-follow lines ---------- */
+    .ftree button.tp, .ftree .tp.unknown { height: 150px; min-height: 150px; }
+    .ftree button.tp[style*="--lc"] { box-shadow: inset 0 4px 0 var(--lc), var(--shadow-sm); }
+    .ftree button.tp.me[style*="--lc"] { box-shadow: inset 0 4px 0 var(--lc), 0 0 0 4px var(--primary-soft); }
+    .ftree svg.tlines g.cl { transition: opacity .15s; }
+    .ftree .kids { margin-top: 140px; }
+
+    /* ---------- Members grouped by parents ---------- */
+    .mgroup { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); }
+    .mgroup:last-child { margin-bottom: 0; }
+    .mg-head { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .mg-label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .mg-names { font-size: 14.5px; font-weight: 750; overflow-wrap: anywhere; }
+    .mg-count { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 1px 9px; }
+    .mgroup .fam-row { padding-left: 14px; padding-right: 14px; }
+
+    /* ---------- Feed ---------- */
+    .feed-compose { padding-bottom: 12px; }
+    .fc-top { display: flex; gap: 12px; align-items: flex-start; }
+    .fc-top textarea { flex: 1; resize: none; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 14px; padding: 12px 14px; font: inherit; color: var(--text); min-height: 64px; }
+    .fc-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .seg-mini { display: inline-flex; background: var(--surface-alt); padding: 3px; border-radius: 12px; gap: 2px; }
+    .seg-mini button { border: none; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; min-height: 0; }
+    .seg-mini button.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .feed-post.announce { border-color: var(--amber); background: linear-gradient(180deg, var(--amber-soft), transparent 90px), var(--surface); }
+    .fp-head { display: flex; align-items: center; gap: 10px; }
+    .fp-who { min-width: 0; flex: 1; }
+    .fp-who strong { font-size: 15px; font-weight: 750; }
+    .fp-who .item-meta { margin-top: 0; }
+    .fp-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--amber); background: var(--amber-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .fp-badge.sm { font-size: 10px; padding: 1px 7px; margin-left: 4px; vertical-align: middle; }
+    .fp-title { font-weight: 800; font-size: 17px; margin-top: 12px; }
+    .fp-body { margin-top: 10px; font-size: 15.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .fp-actions { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .fp-act { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; padding: 6px 10px; border-radius: 10px; min-height: 0; }
+    .fp-act.on { color: var(--pink); background: var(--pink-soft); }
+    .fp-count { font-size: 13px; color: var(--muted); }
+    .fp-menu { margin-left: auto; display: flex; gap: 6px; }
+    .fc-list { margin-top: 10px; display: grid; gap: 8px; }
+    .fc-item { display: flex; gap: 8px; align-items: flex-start; }
+    .fc-bubble { background: var(--surface-alt); border-radius: 14px; padding: 8px 12px; font-size: 14px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .fc-bubble strong { font-size: 13px; }
+    .fc-del { border: none; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; padding: 4px 6px; min-height: 0; }
+    .fc-add { display: flex; gap: 8px; margin-top: 10px; }
+    .fc-add input { flex: 1; min-width: 0; }
   </style>
 </head>
 <body>
@@ -881,7 +944,7 @@
           <button class="nav-btn" data-tab="events" onclick="switchTab('events')"><svg class="ic"><use href="#i-calendar"/></svg><span>Calendar</span><span class="nbadge hidden" data-badge="events"></span></button>
           <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')"><svg class="ic"><use href="#i-check"/></svg><span>Tasks</span><span class="nbadge hidden" data-badge="tasks"></span></button>
           <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span><span class="nbadge hidden" data-badge="polls"></span></button>
-          <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span><span class="nbadge hidden" data-badge="news"></span></button>
+          <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>Feed</span><span class="nbadge hidden" data-badge="news"></span></button>
           <button class="nav-btn" data-tab="profile" onclick="openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
           <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></button>
           <button id="adminNavDesktop" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
@@ -921,7 +984,7 @@
           <div class="hero">
             <small id="homeDate"></small>
             <h1 id="welcomeHeading">Welcome Home</h1>
-            <p>Your family's schedule, tasks, budget and news — live in one place.</p>
+            <p>Your family's schedule, tasks, budget and family feed — live in one place.</p>
           </div>
 
           <div class="stats-row">
@@ -968,68 +1031,89 @@
           </div>
 
           <div class="card" style="margin-top:16px">
-            <div class="card-header"><h2>Latest News</h2><button class="btn-sm" onclick="switchTab('news')">Post update</button></div>
+            <div class="card-header"><h2>Family Feed</h2><button class="btn-sm" onclick="switchTab('news')">Share</button></div>
             <div id="homeNewsPreview"></div>
           </div>
         </section>
 
-        <!-- FAMILY TREE -->
+        <!-- FAMILY (hub + full pages) -->
         <section id="tab-tree" class="tab-panel hidden">
-          <div class="page-head">
-            <h1>Family Tree</h1>
+          <div id="treeHub">
+            <div class="page-head"><h1>Family</h1></div>
+            <div class="hub-grid">
+              <button type="button" class="hub-btn" onclick="showTreePage('tree')">
+                <span class="hub-ic c1"><svg class="ic lg"><use href="#i-tree"/></svg></span>
+                <span class="hub-tx"><strong>Family Tree</strong><small>See how everyone is connected</small></span>
+                <svg class="ic sm hub-go"><use href="#i-right"/></svg>
+              </button>
+              <button type="button" class="hub-btn" onclick="showTreePage('members')">
+                <span class="hub-ic c2"><svg class="ic lg"><use href="#i-users"/></svg></span>
+                <span class="hub-tx"><strong>Members</strong><small>Everyone, grouped by parents</small></span>
+                <svg class="ic sm hub-go"><use href="#i-right"/></svg>
+              </button>
+              <button type="button" class="hub-btn" onclick="showTreePage('branches')">
+                <span class="hub-ic c3"><svg class="ic lg"><use href="#i-settings"/></svg></span>
+                <span class="hub-tx"><strong>Manage Branches</strong><small>Add or edit family branches</small></span>
+                <svg class="ic sm hub-go"><use href="#i-right"/></svg>
+              </button>
+            </div>
           </div>
 
-          <div class="segmented" id="treeSeg">
-            <button type="button" class="active" data-v="tree" onclick="setTreeView('tree')">Family Tree</button>
-            <button type="button" data-v="members" onclick="setTreeView('members')">Members</button>
-          </div>
-
-          <div id="treeView">
-            <div class="card tree-card">
-              <div class="card-header"><h2>Our Family</h2><span class="item-meta">Swipe to explore · tap a person</span></div>
-              <div id="treeVisual"></div>
+          <div id="treePage" class="hidden">
+            <div class="subpage-head">
+              <button type="button" class="btn-sm" onclick="showTreePage(null)"><svg class="ic sm"><use href="#i-left"/></svg>Back</button>
+              <h1 id="treePageTitle"></h1>
             </div>
 
-            <details class="card add-card">
-              <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Add family branch<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
-              <div class="add-body">
-                <p class="muted">Pick a <strong>Father</strong> and <strong>Mother</strong>, then add their <strong>Children</strong> (auto-ordered by birthday) and optional spouses. Parents with several marriages are joined into one tree automatically.</p>
-                <div class="grid-form">
-                  <div><label class="field-label" for="branchTitle">Branch label (optional)</label><input id="branchTitle" placeholder="e.g., First Marriage" /></div>
-                  <div><label class="field-label" for="fatherSelect">Father</label><select id="fatherSelect"></select></div>
-                  <div><label class="field-label" for="motherSelect">Mother</label><select id="motherSelect"></select></div>
-                  <div>
-                    <label class="field-label" for="branchType">Family link type</label>
-                    <select id="branchType">
-                      <option value="primary">Primary Household</option>
-                      <option value="marriage_1">1st Marriage Branch</option>
-                      <option value="marriage_2">2nd Marriage Branch</option>
-                      <option value="extended">Extended / Sibling Family Branch</option>
-                    </select>
-                  </div>
-                </div>
-                <div style="margin-top:16px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
-                    <label class="field-label" style="margin:0">Children &amp; spouses</label>
-                    <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')"><svg class="ic sm"><use href="#i-plus"/></svg>Add child</button>
-                  </div>
-                  <div id="childBuilderContainer"></div>
-                </div>
-                <div class="add-actions"><button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button></div>
-                <div id="treeStatus" class="status-msg"></div>
+            <div id="treeView" class="hidden">
+              <div class="card tree-card tree-full">
+                <div class="card-header"><h2>Our Family</h2><span class="item-meta">Drag to explore · tap a person</span></div>
+                <div id="treeVisual"></div>
               </div>
-            </details>
-
-            <div id="manageBranchesCard" class="card hidden">
-              <div class="card-header"><h2>Manage branches</h2><span class="badge admin">Super Admin</span></div>
-              <div id="manageBranchesList"></div>
             </div>
-          </div>
 
-          <div id="membersView" class="hidden">
-            <div class="card">
-              <input id="membersSearch" type="search" placeholder="Search family members" oninput="renderMembers()" style="margin-bottom:10px" />
-              <div id="membersList"></div>
+            <div id="membersView" class="hidden">
+              <div class="card">
+                <input id="membersSearch" type="search" placeholder="Search family members" oninput="renderMembers()" style="margin-bottom:10px" />
+                <div id="membersList"></div>
+              </div>
+            </div>
+
+            <div id="branchesView" class="hidden">
+              <details class="card add-card" open>
+                <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Add family branch<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
+                <div class="add-body">
+                  <p class="muted">Pick a <strong>Father</strong> and <strong>Mother</strong>, then add their <strong>Children</strong> (auto-ordered by birthday) and optional spouses. Parents with several marriages are joined into one tree automatically.</p>
+                  <div class="grid-form">
+                    <div><label class="field-label" for="branchTitle">Branch label (optional)</label><input id="branchTitle" placeholder="e.g., First Marriage" /></div>
+                    <div><label class="field-label" for="fatherSelect">Father</label><select id="fatherSelect"></select></div>
+                    <div><label class="field-label" for="motherSelect">Mother</label><select id="motherSelect"></select></div>
+                    <div>
+                      <label class="field-label" for="branchType">Family link type</label>
+                      <select id="branchType">
+                        <option value="primary">Primary Household</option>
+                        <option value="marriage_1">1st Marriage Branch</option>
+                        <option value="marriage_2">2nd Marriage Branch</option>
+                        <option value="extended">Extended / Sibling Family Branch</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="margin-top:16px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+                      <label class="field-label" style="margin:0">Children &amp; spouses</label>
+                      <button type="button" class="btn-sm" onclick="addChildBuilderRow('childBuilderContainer')"><svg class="ic sm"><use href="#i-plus"/></svg>Add child</button>
+                    </div>
+                    <div id="childBuilderContainer"></div>
+                  </div>
+                  <div class="add-actions"><button class="btn-primary" onclick="saveFamilyBranch()">Save Family Branch</button></div>
+                  <div id="treeStatus" class="status-msg"></div>
+                </div>
+              </details>
+
+              <div id="manageBranchesCard" class="card hidden">
+                <div class="card-header"><h2>Existing branches</h2><span class="badge admin">Super Admin</span></div>
+                <div id="manageBranchesList"></div>
+              </div>
             </div>
           </div>
         </section>
@@ -1140,20 +1224,23 @@
           <div class="card"><div id="pollsList"></div></div>
         </section>
 
-        <!-- NEWS -->
+        <!-- FEED -->
         <section id="tab-news" class="tab-panel hidden">
-          <div class="page-head"><h1>News</h1></div>
-          <details class="card add-card">
-            <summary><span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span>Post announcement<svg class="ic sm chev"><use href="#i-chev-down"/></svg></summary>
-            <div class="add-body">
-              <div class="grid-form">
-                <div><label class="field-label" for="newsTitle">Headline</label><input id="newsTitle" placeholder="Announcement title" /></div>
-                <div><label class="field-label" for="newsBody">Message</label><input id="newsBody" placeholder="Write update for the family" /></div>
-              </div>
-              <div class="add-actions"><button class="btn-primary" onclick="addNews()">Post News</button></div>
+          <div class="page-head"><h1>Feed</h1></div>
+          <div class="card feed-compose">
+            <div class="fc-top">
+              <span id="feedAvatar"></span>
+              <textarea id="feedBody" rows="2" placeholder="Share a thought or an announcement with the family…"></textarea>
             </div>
-          </details>
-          <div class="card"><div id="newsList"></div></div>
+            <div class="fc-bar">
+              <div class="seg-mini" id="feedTypeSeg">
+                <button type="button" class="active" data-t="thought" onclick="setFeedType('thought')">Thought</button>
+                <button type="button" data-t="announcement" onclick="setFeedType('announcement')">Announcement</button>
+              </div>
+              <button class="btn-primary" onclick="addNews()">Post</button>
+            </div>
+          </div>
+          <div id="newsList"></div>
         </section>
 
         <!-- SETTINGS -->
@@ -1262,7 +1349,7 @@
       <div class="more-list" id="moreList">
         <button class="nav-btn" onclick="closeMore();openProfile(currentUser.id)"><svg class="ic"><use href="#i-user"/></svg><span>My Profile</span></button>
         <button class="nav-btn" data-tab="polls" onclick="switchTab('polls')"><svg class="ic"><use href="#i-poll"/></svg><span>Polls</span><span class="nbadge hidden" data-badge="polls"></span></button>
-        <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>News</span><span class="nbadge hidden" data-badge="news"></span></button>
+        <button class="nav-btn" data-tab="news" onclick="switchTab('news')"><svg class="ic"><use href="#i-news"/></svg><span>Feed</span><span class="nbadge hidden" data-badge="news"></span></button>
         <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><svg class="ic"><use href="#i-settings"/></svg><span>Settings</span></button>
         <button id="adminNavMobile" class="nav-btn hidden" data-tab="admin" onclick="switchTab('admin')">
           <svg class="ic"><use href="#i-shield"/></svg><span>Super Admin</span>
@@ -1402,7 +1489,7 @@
       clearTimeout(toast._t);
       toast._t = setTimeout(() => t.classList.remove("show"), 3200);
     }
-    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "News", admin: "Super Admin", profile: "Profile", settings: "Settings" };
+    const TAB_TITLES = { home: "Our Family", tree: "Family Tree", events: "Calendar", tasks: "Tasks", polls: "Polls", news: "Feed", admin: "Super Admin", profile: "Profile", settings: "Settings" };
 
     function adminControls(type, key, allowDelete = true) {
       if (!isSuperAdmin()) return "";
@@ -1835,7 +1922,9 @@
     });
 
     function switchTab(tab) {
+      const fromTab = currentTab;
       currentTab = tab;
+      if (tab === "tree" && fromTab !== "profile") showTreePage(null);
       document.querySelectorAll("#desktopNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#mobileNav button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("#moreList button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -2039,14 +2128,101 @@
       document.getElementById("newUserStatus").value = "living";
     }
 
+    let feedType = "thought";
+    function setFeedType(t) {
+      feedType = t;
+      document.querySelectorAll("#feedTypeSeg button").forEach(b => b.classList.toggle("active", b.dataset.t === t));
+      const ta = document.getElementById("feedBody");
+      if (ta) ta.placeholder = t === "announcement" ? "Share an announcement with the family…" : "Share a thought with the family…";
+    }
     function addNews() {
-      const title = document.getElementById("newsTitle").value.trim();
-      const body = document.getElementById("newsBody").value.trim();
-      if (!title || !body) return;
-      const newsRef = db.ref("news").push({ title, body, author: currentUser.name, ts: Date.now() });
+      const ta = document.getElementById("feedBody");
+      const body = ta.value.trim();
+      if (!body) return;
+      const newsRef = db.ref("news").push({ body, type: feedType, author: currentUser.name, authorId: currentUser.id, ts: Date.now() });
       notifyPush("news", newsRef.key);
-      document.getElementById("newsTitle").value = "";
-      document.getElementById("newsBody").value = "";
+      ta.value = "";
+      toast(feedType === "announcement" ? "Announcement posted" : "Posted to the feed");
+    }
+    function relTime(ts) {
+      if (!ts) return "";
+      const sec = (Date.now() - ts) / 1000;
+      if (sec < 60) return "just now";
+      if (sec < 3600) return Math.floor(sec / 60) + "m ago";
+      if (sec < 86400) return Math.floor(sec / 3600) + "h ago";
+      if (sec < 604800) return Math.floor(sec / 86400) + "d ago";
+      return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    }
+    function isMine(item) {
+      if (!currentUser || !item) return false;
+      return item.authorId ? item.authorId === currentUser.id : item.author === currentUser.name;
+    }
+    function toggleLike(key) {
+      const ref = db.ref(`news/${key}/likes/${currentUser.id}`);
+      const liked = !!((newsData[key] || {}).likes || {})[currentUser.id];
+      return liked ? ref.remove() : ref.set(true);
+    }
+    function addComment(key) {
+      const inp = document.querySelector(`.fc-input[data-k="${key}"]`);
+      const text = inp ? inp.value.trim() : "";
+      if (!text) return;
+      db.ref(`news/${key}/comments`).push({ text, author: currentUser.name, authorId: currentUser.id, ts: Date.now() });
+      inp.value = "";
+    }
+    function deleteComment(key, ck) {
+      if (!confirm("Delete this comment?")) return;
+      db.ref(`news/${key}/comments/${ck}`).remove();
+    }
+    function deleteOwnPost(key) {
+      if (!confirm("Delete this post?")) return;
+      db.ref("news/" + key).remove();
+    }
+    function renderFeed() {
+      const el = document.getElementById("newsList");
+      if (!el) return;
+      const av = document.getElementById("feedAvatar");
+      if (av && currentUser) av.innerHTML = avatarHtml(currentUser.name);
+      // keep half-typed comments and focus across live updates
+      const drafts = {}; let focusKey = null;
+      el.querySelectorAll(".fc-input").forEach(i => { if (i.value) drafts[i.dataset.k] = i.value; if (document.activeElement === i) focusKey = i.dataset.k; });
+      const entries = Object.entries(newsData).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+      el.innerHTML = entries.map(([key, n]) => {
+        const k = escapeHtml(key);
+        const announce = n.type === "announcement";
+        const likes = Object.keys(n.likes || {}).length;
+        const liked = !!(currentUser && (n.likes || {})[currentUser.id]);
+        const comments = Object.entries(n.comments || {}).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+        const canManage = isMine(n) || isSuperAdmin();
+        const menu = canManage ? `<div class="fp-menu">
+            <button class="btn-sm btn-edit" onclick="openEditModal('news','${k}')">Edit</button>
+            <button class="btn-sm btn-danger" onclick="deleteOwnPost('${k}')">Delete</button></div>` : "";
+        const cm = comments.map(([ck, c]) => `<div class="fc-item">
+            ${avatarHtml(c.author, "sm")}
+            <div class="fc-bubble"><strong>${escapeHtml(c.author || "")}</strong> <span class="item-meta">${escapeHtml(relTime(c.ts))}</span>
+              <div>${escapeHtml(c.text || "")}</div></div>
+            ${isMine(c) || isSuperAdmin() ? `<button class="fc-del" aria-label="Delete comment" onclick="deleteComment('${k}','${escapeHtml(ck)}')">×</button>` : ""}
+          </div>`).join("");
+        return `<div class="card feed-post${announce ? " announce" : ""}">
+          <div class="fp-head">
+            ${avatarHtml(n.author, "sm")}
+            <div class="fp-who"><strong>${escapeHtml(n.author || "")}</strong><div class="item-meta">${escapeHtml(relTime(n.ts))}</div></div>
+            ${announce ? `<span class="fp-badge"><svg class="ic sm"><use href="#i-news"/></svg>Announcement</span>` : ""}
+          </div>
+          ${n.title ? `<div class="fp-title">${escapeHtml(n.title)}</div>` : ""}
+          <div class="fp-body">${escapeHtml(n.body || "")}</div>
+          <div class="fp-actions">
+            <button class="fp-act${liked ? " on" : ""}" onclick="toggleLike('${k}')"><svg class="ic sm${liked ? " fill" : ""}"><use href="#i-heart"/></svg>${likes || ""} ${likes === 1 ? "Like" : "Likes"}</button>
+            <span class="fp-count">${comments.length} ${comments.length === 1 ? "comment" : "comments"}</span>
+            ${menu}
+          </div>
+          ${cm ? `<div class="fc-list">${cm}</div>` : ""}
+          <div class="fc-add"><input class="fc-input" data-k="${k}" placeholder="Write a comment…" onkeydown="if(event.key==='Enter')addComment('${k}')" /><button class="btn-sm" onclick="addComment('${k}')">Send</button></div>
+        </div>`;
+      }).join("") || `<div class="card"><p class="empty">Nothing here yet — be the first to share a thought or announcement.</p></div>`;
+      el.querySelectorAll(".fc-input").forEach(i => {
+        if (drafts[i.dataset.k]) i.value = drafts[i.dataset.k];
+        if (focusKey && i.dataset.k === focusKey) { i.focus(); const l = i.value.length; try { i.setSelectionRange(l, l); } catch (_) {} }
+      });
     }
 
     /* Super Admin Universal Edit Modal */
@@ -2178,9 +2354,9 @@
           <div><label class="field-label">Due date</label><input id="ed_due" type="date" value="${escapeHtml(p.dueDate || "")}" /></div>`;
       } else if (type === "news") {
         const n = newsData[key] || {};
-        titleEl.textContent = "Edit News Post";
+        titleEl.textContent = "Edit post";
         bodyEl.innerHTML = `
-          <div><label class="field-label">Headline</label><input id="ed_title" value="${escapeHtml(n.title || "")}" /></div>
+          ${n.title ? `<div><label class="field-label">Headline</label><input id="ed_title" value="${escapeHtml(n.title || "")}" /></div>` : ""}
           <div><label class="field-label">Message</label><textarea id="ed_body" rows="4">${escapeHtml(n.body || "")}</textarea></div>`;
       }
 
@@ -2273,10 +2449,12 @@
           await db.ref("polls/" + key).update({ question, dueDate, options, voters: null });
         }
       } else if (type === "news") {
-        const title = document.getElementById("ed_title").value.trim();
+        const titleInp = document.getElementById("ed_title");
         const body = document.getElementById("ed_body").value.trim();
-        if (!title || !body) return;
-        await db.ref("news/" + key).update({ title, body });
+        if (!body) return;
+        const upd = { body };
+        if (titleInp) upd.title = titleInp.value.trim();
+        await db.ref("news/" + key).update(upd);
       }
 
       closeEditModal();
@@ -2397,7 +2575,6 @@
       const gender = u.gender === "male" ? "Male" : u.gender === "female" ? "Female" : "";
       const tagHtml = tag === "full" ? `<span class="rel-pill full">Full</span>` : tag === "half" ? `<span class="rel-pill half">Half</span>` : "";
       return `<button type="button" class="tp ${g}${me}${dead}" data-uid="${escapeHtml(uid)}" onclick="openProfile('${escapeHtml(uid)}')">
-        ${tagHtml}
         <span class="tp-head">
           ${avatarHtml(u.name, "sm")}
           <span class="tp-text">
@@ -2409,8 +2586,7 @@
           <span><small>Born</small><b>${v(fmtBorn(u))}</b></span>
           <span><small>Age</small><b>${v(ageText(u))}</b></span>
           <span><small>Gender</small><b>${v(gender)}</b></span>
-          <span><small>Status</small><b class="st ${u.status === "deceased" ? "off" : "on"}">${u.status === "deceased" ? "Passed away" : "Living"}</b></span>
-          <span class="wide"><small>Phone</small><b>${v(u.phone)}</b></span>
+          <span><small>Phone</small><b>${v(u.phone)}</b></span>
         </span>
       </button>`;
     }
@@ -2518,7 +2694,7 @@
           const spouse = k.spouseId && usersMap[k.spouseId] ? HEART_LINK + treeCard(k.spouseId, "Spouse") : "";
           return `<div class="kid"><div class="hh">${treeCard(k.userId, caption, tag)}${spouse}</div></div>`;
         }).join("");
-        return `<div class="kc ${kind}" data-from="${escapeHtml(from)}" data-kind="${kind}">${label ? `<span class="kc-tag ${kind}">${escapeHtml(label)}</span>` : ""}<div class="kc-row">${lis}</div></div>`;
+        return `<div class="kc ${kind}" data-from="${escapeHtml(from)}" data-kind="${kind}"><div class="kc-row">${lis}</div></div>`;
       }).join("");
 
       return `<div class="tnode">
@@ -2528,7 +2704,8 @@
       </div>`;
     }
 
-    /* Draw connector lines: solid = full siblings / plain, dashed amber = half siblings */
+    /* Draw connector lines: each family gets its own colour, thick lines with a halo and arrows; hover a person to isolate their lines */
+    const TREE_COLORS = ["#3b6df0", "#0d9488", "#db2777", "#d97706", "#7c3aed", "#059669", "#e11d48", "#0891b2", "#65a30d", "#c2410c"];
     function drawTreeLines() {
       const ft = document.querySelector("#treeVisual .ftree");
       if (!ft || !ft.offsetWidth) return;
@@ -2536,12 +2713,15 @@
       const base = ft.getBoundingClientRect();
       const k = (base.width / ft.offsetWidth) || 1;
       const R = el => { const r = el.getBoundingClientRect(); return { l: (r.left - base.left) / k, r: (r.right - base.left) / k, t: (r.top - base.top) / k, b: (r.bottom - base.top) / k, cx: ((r.left + r.right) / 2 - base.left) / k, cy: ((r.top + r.bottom) / 2 - base.top) / k }; };
-      const S = { solid: { d: "", h: "", dots: "" }, half: { d: "", h: "", dots: "" } };
+      const halo = getComputedStyle(document.body).backgroundColor || "#fff";
+      const rel = {}; const addRel = (uid, i) => { if (!uid) return; (rel[uid] = rel[uid] || []).includes(i) || rel[uid].push(i); };
+      ft.querySelectorAll(".tp").forEach(c => { c.style.removeProperty("--lc"); });
+      let svgBody = "", ci = 0;
       ft.querySelectorAll(".tnode").forEach(node => {
         const hh = node.querySelector(":scope > .hh");
         const clusters = [...node.querySelectorAll(":scope > .kids > .kc")];
-        clusters.forEach((kc, ci) => {
-          const set = kc.dataset.kind === "half" ? S.half : S.solid;
+        clusters.forEach((kc, order) => {
+          const half = kc.dataset.kind === "half";
           const ids = kc.dataset.from.split(",").filter(Boolean);
           const srcEls = ids.map(id => hh.querySelector(`[data-uid="${CSS.escape(id)}"]`)).filter(Boolean);
           if (!srcEls.length) return;
@@ -2553,33 +2733,43 @@
             sx = rs.length === 2 && rs[1].l >= rs[0].r ? (rs[0].r + rs[1].l) / 2 : (rs[0].cx + rs[rs.length - 1].cx) / 2;
           }
           const row = kc.querySelector(":scope > .kc-row");
-          const targets = [];
+          const targets = [], targetEls = [];
           [...row.children].forEach(kid => {
             const cand = [...kid.querySelectorAll(":scope > .tnode > .hh .tp, :scope > .hh .tp")];
             const pick = cand.find(c => /^(Son|Daughter|Child)/i.test((c.querySelector(".tp-cap") || {}).textContent || "")) || cand[0];
-            if (pick) targets.push(R(pick));
+            if (pick) { targets.push(R(pick)); targetEls.push(pick); }
           });
           if (!targets.length) return;
+          const color = TREE_COLORS[ci % TREE_COLORS.length];
           const kidsTop = Math.min(...targets.map(t => t.t));
-          const busY = Math.round(kidsTop - 40 - ci * 16);
-          set.dots += `<circle cx="${sx}" cy="${sy}" r="3.5"/>`;
+          const busY = Math.round(kidsTop - 46 - order * 18);
+          let d = "", h = "";
           targets.forEach(t => {
-            const dx = t.cx - sx, dir = dx > 0 ? 1 : -1, r = Math.min(18, Math.abs(dx) / 2, busY - sy - 2);
-            if (Math.abs(dx) < 2) set.d += `M${sx} ${sy}V${t.t - 1}`;
-            else set.d += `M${sx} ${sy}V${busY - r}Q${sx} ${busY} ${sx + dir * r} ${busY}H${t.cx - dir * r}Q${t.cx} ${busY} ${t.cx} ${busY + r}V${t.t - 1}`;
-            set.h += `M${t.cx - 4.5} ${t.t - 9}L${t.cx + 4.5} ${t.t - 9}L${t.cx} ${t.t - 1}Z`;
+            const dx = t.cx - sx, dir = dx > 0 ? 1 : -1, r = Math.min(20, Math.abs(dx) / 2, busY - sy - 2);
+            if (Math.abs(dx) < 2) d += `M${sx} ${sy}V${t.t - 2}`;
+            else d += `M${sx} ${sy}V${busY - r}Q${sx} ${busY} ${sx + dir * r} ${busY}H${t.cx - dir * r}Q${t.cx} ${busY} ${t.cx} ${busY + r}V${t.t - 2}`;
+            h += `M${t.cx - 6.5} ${t.t - 12}L${t.cx + 6.5} ${t.t - 12}L${t.cx} ${t.t - 1}Z`;
           });
-          // put the label chip on the bus line, centred over the children
-          const tag = kc.querySelector(":scope > .kc-tag");
-          if (tag) tag.style.top = Math.round(busY - R(kc).t) + "px";
+          const dash = half ? ' stroke-dasharray="9 7"' : "";
+          svgBody += `<g class="cl" data-cl="${ci}">
+            <path d="${d}" fill="none" stroke="${halo}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"${dash}/>
+            <path d="${h}" fill="${color}" stroke="${halo}" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="${sx}" cy="${sy}" r="6" fill="${color}" stroke="${halo}" stroke-width="2.5"/></g>`;
+          targetEls.forEach(el => el.style.setProperty("--lc", color));
+          ids.forEach(id => addRel(id, ci));
+          targetEls.forEach(el => addRel(el.dataset.uid, ci));
+          ci++;
         });
       });
-      const svg = `<svg class="tlines" width="${ft.scrollWidth}" height="${ft.scrollHeight}" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#94a0c4" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${S.solid.d}"/></g>
-        <path d="${S.solid.h}" fill="#94a0c4"/><g fill="#94a0c4">${S.solid.dots}</g>
-        <g stroke="#e29a1d" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"><path d="${S.half.d}"/></g>
-        <path d="${S.half.h}" fill="#e29a1d"/><g fill="#e29a1d">${S.half.dots}</g></svg>`;
-      ft.insertAdjacentHTML("beforeend", svg);
+      ft.insertAdjacentHTML("beforeend", `<svg class="tlines" width="${ft.scrollWidth}" height="${ft.scrollHeight}" xmlns="http://www.w3.org/2000/svg">${svgBody}</svg>`);
+      const dim = uid => {
+        const svg = ft.querySelector("svg.tlines"); if (!svg) return;
+        const mine = uid ? rel[uid] : null;
+        svg.querySelectorAll("g.cl").forEach(g => { g.style.opacity = mine && mine.length ? (mine.includes(+g.dataset.cl) ? 1 : 0.12) : 1; });
+      };
+      ft.onmouseover = e => { const c = e.target.closest && e.target.closest(".tp"); dim(c ? c.dataset.uid : null); };
+      ft.onmouseleave = () => dim(null);
     }
     /* Zoom */
     let treeZoom = 1;
@@ -2651,8 +2841,7 @@
           const keepL = prevScroll ? prevScroll.scrollLeft : 0, keepT = prevScroll ? prevScroll.scrollTop : 0;
           el.innerHTML = `<div class="tree-tools">
             <div class="legend">
-              <span class="lg"><i class="ln solid"></i>Full siblings</span>
-              <span class="lg"><i class="ln dash"></i>Half siblings <em>(one shared parent)</em></span>
+              <span class="lg"><i class="ln dash"></i>Dashed line = half siblings</span>
               <span class="lg"><i class="sw m"></i>Male</span>
               <span class="lg"><i class="sw f"></i>Female</span>
             </div>
@@ -2687,27 +2876,72 @@
       sc.dataset.centered = "1";
     }
 
-    function setTreeView(v) {
-      document.querySelectorAll("#treeSeg button").forEach(b => b.classList.toggle("active", b.dataset.v === v));
-      document.getElementById("treeView").classList.toggle("hidden", v !== "tree");
-      document.getElementById("membersView").classList.toggle("hidden", v !== "members");
-      if (v === "members") renderMembers();
+    let treePage = null;
+    function showTreePage(p) {
+      treePage = p;
+      const hub = document.getElementById("treeHub"), page = document.getElementById("treePage");
+      if (!hub || !page) return;
+      hub.classList.toggle("hidden", !!p);
+      page.classList.toggle("hidden", !p);
+      ["tree", "members", "branches"].forEach(v => {
+        const el = document.getElementById(v === "tree" ? "treeView" : v + "View");
+        if (el) el.classList.toggle("hidden", v !== p);
+      });
+      const titles = { tree: "Family Tree", members: "Members", branches: "Manage Branches" };
+      document.getElementById("treePageTitle").textContent = titles[p] || "";
+      document.getElementById("topTitle").textContent = p ? titles[p] : "Family";
+      if (p === "tree") requestAnimationFrame(() => { applyTreeZoom(); centerTree(); });
+      if (p === "members") renderMembers();
+      window.scrollTo({ top: 0 });
+    }
+
+    function parentsOf(uid) {
+      for (const b of Object.values(treeData)) {
+        if (normalizeBranchChildren(b).some(c => c.userId === uid)) {
+          return { fatherId: usersMap[b.fatherId] ? b.fatherId : "", motherId: usersMap[b.motherId] ? b.motherId : "" };
+        }
+      }
+      return { fatherId: "", motherId: "" };
     }
 
     function renderMembers() {
       const el = document.getElementById("membersList");
       if (!el) return;
       const q = ((document.getElementById("membersSearch") || {}).value || "").trim().toLowerCase();
-      const entries = Object.entries(usersMap)
-        .filter(([, u]) => !q || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q))
-        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
-      el.innerHTML = entries.map(([id, u]) => `
-        <button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
+      const ids = Object.keys(usersMap).filter(id => {
+        const u = usersMap[id];
+        return !q || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q);
+      });
+      const groups = {};
+      ids.forEach(id => {
+        const p = parentsOf(id);
+        const key = p.fatherId || p.motherId ? `${p.fatherId}|${p.motherId}` : "none";
+        (groups[key] = groups[key] || { key, p, ids: [] }).ids.push(id);
+      });
+      const nm = id => (usersMap[id] || {}).name || "";
+      const list = Object.values(groups).sort((a, b) => {
+        if (a.key === "none") return 1; if (b.key === "none") return -1;
+        return (nm(a.p.fatherId || a.p.motherId)).localeCompare(nm(b.p.fatherId || b.p.motherId)) || a.key.localeCompare(b.key);
+      });
+      const row = id => {
+        const u = usersMap[id];
+        return `<button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
           ${avatarHtml(u.name)}
           <span class="li-text"><strong>${escapeHtml(u.name || "")}</strong>
             <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span></span>
           <svg class="ic sm" style="margin-left:auto;color:var(--muted)"><use href="#i-right"/></svg>
-        </button>`).join("") || `<p class="empty">No members found.</p>`;
+        </button>`;
+      };
+      el.innerHTML = list.map(g => {
+        const sorted = sortChildrenByBirthOrder(g.ids.map(userId => ({ userId }))).map(x => x.userId);
+        let head;
+        if (g.key === "none") head = `<span class="mg-label">No parents linked</span>`;
+        else {
+          const names = [g.p.fatherId, g.p.motherId].filter(Boolean).map(i => escapeHtml(nm(i))).join(" &amp; ");
+          head = `<span class="mg-label">Children of</span><span class="mg-names">${names}</span>`;
+        }
+        return `<div class="mgroup"><div class="mg-head">${head}<span class="mg-count">${sorted.length}</span></div>${sorted.map(row).join("")}</div>`;
+      }).join("") || `<p class="empty">No members found.</p>`;
     }
 
     function renderManageBranches() {
@@ -3529,14 +3763,16 @@
         </div>`;
       }).join("") || `<p class="empty">No tasks for you right now.</p>`;
 
-      const newsEntries = Object.values(newsData).reverse();
+      const newsEntries = Object.values(newsData).sort((a, b) => (b.ts || 0) - (a.ts || 0));
       document.getElementById("homeNewsPreview").innerHTML = newsEntries.slice(0, 3).map(n => `
         <div class="list-item">
           <div class="li-main" style="align-items:flex-start">
             ${avatarHtml(n.author, "sm")}
-            <div class="li-text"><strong>${escapeHtml(n.title || "")}</strong><div class="news-body">${escapeHtml(n.body || "")}</div><div class="item-meta">${escapeHtml(n.author || "")}</div></div>
+            <div class="li-text"><strong>${escapeHtml(n.author || "")}${n.type === "announcement" ? ` <span class="fp-badge sm">Announcement</span>` : ""}</strong>
+              <div class="news-body">${escapeHtml(n.title ? n.title + " — " + (n.body || "") : (n.body || ""))}</div>
+              <div class="item-meta">${escapeHtml(relTime(n.ts))}</div></div>
           </div>
-        </div>`).join("") || `<p class="empty">No family news posted yet.</p>`;
+        </div>`).join("") || `<p class="empty">Nothing in the feed yet.</p>`;
     }
 
 
@@ -3710,8 +3946,8 @@
     }
 
     const NOTIF_TEXT = {
-      on: ["On", "ok", "You’ll get a notification for new events, tasks, polls, news and birthdays, even when the app is closed."],
-      off: ["Off", "wait", "Turn on notifications to hear about new events, tasks, polls, news and birthdays, even when the app is closed."],
+      on: ["On", "ok", "You’ll get a notification for new events, tasks, polls, feed posts and birthdays, even when the app is closed."],
+      off: ["Off", "wait", "Turn on notifications to hear about new events, tasks, polls, feed posts and birthdays, even when the app is closed."],
       blocked: ["Blocked", "no", "Notifications are blocked for this app. Allow them in your phone or browser settings (Settings → Notifications → Our Family), then tap Try again."],
       "ios-install": ["Install first", "wait", "On iPhone and iPad, add Our Family to your Home Screen (Share → Add to Home Screen), open it from there, then turn on notifications."],
       unsupported: ["Not supported", "slate", "This browser doesn’t support push notifications."],
@@ -3786,7 +4022,7 @@
         b.textContent = "Got it";
       } else {
         t.textContent = "Turn on notifications";
-        p.textContent = "Get alerted about new events, tasks, polls, news and birthdays, even when the app is closed. Your phone will ask you to allow it.";
+        p.textContent = "Get alerted about new events, tasks, polls, feed posts and birthdays, even when the app is closed. Your phone will ask you to allow it.";
         b.textContent = "Enable notifications";
       }
       document.getElementById("notifModal").classList.remove("hidden");
@@ -3931,17 +4167,7 @@
 
       db.ref("news").on("value", snap => {
         newsData = snap.val() || {};
-        const el = document.getElementById("newsList");
-        const entries = Object.entries(newsData).reverse();
-        el.innerHTML = entries.map(([key, n]) => `
-          <div class="list-item">
-            <div class="li-main" style="align-items:flex-start">
-              ${avatarHtml(n.author, "sm")}
-              <div class="li-text"><strong>${escapeHtml(n.title || "")}</strong><div class="news-body">${escapeHtml(n.body || "")}</div><div class="item-meta">Posted by ${escapeHtml(n.author || "")}</div></div>
-            </div>
-            ${adminControls("news", key)}
-          </div>
-        `).join("") || `<p class="empty">No family news yet.</p>`;
+        renderFeed();
         renderHomeDashboard();
         updateBadges();
       });
