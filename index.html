@@ -91,7 +91,7 @@
       --line: #3a4676;
     }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
+      :root:not([data-theme]) {
         --bg: #0b1020;
         --surface: #141a30;
         --surface-alt: #1a2140;
@@ -177,7 +177,9 @@
     }
     .login-user-chip:hover { border-color: var(--primary); }
     .login-user-chip.selected { border-color: var(--primary); background: var(--primary-soft); }
-    .chip-text { min-width: 0; display: flex; flex-direction: column; }
+    .login-user-chip { justify-content: flex-start; text-align: left; }
+    .chip-text { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .login-user-chip strong, .login-user-chip span.chip-sub { max-width: 100%; text-align: left; }
     .login-user-chip strong { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .login-user-chip span.chip-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -254,7 +256,7 @@
     /* Hero */
     .hero {
       position: relative; overflow: hidden; border-radius: 26px; padding: 26px; color: #fff; margin-bottom: 16px;
-      background: var(--hero-grad); box-shadow: 0 18px 40px rgba(47,107,236,.28);
+      background: var(--hero-grad); box-shadow: 0 18px 40px rgba(var(--accent-rgb, 47,107,236), .28);
     }
     .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
     .hero::before { width: 220px; height: 220px; right: -60px; top: -90px; }
@@ -508,7 +510,7 @@
     /* ---------- Family tree v4: modern look, roomier ---------- */
     .tree-scroll { background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px); background-size: 22px 22px; border-radius: 18px; }
     .ftree { color: #94a0c4; padding: 40px 56px 56px; }
-    :root[data-theme="dark"] .ftree { color: var(--line); }
+    :root[data-theme="dark"] .ftree, :root[data-theme="black"] .ftree { color: var(--line); }
     .ftree .froot { gap: 180px; }
     .ftree .kids { gap: 120px; margin-top: 120px; }
     .ftree .kc { gap: 56px; }
@@ -827,6 +829,28 @@
     .pin-keys button.del { font-size: 20px; color: var(--muted); }
     @media (max-height: 700px) { .pin-keys { grid-template-columns: repeat(3, 60px); gap: 10px; } .pin-keys button { width: 60px; height: 60px; font-size: 22px; } .pin-dots { margin: 8px 0 12px; } }
     .pin-links { display: flex; gap: 10px; margin-top: 18px; justify-content: center; }
+
+    .row-end { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .rel-chip { font-size: 12px; font-weight: 750; color: var(--teal); background: var(--teal-soft); padding: 3px 10px; border-radius: 999px; white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+    .rel-chip.me { color: var(--primary); background: var(--primary-soft); }
+
+    /* ---------- Solid login background (matches the status bar) ---------- */
+    .auth-wrap, .pin-screen { background: var(--surface); }
+    .users-toggle { width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 15px; font-weight: 700; min-height: 0; }
+    .users-toggle .badge { margin-left: auto; }
+    .users-toggle[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); }
+    .existing-users-box .user-chips-grid { margin-top: 10px; }
+
+    /* ---------- Appearance: mode + colour theme ---------- */
+    .set-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 14px 0 8px; }
+    .set-label small { font-weight: 500; }
+    .mode-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--surface-alt); padding: 4px; border-radius: 14px; }
+    .mode-seg button { border: none; background: transparent; color: var(--muted); padding: 10px; border-radius: 11px; font-size: 14px; font-weight: 700; min-height: 0; }
+    .mode-seg button.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+    .accent-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    button.accent-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 14px; font-weight: 700; min-height: 0; }
+    button.accent-btn .sdot { width: 16px; height: 16px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+    button.accent-btn.active { border-color: var(--c); background: var(--primary-soft); color: var(--text); }
   </style>
 </head>
 <body>
@@ -888,17 +912,18 @@
 
       <div id="signInPanel">
         <div class="existing-users-box">
-          <div class="existing-head">
-            <label class="field-label" style="margin:0">Tap your name</label>
-            <span id="loginUsersCount" class="badge">Loading...</span>
-          </div>
-          <div id="loginExistingUsersList" class="user-chips-grid"></div>
+          <button type="button" id="loginUsersToggle" class="users-toggle" onclick="toggleLoginUsers()" aria-expanded="false">
+            <svg class="ic"><use href="#i-users"/></svg>
+            <span id="loginUsersToggleText">Show members</span>
+            <span id="loginUsersCount" class="badge">…</span>
+          </button>
+          <div id="loginExistingUsersList" class="user-chips-grid hidden"></div>
         </div>
 
         <div class="stack">
           <div>
             <label class="field-label" for="loginUsername">Username</label>
-            <input id="loginUsername" type="text" placeholder="Tap your name above" autocomplete="username" autocapitalize="none" />
+            <input id="loginUsername" type="text" placeholder="Tap “Show members” or type your username" autocomplete="off" autocapitalize="none" />
           </div>
           <div class="pin-block">
             <label class="field-label" style="text-align:center">Enter your 4-digit PIN</label>
@@ -1296,19 +1321,15 @@
           </div>
           <div class="card">
             <div class="card-header"><h2>Appearance</h2></div>
-            <p class="muted">Choose how Our Family looks on this device.</p>
-            <div class="theme-options" id="themeOptions">
-              <button type="button" class="theme-opt" data-theme-opt="light" onclick="setTheme('light')">
-                <span class="theme-prev light"><i></i><i></i></span><svg class="ic"><use href="#i-sun"/></svg><span>Light</span>
-              </button>
-              <button type="button" class="theme-opt" data-theme-opt="dark" onclick="setTheme('dark')">
-                <span class="theme-prev dark"><i></i><i></i></span><svg class="ic"><use href="#i-moon"/></svg><span>Dark</span>
-              </button>
-              <button type="button" class="theme-opt" data-theme-opt="system" onclick="setTheme('system')">
-                <span class="theme-prev sys"><i></i><i></i></span><svg class="ic"><use href="#i-monitor"/></svg><span>System</span>
-              </button>
+            <div class="set-label" style="margin-top:2px">Mode <small>(this device only)</small></div>
+            <div class="mode-seg" id="modeSeg">
+              <button type="button" data-mode="system" onclick="setTheme('system')">Auto</button>
+              <button type="button" data-mode="light" onclick="setTheme('light')">Light</button>
+              <button type="button" data-mode="dark" onclick="setTheme('dark')">Dark</button>
             </div>
-            <p class="item-meta" style="margin-top:12px">“System” follows your phone or computer’s light/dark setting.</p>
+            <div class="set-label">Color theme <small>(this device only)</small></div>
+            <div class="accent-grid" id="accentGrid"></div>
+            <p class="item-meta" style="margin-top:12px">“Auto” follows your phone or computer’s light/dark setting.</p>
           </div>
           <div class="card">
             <div class="card-header"><h2>App size</h2><span id="uiScaleBadge" class="badge">100%</span></div>
@@ -1549,29 +1570,71 @@
 
 
     /* ---------- Theme: light / dark / system ---------- */
+    const ACCENTS = {
+      blue:     { name: "Blue",     sw: "#3b6df0", g: ["#3b82f6", "#2563eb"], l: { ac: "#3b6df0", hv: "#2f5bd6", rgb: "59,109,240" },  d: { ac: "#6c92ff", hv: "#86a5ff", rgb: "108,146,255" } },
+      violet:   { name: "Violet",   sw: "#6a6af7", g: ["#6a6af7", "#8b5cf6"], l: { ac: "#5b5bf0", hv: "#4a4adc", rgb: "91,91,240" },   d: { ac: "#8484ff", hv: "#a0a0ff", rgb: "132,132,255" } },
+      green:    { name: "Green",    sw: "#10b981", g: ["#10b981", "#0d9488"], l: { ac: "#0b8a68", hv: "#087256", rgb: "11,138,104" },  d: { ac: "#34d3a0", hv: "#5ee0b5", rgb: "52,211,160" } },
+      pink:     { name: "Pink",     sw: "#ec4899", g: ["#ec4899", "#db2777"], l: { ac: "#db2777", hv: "#be185d", rgb: "219,39,119" }, d: { ac: "#f472b6", hv: "#f9a8d4", rgb: "244,114,182" } },
+      sunset:   { name: "Sunset",   sw: "#ea580c", g: ["#ea580c", "#e11d48"], l: { ac: "#e0560c", hv: "#c24a0a", rgb: "224,86,12" },  d: { ac: "#ff9a5c", hv: "#ffb286", rgb: "255,154,92" } },
+      graphite: { name: "Graphite", sw: "#4b5563", g: ["#5b6677", "#374151"], l: { ac: "#3f4a5a", hv: "#2f3946", rgb: "63,74,90" },    d: { ac: "#aab4c5", hv: "#c2cad8", rgb: "170,180,197" } }
+    };
+    const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
     function getThemePref() {
-      try { return localStorage.getItem("our_family_theme") || "system"; } catch (_) { return "system"; }
+      const v = lsGet("our_family_theme");
+      if (v === "light" || v === "dark" || v === "system") return v;
+      if (v === "black") return "dark";
+      return "system";
+    }
+    function getAccent() {
+      const a = lsGet("our_family_accent");
+      if (ACCENTS[a]) return a;
+      const legacy = lsGet("our_family_theme");     // older builds stored the colour in the theme key
+      return ACCENTS[legacy] ? legacy : "blue";
     }
     function applyTheme(pref) {
+      pref = pref || getThemePref();
       const root = document.documentElement;
-      if (pref === "light" || pref === "dark") root.setAttribute("data-theme", pref);
-      else root.removeAttribute("data-theme");
-      root.style.colorScheme = pref === "light" ? "light" : pref === "dark" ? "dark" : "light dark";
-      const dark = pref === "dark" || (pref !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      // Use the real colour of the top bar for the browser / status-bar colour, and re-create the tag
-      // so the browser picks the change up immediately (no need to reopen the app).
+      if (pref === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", pref);
+      const scheme = pref === "system" ? "light dark" : pref;
+      root.style.colorScheme = scheme;
+      const dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      // colour theme: accent, buttons, hero and brand gradients
+      const A = ACCENTS[getAccent()], M = dark ? A.d : A.l;
+      const vars = {
+        "--primary": M.ac, "--primary-hover": M.hv, "--primary-soft": `rgba(${M.rgb},${dark ? .16 : .11})`,
+        "--accent-rgb": M.rgb,
+        "--brand-grad": `linear-gradient(135deg, ${A.g[0]}, ${A.g[1]})`,
+        "--hero-grad": `linear-gradient(135deg, ${A.g[0]}, ${A.g[1]})`
+      };
+      Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+      // The browser / status bar takes the top bar's real colour (re-created so it updates immediately)
       let top = "";
       try { top = getComputedStyle(root).getPropertyValue("--surface").trim(); } catch (_) {}
       if (!top) top = dark ? "#141a30" : "#ffffff";
       document.querySelectorAll('meta[name="theme-color"], meta[name="color-scheme"]').forEach(m => m.remove());
       const tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = top; document.head.appendChild(tc);
-      const cs = document.createElement("meta"); cs.name = "color-scheme"; cs.content = pref === "light" ? "light" : pref === "dark" ? "dark" : "light dark"; document.head.appendChild(cs);
-      document.querySelectorAll("#themeOptions .theme-opt").forEach(b => b.classList.toggle("active", b.dataset.themeOpt === pref));
+      const cs = document.createElement("meta"); cs.name = "color-scheme"; cs.content = scheme; document.head.appendChild(cs);
+      renderAppearanceUi(pref);
+    }
+    function renderAppearanceUi(pref) {
+      document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === pref));
+      const grid = document.getElementById("accentGrid");
+      if (!grid) return;
+      const cur = getAccent();
+      grid.innerHTML = Object.entries(ACCENTS).map(([k, a]) =>
+        `<button type="button" class="accent-btn${k === cur ? " active" : ""}" style="--c:${a.sw}" aria-pressed="${k === cur}" onclick="setAccent('${k}')"><span class="sdot"></span><span>${k === cur ? "✓ " : ""}${a.name}</span></button>`).join("");
     }
     function setTheme(pref) {
-      try { localStorage.setItem("our_family_theme", pref); } catch (_) {}
+      lsSet("our_family_theme", pref);
       applyTheme(pref);
-      toast(pref === "system" ? "Theme follows your device" : `${pref === "dark" ? "Dark" : "Light"} theme on`);
+      toast(pref === "system" ? "Mode follows your device" : (pref === "dark" ? "Dark mode on" : "Light mode on"));
+    }
+    function setAccent(k) {
+      if (!ACCENTS[k]) return;
+      lsSet("our_family_accent", k);
+      applyTheme();
+      toast(`${ACCENTS[k].name} theme on`);
     }
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (getThemePref() === "system") applyTheme("system"); });
     window.addEventListener("DOMContentLoaded", () => applyTheme(getThemePref()));
@@ -1692,6 +1755,57 @@
         btn.classList.toggle("selected", btn.dataset.username === username);
       });
       loginPad.reset(); activePin = loginPad;
+      loginUsersOpen = false; renderLoginExistingUsers();
+    }
+
+    /* Members in family-tree order: oldest generation first (mother, then father), then their children,
+       then the next generation — each family kept together. */
+    function treeOrderedIds() {
+      const branches = Object.values(treeData || {});
+      const kidsOf = b => sortChildrenByBirthOrder(normalizeBranchChildren(b));
+      const childSet = new Set();
+      branches.forEach(b => normalizeBranchChildren(b).forEach(c => childSet.add(c.userId)));
+      const order = [], seen = new Set();
+      const add = id => { if (id && usersMap[id] && !seen.has(id)) { seen.add(id); order.push(id); } };
+      const asParent = id => branches.filter(b => b.fatherId === id || b.motherId === id);
+      const done = new Set();
+      const visit = b => {
+        if (done.has(b)) return; done.add(b);
+        add(b.motherId); add(b.fatherId);
+        const kids = kidsOf(b);
+        kids.forEach(c => { add(c.userId); add(c.spouseId); });
+        kids.forEach(c => [c.userId, c.spouseId].forEach(id => id && asParent(id).forEach(visit)));
+      };
+      branches.filter(b => !childSet.has(b.fatherId) && !childSet.has(b.motherId)).forEach(visit);
+      branches.forEach(visit);
+      // generation level (spouses share their partner's level)
+      const level = {}; Object.keys(usersMap).forEach(id => { level[id] = 0; });
+      for (let it = 0; it < 12; it++) {
+        let changed = false;
+        branches.forEach(b => {
+          const ps = [b.fatherId, b.motherId].filter(id => usersMap[id]);
+          const pl = Math.max(0, ...ps.map(p => level[p]));
+          ps.forEach(p => { if (level[p] < pl) { level[p] = pl; changed = true; } });
+          normalizeBranchChildren(b).forEach(c => {
+            if (usersMap[c.userId] && level[c.userId] < pl + 1) { level[c.userId] = pl + 1; changed = true; }
+            if (usersMap[c.spouseId] && usersMap[c.userId]) {
+              const m = Math.max(level[c.spouseId], level[c.userId]);
+              if (level[c.spouseId] !== m || level[c.userId] !== m) { level[c.spouseId] = level[c.userId] = m; changed = true; }
+            }
+          });
+        });
+        if (!changed) break;
+      }
+      const pos = {}; order.forEach((id, i) => { pos[id] = i; });
+      const inTree = order.slice().sort((a, b) => (level[a] - level[b]) || (pos[a] - pos[b]));
+      const rest = Object.keys(usersMap).filter(id => !seen.has(id)).sort((a, b) => (usersMap[a].name || "").localeCompare(usersMap[b].name || ""));
+      return inTree.concat(rest);
+    }
+
+    let loginUsersOpen = false;
+    function toggleLoginUsers() {
+      loginUsersOpen = !loginUsersOpen;
+      renderLoginExistingUsers();
     }
 
     function renderLoginExistingUsers() {
@@ -1699,11 +1813,15 @@
       const countBadge = document.getElementById("loginUsersCount");
       if (!container) return;
 
-      const activeEntries = Object.entries(usersMap)
-        .filter(([, u]) => u.status !== "deceased")
-        .sort((a, b) => (a[1].name || "").localeCompare(b[1].name || ""));
+      const activeEntries = treeOrderedIds()
+        .map(id => [id, usersMap[id]])
+        .filter(([, u]) => u && u.status !== "deceased");
 
-      countBadge.textContent = `${activeEntries.length} ${activeEntries.length === 1 ? "Member" : "Members"}`;
+      countBadge.textContent = activeEntries.length;
+      document.getElementById("loginUsersToggleText").textContent = loginUsersOpen ? "Hide members" : "Show members";
+      document.getElementById("loginUsersToggle").setAttribute("aria-expanded", String(loginUsersOpen));
+      container.classList.toggle("hidden", !loginUsersOpen);
+      if (!loginUsersOpen) return;
 
       if (!activeEntries.length) {
         container.innerHTML = `<span class="item-meta">No registered users yet.</span>`;
@@ -1713,7 +1831,7 @@
       const currentTyped = (document.getElementById("loginUsername").value || "").trim().toLowerCase();
       container.innerHTML = activeEntries.map(([, u]) => {
         const uname = (u.username || "").toLowerCase();
-        const selectedCls = currentTyped === uname ? "selected" : "";
+        const selectedCls = currentTyped && currentTyped === uname ? "selected" : "";
         const roleTag = u.role === "super_admin" ? " · Super Admin" : "";
         return `<button type="button" class="login-user-chip ${selectedCls}" data-username="${escapeHtml(uname)}" onclick="selectLoginUser('${escapeHtml(uname)}')">
           ${avatarHtml(u.name || uname, "sm")}
@@ -1721,6 +1839,9 @@
         </button>`;
       }).join("");
     }
+
+    /* Tree is read once on the login page so members can be listed in family order */
+    db.ref("tree").once("value").then(snap => { if (!currentUser) { treeData = snap.val() || {}; renderLoginExistingUsers(); } }).catch(() => {});
 
     async function submitSignUpRequest() {
       const name = document.getElementById("reqFullName").value.trim();
@@ -3008,6 +3129,79 @@
       window.scrollTo({ top: 0 });
     }
 
+    /* ---------- Relationship of a member to the signed-in user ---------- */
+    const ordN = n => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
+    const greatPre = n => n <= 0 ? "" : n === 1 ? "Great-" : ordN(n) + " great-";
+    function relGraph() {
+      const parents = {}, spouses = {};
+      const addP = (c, p) => { if (!c || !p || !usersMap[p] || !usersMap[c]) return; (parents[c] = parents[c] || new Set()).add(p); };
+      const addS = (a, b) => { if (!a || !b || a === b || !usersMap[a] || !usersMap[b]) return; (spouses[a] = spouses[a] || new Set()).add(b); (spouses[b] = spouses[b] || new Set()).add(a); };
+      Object.values(treeData).forEach(b => {
+        addS(b.fatherId, b.motherId);
+        normalizeBranchChildren(b).forEach(c => { addP(c.userId, b.fatherId); addP(c.userId, b.motherId); addS(c.userId, c.spouseId); });
+      });
+      return { parents, spouses };
+    }
+    function ancestorDist(g, uid) {
+      const d = new Map([[uid, 0]]); let frontier = [uid];
+      for (let lvl = 1; frontier.length && lvl < 12; lvl++) {
+        const next = [];
+        frontier.forEach(x => (g.parents[x] || []).forEach(p => { if (!d.has(p)) { d.set(p, lvl); next.push(p); } }));
+        frontier = next;
+      }
+      return d;
+    }
+    function bloodPath(g, v, t) {
+      const dv = ancestorDist(g, v), dt = ancestorDist(g, t); let best = null;
+      dv.forEach((a, id) => { if (dt.has(id)) { const b = dt.get(id); if (!best || a + b < best.a + best.b) best = { a, b }; } });
+      return best;
+    }
+    /* a = generations from the viewer up to the shared ancestor, b = from the other person up to it */
+    function bloodLabel(g, v, t, a, b) {
+      const gen = (usersMap[t] || {}).gender;
+      const P = (m, f, n) => gen === "male" ? m : gen === "female" ? f : n;
+      if (a === 0) return b === 1 ? P("Son", "Daughter", "Child") : (b === 2 ? "Grand" : greatPre(b - 2) + "grand") + P("son", "daughter", "child");
+      if (b === 0) return a === 1 ? P("Father", "Mother", "Parent") : (a === 2 ? "Grand" : greatPre(a - 2) + "grand") + P("father", "mother", "parent");
+      if (a === 1 && b === 1) {
+        const pv = g.parents[v] || new Set(), pt = g.parents[t] || new Set();
+        const common = [...pv].filter(x => pt.has(x)).length;
+        const half = common < Math.min(pv.size, pt.size);
+        return (half ? "Half-" : "") + (half ? P("brother", "sister", "sibling") : P("Brother", "Sister", "Sibling"));
+      }
+      if (a === 1) return b === 2 ? P("Nephew", "Niece", "Nephew/Niece") : (b === 3 ? "Grand" : greatPre(b - 3) + "grand") + P("nephew", "niece", "nephew/niece");
+      if (b === 1) return a === 2 ? P("Uncle", "Aunt", "Uncle/Aunt") : greatPre(a - 2) + P("uncle", "aunt", "uncle/aunt");
+      const deg = Math.min(a, b) - 1, rem = Math.abs(a - b);
+      return ordN(deg) + " cousin" + (rem ? ` ${rem === 1 ? "once" : rem === 2 ? "twice" : rem + " times"} removed` : "");
+    }
+    function relationTo(viewerId, targetId, g) {
+      if (!viewerId || !usersMap[viewerId] || !usersMap[targetId]) return "";
+      if (viewerId === targetId) return "You";
+      const gen = usersMap[targetId].gender;
+      const P = (m, f, n) => gen === "male" ? m : gen === "female" ? f : n;
+      if ((g.spouses[viewerId] || new Set()).has(targetId)) return P("Husband", "Wife", "Spouse");
+      let bp = bloodPath(g, viewerId, targetId);
+      if (bp) return bloodLabel(g, viewerId, targetId, bp.a, bp.b);
+      // target is the spouse of one of my blood relatives
+      for (const S of (g.spouses[targetId] || [])) {
+        bp = bloodPath(g, viewerId, S);
+        if (!bp) continue;
+        if (bp.a === 1 && bp.b === 1) return P("Brother-in-law", "Sister-in-law", "Sibling-in-law");
+        if (bp.a === 0 && bp.b === 1) return P("Son-in-law", "Daughter-in-law", "Child-in-law");
+        if (bp.b === 0 && bp.a === 1) return P("Stepfather", "Stepmother", "Step-parent");
+        return bloodLabel(g, viewerId, targetId, bp.a, bp.b) + " (by marriage)";
+      }
+      // target is a blood relative of my spouse
+      for (const S of (g.spouses[viewerId] || [])) {
+        bp = bloodPath(g, S, targetId);
+        if (!bp) continue;
+        if (bp.a === 1 && bp.b === 1) return P("Brother-in-law", "Sister-in-law", "Sibling-in-law");
+        if (bp.b === 0 && bp.a === 1) return P("Father-in-law", "Mother-in-law", "Parent-in-law");
+        if (bp.a === 0 && bp.b === 1) return P("Stepson", "Stepdaughter", "Stepchild");
+        return "Spouse’s " + bloodLabel(g, S, targetId, bp.a, bp.b).toLowerCase();
+      }
+      return "";
+    }
+
     function parentsOf(uid) {
       for (const b of Object.values(treeData)) {
         if (normalizeBranchChildren(b).some(c => c.userId === uid)) {
@@ -3021,9 +3215,12 @@
       const el = document.getElementById("membersList");
       if (!el) return;
       const q = ((document.getElementById("membersSearch") || {}).value || "").trim().toLowerCase();
+      const rg = relGraph(), me = currentUser ? currentUser.id : "";
+      const relOf = {};
+      Object.keys(usersMap).forEach(id => { relOf[id] = relationTo(me, id, rg); });
       const ids = Object.keys(usersMap).filter(id => {
         const u = usersMap[id];
-        return !q || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q);
+        return !q || (u.name || "").toLowerCase().includes(q) || (u.username || "").toLowerCase().includes(q) || (relOf[id] || "").toLowerCase().includes(q);
       });
       const groups = {};
       ids.forEach(id => {
@@ -3042,7 +3239,7 @@
           ${avatarHtml(u.name)}
           <span class="li-text"><strong>${escapeHtml(u.name || "")}</strong>
             <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span></span>
-          <svg class="ic sm" style="margin-left:auto;color:var(--muted)"><use href="#i-right"/></svg>
+          <span class="row-end">${relOf[id] ? `<span class="rel-chip${id === me ? " me" : ""}">${escapeHtml(relOf[id])}</span>` : ""}<svg class="ic sm" style="color:var(--muted)"><use href="#i-right"/></svg></span>
         </button>`;
       };
       el.innerHTML = list.map(g => {
