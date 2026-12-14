@@ -896,6 +896,43 @@
     .switch-row small { color: var(--muted); font-size: 13px; font-weight: 500; }
     .switch-row input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--primary); }
     .live-dot2 { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--success); margin-right: 8px; vertical-align: 1px; }
+
+    /* ================= Update: no scrollbars, tappable cards, date groups, tree fullscreen ================= */
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+    .tap { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+    .tap:active { transform: scale(.985); }
+    .card-header .go { color: var(--muted); display: inline-flex; }
+
+    .date-head { font-size: 13px; font-weight: 800; letter-spacing: .01em; color: var(--muted); margin: 18px 2px 8px; }
+    .date-head:first-child { margin-top: 2px; }
+    .date-head.today { color: var(--primary); }
+    .group-head { display: flex; align-items: center; gap: 10px; margin: 22px 2px 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .group-head::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .group-head:first-child { margin-top: 2px; }
+    .row-card.is-done { opacity: .72; }
+
+    .feed-post { scroll-margin-top: calc(var(--header-h, 70px) + 14px); }
+    .feed-post.flash { animation: postFlash 1.8s ease both; }
+    @keyframes postFlash { 0%, 55% { box-shadow: 0 0 0 3px var(--primary), var(--shadow); } 100% { box-shadow: var(--shadow-sm); } }
+
+    /* Tree: pinch to zoom + full-screen view without the bottom bar */
+    .tree-scroll { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+    @media (max-width: 899px) {
+      body.tree-fs nav.bottom-nav { display: none; }
+      body.tree-fs main { padding: 8px 8px calc(8px + var(--safe-bottom)); }
+      body.tree-fs #tab-tree { display: flex; flex-direction: column; height: calc(100dvh / var(--ui-zoom, 1) - var(--header-h, 64px) - 16px - var(--safe-bottom)); }
+      body.tree-fs #tab-tree > #treePage:not(.hidden) { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      body.tree-fs .subpage-head { margin-bottom: 8px; }
+      body.tree-fs .subpage-head h1 { font-size: 20px; }
+      body.tree-fs #treeView:not(.hidden) { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      body.tree-fs .tree-card { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; border-radius: 18px; overflow: hidden; }
+      body.tree-fs .tree-card .card-header { display: none; }
+      body.tree-fs #treeVisual { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      body.tree-fs .tree-tools { padding: 8px 8px 6px; }
+      body.tree-fs .tree-full .tree-scroll, body.tree-fs .tree-scroll { flex: 1; min-height: 0; max-height: none; border-radius: 0 0 18px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -1112,19 +1149,19 @@
           <div id="homeOnline"></div>
 
           <div class="stats-row">
-            <div class="stat-box">
+            <div class="stat-box tap" role="button" tabindex="0" onclick="switchTab('tree');showTreePage('members')">
               <div class="stat-top"><div class="stat-ic pink"><svg class="ic"><use href="#i-users"/></svg></div><div class="stat-label">Members</div></div>
               <div id="homeMembersCount" class="stat-value">0</div>
             </div>
-            <div class="stat-box">
+            <div class="stat-box tap" role="button" tabindex="0" onclick="switchTab('events')">
               <div class="stat-top"><div class="stat-ic blue"><svg class="ic"><use href="#i-calendar"/></svg></div><div class="stat-label">Events</div></div>
               <div id="homeEventsCount" class="stat-value">0</div>
             </div>
-            <div class="stat-box">
+            <div class="stat-box tap" role="button" tabindex="0" onclick="setTaskFilter('mine');switchTab('tasks')">
               <div class="stat-top"><div class="stat-ic amber"><svg class="ic"><use href="#i-check"/></svg></div><div class="stat-label">My Open Tasks</div></div>
               <div id="homeTasksCount" class="stat-value">0</div>
             </div>
-            <div class="stat-box">
+            <div class="stat-box tap" role="button" tabindex="0" onclick="switchTab('events')">
               <div class="stat-top"><div class="stat-ic green"><svg class="ic"><use href="#i-tick"/></svg></div><div class="stat-label">Need Your Reply</div></div>
               <div id="homeReplyCount" class="stat-value">0</div>
             </div>
@@ -1138,24 +1175,24 @@
             <button class="btn-sm btn-primary" onclick="switchTab('admin')">Review</button>
           </div>
 
-          <div id="homeReplyCard" class="card hidden">
-            <div class="card-header"><h2>Needs your reply</h2><button class="btn-sm" onclick="switchTab('events')">All events</button></div>
+          <div id="homeReplyCard" class="card tap hidden" onclick="cardGo(event,'events')">
+            <div class="card-header"><h2>Needs your reply</h2><span class="go"><svg class="ic sm"><use href="#i-right"/></svg></span></div>
             <div id="homeReplyList"></div>
           </div>
 
           <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><h2>Next Events</h2><button class="btn-sm" onclick="switchTab('events')">Calendar</button></div>
+            <div class="card tap" onclick="cardGo(event,'events')">
+              <div class="card-header"><h2>Next Events</h2><span class="go"><svg class="ic sm"><use href="#i-right"/></svg></span></div>
               <div id="homeEventsPreview"></div>
             </div>
-            <div class="card">
-              <div class="card-header"><h2>My Tasks</h2><button class="btn-sm" onclick="switchTab('tasks')">All tasks</button></div>
+            <div class="card tap" onclick="cardGo(event,'tasks')">
+              <div class="card-header"><h2>My Tasks</h2><span class="go"><svg class="ic sm"><use href="#i-right"/></svg></span></div>
               <div id="homeTasksPreview"></div>
             </div>
           </div>
 
-          <div class="card" style="margin-top:16px">
-            <div class="card-header"><h2>Family Feed</h2><button class="btn-sm" onclick="switchTab('news')">Share</button></div>
+          <div class="card tap" style="margin-top:16px" onclick="cardGo(event,'news')">
+            <div class="card-header"><h2>Family Feed</h2><span class="go"><svg class="ic sm"><use href="#i-right"/></svg></span></div>
             <div id="homeNewsPreview"></div>
           </div>
         </section>
@@ -1699,6 +1736,19 @@
     window.addEventListener("DOMContentLoaded", () => applyTheme(getThemePref()));
 
     /* ---------- Fixed header height (so page content starts right under it) ---------- */
+    /* spelling + grammar suggestions come from the phone / browser keyboard: switch them on for writing fields */
+    function enableTextAssist() {
+      ["feedBody", "eventTitle", "eventNotes", "taskTitle", "taskNotes", "pollQuestion", "pollOptions", "branchTitle", "reasonText"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute("spellcheck", "true");
+        el.setAttribute("autocorrect", "on");
+        el.setAttribute("autocapitalize", "sentences");
+        el.setAttribute("lang", "en");
+      });
+    }
+    document.addEventListener("DOMContentLoaded", enableTextAssist);
+    enableTextAssist();
     function syncHeaderHeight() {
       const h = document.querySelector("header.mobile-bar");
       if (!h) return;
@@ -2481,6 +2531,7 @@
       document.getElementById("moreBtn").classList.toggle("active", ["polls", "news", "admin", "settings"].includes(tab));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
       document.getElementById("topTitle").textContent = TAB_TITLES[tab] || "Our Family";
+      document.body.classList.toggle("tree-fs", tab === "tree" && treePage === "tree");
       if (tab === "tree") requestAnimationFrame(() => { applyTreeZoom(); centerTree(); });
       updateBadges();
       if (tab === "settings") refreshNotifUi();
@@ -2714,8 +2765,8 @@
       const inp = document.querySelector(`.fc-input[data-k="${key}"]`);
       const text = inp ? inp.value.trim() : "";
       if (!text) return;
+      inp.value = "";                                   // blank the box first so the live re-render can't put the old text back
       db.ref(`news/${key}/comments`).push({ text, author: currentUser.name, authorId: currentUser.id, ts: Date.now() });
-      inp.value = "";
     }
     function deleteComment(key, ck) {
       if (!confirm("Delete this comment?")) return;
@@ -2750,7 +2801,7 @@
               <div>${escapeHtml(c.text || "")}</div></div>
             ${isMine(c) || isSuperAdmin() ? `<button class="fc-del" aria-label="Delete comment" onclick="deleteComment('${k}','${escapeHtml(ck)}')">×</button>` : ""}
           </div>`).join("");
-        return `<div class="card feed-post${announce ? " announce" : ""}">
+        return `<div class="card feed-post${announce ? " announce" : ""}" id="post-${k}">
           <div class="fp-head">
             ${avatarHtml(n.author, "sm")}
             <div class="fp-who"><strong>${escapeHtml(n.author || "")}</strong><div class="item-meta">${escapeHtml(relTime(n.ts))}</div></div>
@@ -2764,7 +2815,7 @@
             ${menu}
           </div>
           ${cm ? `<div class="fc-list">${cm}</div>` : ""}
-          <div class="fc-add"><input class="fc-input" data-k="${k}" placeholder="Write a comment…" onkeydown="if(event.key==='Enter')addComment('${k}')" /><button class="btn-sm" onclick="addComment('${k}')">Send</button></div>
+          <div class="fc-add"><input class="fc-input" data-k="${k}" placeholder="Write a comment…" spellcheck="true" autocorrect="on" autocapitalize="sentences" enterkeyhint="send" onkeydown="if(event.key==='Enter')addComment('${k}')" /><button class="btn-sm" onclick="addComment('${k}')">Send</button></div>
         </div>`;
       }).join("") || `<div class="card"><p class="empty">Nothing here yet — be the first to share a thought or announcement.</p></div>`;
       el.querySelectorAll(".fc-input").forEach(i => {
@@ -3330,7 +3381,7 @@
       const l = document.getElementById("tzLabel"); if (l) l.textContent = Math.round(treeZoom * 100) + "%";
       drawTreeLines();
     }
-    function treeZoomBy(f) { treeZoom = Math.min(1.6, Math.max(0.25, +(treeZoom * f).toFixed(3))); applyTreeZoom(); }
+    function treeZoomBy(f) { treeZoom = Math.min(3, Math.max(0.2, +(treeZoom * f).toFixed(3))); applyTreeZoom(); }
     function treeZoomFit() {
       const sc = document.getElementById("treeScroll"), ft = document.querySelector("#treeVisual .ftree");
       if (!sc || !ft) return;
@@ -3351,6 +3402,53 @@
         ft.querySelectorAll(".tnode").forEach(n => _treeRO.observe(n));
       }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyTreeZoom);
+    }
+
+    /* Pinch (two fingers) or Ctrl+scroll to zoom the tree around the fingers */
+    function enableTreePinch(sc) {
+      if (!sc) return;
+      const MIN = 0.2, MAX = 3;
+      const uz = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ui-zoom")) || 1;
+      const lite = () => {            // zoom without redrawing lines (they live inside the scaled tree)
+        const ft = document.querySelector("#treeVisual .ftree"), z = document.getElementById("tzoom");
+        if (!ft || !z) return;
+        ft.style.transformOrigin = "0 0"; ft.style.transform = `scale(${treeZoom})`;
+        z.style.width = ft.offsetWidth * treeZoom + "px"; z.style.height = ft.offsetHeight * treeZoom + "px";
+        const l = document.getElementById("tzLabel"); if (l) l.textContent = Math.round(treeZoom * 100) + "%";
+      };
+      const zoomAt = (newZ, mx, my) => {
+        const z = document.getElementById("tzoom"); if (!z) return;
+        newZ = Math.min(MAX, Math.max(MIN, newZ));
+        const r = z.getBoundingClientRect(), oldZ = treeZoom;
+        const cx = (mx - r.left) / oldZ, cy = (my - r.top) / oldZ;       // point under the fingers, in tree units
+        treeZoom = newZ; lite();
+        const r2 = z.getBoundingClientRect(), k = uz();
+        sc.scrollLeft += (r2.left + cx * newZ - mx) / k;
+        sc.scrollTop += (r2.top + cy * newZ - my) / k;
+      };
+      let pinch = null;
+      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+      sc.addEventListener("touchstart", e => {
+        if (e.touches.length === 2) { pinch = { d: dist(e.touches), z: treeZoom }; e.preventDefault(); }
+      }, { passive: false });
+      sc.addEventListener("touchmove", e => {
+        if (pinch && e.touches.length === 2) {
+          e.preventDefault();
+          const m = mid(e.touches);
+          zoomAt(pinch.z * dist(e.touches) / pinch.d, m.x, m.y);
+        }
+      }, { passive: false });
+      const end = e => { if (pinch && e.touches.length < 2) { pinch = null; applyTreeZoom(); } };
+      sc.addEventListener("touchend", end);
+      sc.addEventListener("touchcancel", end);
+      sc.addEventListener("wheel", e => {                       // trackpad pinch / Ctrl + wheel
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoomAt(treeZoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+        clearTimeout(sc._zt); sc._zt = setTimeout(applyTreeZoom, 150);
+      }, { passive: false });
+      ["gesturestart", "gesturechange"].forEach(n => sc.addEventListener(n, e => e.preventDefault()));
     }
 
     function enableDragScroll(el) {
@@ -3390,7 +3488,6 @@
           const keepL = prevScroll ? prevScroll.scrollLeft : 0, keepT = prevScroll ? prevScroll.scrollTop : 0;
           el.innerHTML = `<div class="tree-tools">
             <div class="legend">
-              <span class="lg"><i class="ln dash"></i>Dashed line = half siblings</span>
               <span class="lg"><i class="sw m"></i>Male</span>
               <span class="lg"><i class="sw f"></i>Female</span>
             </div>
@@ -3407,6 +3504,7 @@
           sc.dataset.centered = prevScroll ? (prevScroll.dataset.centered || "") : "";
           if (prevScroll) { sc.scrollLeft = keepL; sc.scrollTop = keepT; }
           enableDragScroll(sc);
+          enableTreePinch(sc);
           scheduleTreeLines();
         }
       }
@@ -3439,7 +3537,8 @@
       const titles = { tree: "Family Tree", members: "Members", branches: "Manage Branches" };
       document.getElementById("treePageTitle").textContent = titles[p] || "";
       document.getElementById("topTitle").textContent = p ? titles[p] : "Family";
-      if (p === "tree") requestAnimationFrame(() => { applyTreeZoom(); centerTree(); });
+      document.body.classList.toggle("tree-fs", p === "tree" && currentTab === "tree");
+      if (p === "tree") requestAnimationFrame(() => requestAnimationFrame(() => { const sc = document.getElementById("treeScroll"); if (sc) sc.dataset.centered = ""; applyTreeZoom(); centerTree(); }));
       if (p === "members") renderMembers();
       window.scrollTo({ top: 0 });
     }
@@ -3935,6 +4034,10 @@
     function calTasks() {
       return Object.entries(tasksData).filter(([, t]) => t.onCalendar && t.dueDate && !["cancelled", "completed"].includes(taskStatus(t)));
     }
+    /* same as calTasks but also the finished ones (shown at the bottom of the list) */
+    function calTasksAll() {
+      return Object.entries(tasksData).filter(([, t]) => t.onCalendar && t.dueDate && taskStatus(t) !== "cancelled");
+    }
 
     function renderCalendar() {
       document.getElementById("calMonthLabel").textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
@@ -4055,6 +4158,26 @@
       toast(person ? (person.name === currentUser.name ? "Task created and assigned to you" : `Task assigned to ${person.name}`) : "Task created. It’s open for anyone to take.");
     }
     let takeKey = null;
+    const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    /* "Sunday, 14 December 2026" */
+    function fmtDayLong(ds) {
+      const d = new Date((ds || "") + "T00:00:00");
+      if (isNaN(d.getTime())) return ds || "No date";
+      return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    /* items: [{date, html}] already in the order they should appear; adds a long-form day heading above each date */
+    function groupByDateHtml(items) {
+      let out = "", last = null;
+      const today = todayStr();
+      items.forEach(i => {
+        if (i.date !== last) {
+          last = i.date;
+          out += `<div class="date-head${i.date === today ? " today" : ""}">${escapeHtml(i.date ? fmtDayLong(i.date) : "No due date")}${i.date === today ? " · Today" : ""}</div>`;
+        }
+        out += i.html;
+      });
+      return out;
+    }
     function fmtLongDate(ds) {
       const d = new Date((ds || "") + "T00:00:00");
       return isNaN(d.getTime()) ? (ds || "") : d.toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
@@ -4190,16 +4313,24 @@
       const sf = (document.getElementById("taskStatusFilter") || {}).value || "all";
       if (sf !== "all") list = list.filter(([, t]) => taskStatus(t) === sf);
 
-      const order = { open: 0, assigned: 1, completed: 2, cancelled: 3 };
-      list.sort((a, b) => (order[taskStatus(a[1])] - order[taskStatus(b[1])])
-        || ((a[1].dueDate || "9999") < (b[1].dueDate || "9999") ? -1 : (a[1].dueDate || "9999") > (b[1].dueDate || "9999") ? 1 : 0)
+      // active tasks first (earliest due date first), completed next, cancelled last
+      const tier = t => { const st = taskStatus(t); return st === "completed" ? 1 : st === "cancelled" ? 2 : 0; };
+      const dueKey = t => t.dueDate || "9999-99-99";
+      list.sort((a, b) => (tier(a[1]) - tier(b[1]))
+        || dueKey(a[1]).localeCompare(dueKey(b[1]))
         || ((b[1].ts || 0) - (a[1].ts || 0)));
 
       if (!list.length) {
         el.innerHTML = `<p class="empty">${taskFilter === "mine" ? "You have no tasks yet. Take one from the Open tab." : taskFilter === "open" ? "No open tasks right now." : taskFilter === "assigned" ? "You haven’t created any tasks yet." : "No tasks yet."}</p>`;
         return;
       }
-      el.innerHTML = list.map(([key, t]) => taskRowHtml(key, t, false)).join("");
+      const mk = ([key, t]) => ({ date: t.dueDate || "", html: taskRowHtml(key, t, false) });
+      const act = list.filter(([, t]) => tier(t) === 0).map(mk);
+      const fin = list.filter(([, t]) => tier(t) === 1).map(mk);
+      const can = list.filter(([, t]) => tier(t) === 2).map(mk);
+      el.innerHTML = groupByDateHtml(act)
+        + (fin.length ? `<div class="group-head">Completed</div>` + groupByDateHtml(fin) : "")
+        + (can.length ? `<div class="group-head">Cancelled</div>` + groupByDateHtml(can) : "");
     }
 
     /* ================= Events (requests + accept / decline with reason) ================= */
@@ -4310,30 +4441,34 @@
         all: "Events, birthdays & tasks", events: "Family Events",
         birthdays: "Upcoming birthdays", tasks: `Tasks in ${MONTH_NAMES[calMonth]}`
       };
-      titleEl.textContent = sel ? `On ${fmtDate(sel)}` : titles[calFilter];
+      titleEl.textContent = sel ? fmtDayLong(sel) : titles[calFilter];
       clearBtn.classList.toggle("hidden", !sel);
 
+      const today = todayStr();
       const items = [];
       if (calShow("events")) {
         Object.entries(eventsData).filter(([, ev]) => !sel || ev.date === sel)
-          .forEach(([key, ev]) => items.push({ date: ev.date || "", order: 1, html: eventCardHtml(key, ev) }));
+          .forEach(([key, ev]) => items.push({ date: ev.date || "", order: 1, done: (ev.date || "") < today, html: eventCardHtml(key, ev) }));
       }
       if (calFilter === "birthdays" && !sel) {
-        upcomingBirthdays().forEach(b => items.push({ date: b.date, order: 0, html: bdayCardHtml(b.id, b.date, parseInt(b.date.slice(0, 4), 10), b.days) }));
+        upcomingBirthdays().forEach(b => items.push({ date: b.date, order: 0, done: false, html: bdayCardHtml(b.id, b.date, parseInt(b.date.slice(0, 4), 10), b.days) }));
       } else if (calShow("birthdays")) {
         const yr = sel ? parseInt(sel.slice(0, 4), 10) : calYear;
         Object.entries(birthdayMap(yr)).forEach(([mmdd, ids]) => {
           if (sel ? sel.slice(5) !== mmdd : parseInt(mmdd.slice(0, 2), 10) - 1 !== calMonth) return;
           const date = `${yr}-${mmdd}`;
-          ids.forEach(id => items.push({ date, order: 0, html: bdayCardHtml(id, date, yr) }));
+          ids.forEach(id => items.push({ date, order: 0, done: date < today, html: bdayCardHtml(id, date, yr) }));
         });
       }
       if (calShow("tasks")) {
-        calTasks()
+        calTasksAll()
           .filter(([, t]) => sel ? t.dueDate === sel : (parseInt(t.dueDate.slice(0, 4), 10) === calYear && parseInt(t.dueDate.slice(5, 7), 10) - 1 === calMonth))
-          .forEach(([key, t]) => items.push({ date: t.dueDate, order: 2, html: taskRowHtml(key, t, true) }));
+          .forEach(([key, t]) => items.push({ date: t.dueDate, order: 2, done: taskStatus(t) === "completed", html: taskRowHtml(key, t, false) }));
       }
-      items.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
+      // earliest coming first; finished / past items drop to the bottom
+      const cmp = (a, b) => a.date.localeCompare(b.date) || a.order - b.order;
+      const coming = items.filter(i => !i.done).sort(cmp);
+      const finished = items.filter(i => i.done).sort(cmp);
 
       if (!items.length) {
         const msg = sel ? "Nothing on this date."
@@ -4344,7 +4479,25 @@
         el.innerHTML = `<p class="empty">${msg}</p>`;
         return;
       }
-      el.innerHTML = items.map(i => i.html).join("");
+      el.innerHTML = groupByDateHtml(coming)
+        + (finished.length ? `<div class="group-head">Completed &amp; past</div>` + groupByDateHtml(finished) : "");
+    }
+
+    /* ================= Home: tap a card to open its page ================= */
+    function cardGo(e, tab) {
+      if (e.target.closest("button, a, input, select, textarea, summary, .rsvp-chips")) return;
+      switchTab(tab);
+    }
+    function openFeedPost(key) {
+      switchTab("news");
+      let tries = 0;
+      const go = () => {
+        const el = document.getElementById("post-" + key);
+        if (!el) { if (++tries < 12) setTimeout(go, 80); return; }
+        el.scrollIntoView({ block: "start", behavior: "smooth" });
+        el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      };
+      requestAnimationFrame(go);
     }
 
     /* ================= Home dashboard ================= */
@@ -4390,9 +4543,9 @@
         </div>`;
       }).join("") || `<p class="empty">No tasks for you right now.</p>`;
 
-      const newsEntries = Object.values(newsData).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-      document.getElementById("homeNewsPreview").innerHTML = newsEntries.slice(0, 3).map(n => `
-        <div class="list-item">
+      const newsEntries = Object.entries(newsData).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+      document.getElementById("homeNewsPreview").innerHTML = newsEntries.slice(0, 3).map(([nk, n]) => `
+        <div class="list-item tap" role="button" tabindex="0" onclick="event.stopPropagation();openFeedPost('${escapeHtml(nk)}')">
           <div class="li-main" style="align-items:flex-start">
             ${avatarHtml(n.author, "sm")}
             <div class="li-text"><strong>${escapeHtml(n.author || "")}${n.type === "announcement" ? ` <span class="fp-badge sm">Announcement</span>` : ""}</strong>
@@ -4457,8 +4610,10 @@
     function renderPolls() {
       const el = document.getElementById("pollsList");
       if (!el || !currentUser) return;
-      const allPolls = Object.entries(pollsData).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
-      const openN = allPolls.filter(([, p]) => !pollClosed(p)).length;
+      const uidNow = currentUser.id;
+      const pollTier = p => pollClosed(p) ? 2 : (p.voters && p.voters[uidNow]) ? 1 : 0;   // needs your vote, voted, closed
+      const allPolls = Object.entries(pollsData).sort((a, b) => (pollTier(a[1]) - pollTier(b[1])) || ((b[1].ts || 0) - (a[1].ts || 0)));
+      const openN = allPolls.filter(([, p]) => !pollClosed(p) && !(p.voters && p.voters[currentUser.id])).length;   // open polls you haven't voted in
       const plabels = { open: `Open${openN ? ` (${openN})` : ""}`, closed: "Closed", all: "All" };
       document.querySelectorAll("#pollFilter button").forEach(b => {
         b.textContent = plabels[b.dataset.f];
@@ -4488,7 +4643,7 @@
               <div class="poll-head">
                 <span class="badge ${closed ? "no" : "ok"}">${closed ? "Closed" : "Open"}</span>
                 <span class="badge slate">${escapeHtml(pollDueText(p))}</span>
-                ${myVote ? `<span class="badge">You voted</span>` : ""}
+                ${myVote ? `<span class="badge">You voted</span>` : canVote ? `<span class="badge wait">Your vote needed</span>` : ""}
               </div></div>
           </div>
           <div class="poll-opts" style="margin-top:0">${optsHtml}</div>
