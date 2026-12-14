@@ -851,6 +851,51 @@
     button.accent-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 14px; font-weight: 700; min-height: 0; }
     button.accent-btn .sdot { width: 16px; height: 16px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
     button.accent-btn.active { border-color: var(--c); background: var(--primary-soft); color: var(--text); }
+
+    .fam-wrap { display: flex; align-items: center; gap: 6px; padding-right: 12px; }
+    .fam-wrap button.fam-row { flex: 1; min-width: 0; }
+    .call-btn { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--success-soft); color: var(--success); text-decoration: none; }
+    .call-btn:active { transform: scale(.94); }
+    a.call-big { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 12px 26px; border-radius: 14px; text-decoration: none; color: #fff; font-weight: 750; background: var(--success); }
+
+    .call-btn.app { background: var(--primary-soft); color: var(--primary); border: 0; padding: 0; min-height: 0; }
+    .fam-wrap { gap: 8px; }
+    .call-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .call-row .call-big { margin-top: 0; }
+    button.call-big, a.call-big { border: 0; font-size: 15px; font-family: inherit; cursor: pointer; }
+    button.call-big.app { background: var(--primary); }
+    .call-screen { position: fixed; inset: 0; z-index: 600; display: flex; align-items: center; justify-content: center; padding: calc(24px + var(--safe-top)) 22px calc(36px + var(--safe-bottom)); background: var(--surface); }
+    .call-box { width: 100%; max-width: 380px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .call-box h1 { font-size: 28px; font-weight: 850; letter-spacing: -.03em; margin-top: 14px; }
+    .call-status { color: var(--muted); font-size: 16px; font-weight: 600; min-height: 22px; font-variant-numeric: tabular-nums; }
+    .call-box .avatar.xl { width: 120px; height: 120px; font-size: 42px; }
+    .call-btns { display: flex; gap: 34px; margin-top: 46px; justify-content: center; }
+    .call-act { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--text); font-size: 13px; font-weight: 700; min-height: 0; padding: 0; }
+    .call-act .circ { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .call-act .circ .ic { width: 26px; height: 26px; }
+    .call-act.red .circ { background: var(--danger); color: #fff; border: 0; }
+    .call-act.green .circ { background: var(--success); color: #fff; border: 0; }
+    .call-act.red .circ .ic { transform: rotate(135deg); }
+    .call-act.on .circ { background: var(--text); color: var(--surface); }
+    .call-screen.ringing .call-box .avatar { animation: callPulse 1.6s ease-out infinite; }
+    @keyframes callPulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb, 59,109,240), .35); } 100% { box-shadow: 0 0 0 28px rgba(var(--accent-rgb, 59,109,240), 0); } }
+
+    /* ---------- Online presence ---------- */
+    .av-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+    .av-wrap .on-dot { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--success); border: 2.5px solid var(--surface); }
+    .pres { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .pres.on { color: var(--success); }
+    .pres.on::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--success); margin-right: 5px; vertical-align: 1px; }
+    #profilePresence .pres { text-align: center; font-size: 13px; margin-top: 4px; }
+    .online-card .oc-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 2px; }
+    .oc-item { display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: transparent; padding: 0; min-height: 0; color: var(--text); flex-shrink: 0; width: 62px; }
+    .oc-item span.nm { font-size: 11.5px; font-weight: 650; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .oc-item .avatar { width: 46px; height: 46px; font-size: 16px; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; }
+    .switch-row span { display: flex; flex-direction: column; }
+    .switch-row small { color: var(--muted); font-size: 13px; font-weight: 500; }
+    .switch-row input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--primary); }
+    .live-dot2 { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--success); margin-right: 8px; vertical-align: 1px; }
   </style>
 </head>
 <body>
@@ -885,6 +930,7 @@
       <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12v0M7 8v8M11 4v16M15 7v10M19 10v4M21.5 12v0"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
       <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20h16v-7H4z"/><path d="M4 16.5c2 1.4 4 1.4 6 0s4-1.4 6 0 2.6 1 4 0"/><path d="M12 13V9.5"/><path d="M12 6.5c-.9-1-.9-1.9 0-3 .9 1.1.9 2 0 3z"/></symbol>
       <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
@@ -979,6 +1025,17 @@
     </div>
   </div>
 
+  <!-- IN-APP CALL (full screen) -->
+  <div id="callView" class="call-screen hidden">
+    <div class="call-box">
+      <div id="callAvatar"></div>
+      <h1 id="callName"></h1>
+      <p id="callStatus" class="call-status"></p>
+      <div id="callBtns" class="call-btns"></div>
+    </div>
+    <audio id="remoteAudio" autoplay playsinline></audio>
+  </div>
+
   <!-- SET PIN (full screen) -->
   <div id="pinSetView" class="pin-screen hidden">
     <div class="pin-box">
@@ -1051,6 +1108,8 @@
             <h1 id="welcomeHeading">Welcome Home</h1>
             <p>Your family's schedule, tasks, budget and family feed — live in one place.</p>
           </div>
+
+          <div id="homeOnline"></div>
 
           <div class="stats-row">
             <div class="stat-box">
@@ -1966,6 +2025,258 @@
       await db.ref("signup_requests/" + reqKey).remove();
     }
 
+    /* ---------- In-app voice calls (WebRTC; signalling goes through Firebase) ---------- */
+    const RTC_CFG = { iceServers: [
+      { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+      { urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443", "turn:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }
+    ] };
+    let call = null, callsBound = false, srvOffset = 0, ringCtx = null, ringTimer = null;
+    db.ref(".info/serverTimeOffset").on("value", s => { srvOffset = s.val() || 0; });
+    const srvNow = () => Date.now() + srvOffset;
+
+    function startRing(freq) {
+      stopRing();
+      try {
+        ringCtx = ringCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ringCtx.state === "suspended") ringCtx.resume();
+        const beep = () => {
+          const o = ringCtx.createOscillator(), g = ringCtx.createGain();
+          o.frequency.value = freq; g.gain.value = 0.07;
+          o.connect(g); g.connect(ringCtx.destination); o.start(); o.stop(ringCtx.currentTime + 0.4);
+          if (navigator.vibrate && freq > 500) navigator.vibrate([350, 150, 350]);
+        };
+        beep(); ringTimer = setInterval(beep, 2200);
+      } catch (_) {}
+    }
+    function stopRing() { clearInterval(ringTimer); ringTimer = null; try { navigator.vibrate && navigator.vibrate(0); } catch (_) {} }
+
+    function callUi(mode, peerId, status) {
+      const u = usersMap[peerId] || {};
+      const v = document.getElementById("callView");
+      v.classList.remove("hidden");
+      v.classList.toggle("ringing", mode === "in" || mode === "out");
+      document.getElementById("callAvatar").innerHTML = avatarHtml(u.name || "?", "xl");
+      document.getElementById("callName").textContent = u.name || "Family member";
+      document.getElementById("callStatus").textContent = status || "";
+      const btn = (cls, ic, label, fn, id) => `<button type="button" class="call-act ${cls}" ${id ? `id="${id}"` : ""} onclick="${fn}"><span class="circ"><svg class="ic"><use href="#${ic}"/></svg></span>${label}</button>`;
+      document.getElementById("callBtns").innerHTML = mode === "in"
+        ? btn("red", "i-phone", "Decline", "declineCall()") + btn("green", "i-phone", "Accept", "acceptCall()")
+        : btn(call && call.muted ? "on" : "", "i-wave", call && call.muted ? "Unmute" : "Mute", "toggleMute()", "muteBtn") + btn("red", "i-phone", "End", "endCall()");
+    }
+    function setCallStatus(t) { const el = document.getElementById("callStatus"); if (el) el.textContent = t; }
+
+    function newPeer(stream) {
+      const pc = new RTCPeerConnection(RTC_CFG);
+      stream.getTracks().forEach(t => pc.addTrack(t, stream));
+      pc.ontrack = e => { const a = document.getElementById("remoteAudio"); a.srcObject = e.streams[0]; const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+      pc.onconnectionstatechange = () => {
+        if (!call || call.pc !== pc) return;
+        const st = pc.connectionState;
+        if (st === "connected") { clearTimeout(call.discTimer); callConnected(); }
+        else if (st === "failed") finishCall("Couldn’t connect the call");
+        else if (st === "disconnected") call.discTimer = setTimeout(() => { if (call && call.pc === pc && pc.connectionState !== "connected") finishCall("Connection lost"); }, 8000);
+      };
+      return pc;
+    }
+    function callConnected() {
+      if (!call || call.live) return;
+      call.live = true; stopRing(); call.startedAt = Date.now();
+      callUi("live", call.peerId, "00:00");
+      call.tick = setInterval(() => {
+        const sec = Math.floor((Date.now() - call.startedAt) / 1000);
+        setCallStatus(String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"));
+      }, 1000);
+    }
+    function addCand(c) {
+      if (!call || !call.pc) return;
+      if (call.pc.remoteDescription) call.pc.addIceCandidate(c).catch(() => {});
+      else (call.pending = call.pending || []).push(c);
+    }
+    function flushCand() { const p = (call && call.pending) || []; call.pending = []; p.forEach(c => call.pc.addIceCandidate(c).catch(() => {})); }
+    async function micStream() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("Calling isn’t supported on this browser"); return null; }
+      try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+      catch (_) { toast("Allow microphone access to make calls"); return null; }
+    }
+
+    async function startCall(peerId) {
+      if (call) { toast("You’re already in a call"); return; }
+      if (!currentUser || !usersMap[peerId] || peerId === currentUser.id) return;
+      const stream = await micStream(); if (!stream) return;
+      const id = db.ref("calls").push().key;
+      call = { id, role: "caller", peerId, stream, unsub: [], pending: [] };
+      callUi("out", peerId, "Calling…"); startRing(420);
+      const pc = newPeer(stream); call.pc = pc;
+      pc.onicecandidate = e => { if (e.candidate) db.ref(`calls/${id}/callerCandidates`).push(e.candidate.toJSON()); };
+      try {
+        const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+        await db.ref("calls/" + id).set({ from: currentUser.id, to: peerId, fromName: currentUser.name || "", status: "ringing", ts: firebase.database.ServerValue.TIMESTAMP, offer: { type: offer.type, sdp: offer.sdp } });
+      } catch (e) { finishCall("Couldn’t start the call"); return; }
+      const ref = db.ref("calls/" + id);
+      const cb = ref.on("value", async snap => {
+        if (!call || call.id !== id) return;
+        const c = snap.val();
+        if (!c) { finishCall("Call ended"); return; }
+        if (c.answer && !call.answered) {
+          call.answered = true; stopRing(); callUi("live", peerId, "Connecting…");
+          try { await pc.setRemoteDescription(c.answer); flushCand(); } catch (_) { finishCall("Couldn’t connect the call"); }
+        }
+        if (c.status === "declined") finishCall("Call declined");
+        else if (c.status === "busy") finishCall("They’re on another call");
+        else if (c.status === "ended") finishCall("Call ended");
+      });
+      call.unsub.push(() => ref.off("value", cb));
+      const cref = db.ref(`calls/${id}/calleeCandidates`);
+      const ccb = cref.on("child_added", s => addCand(s.val()));
+      call.unsub.push(() => cref.off("child_added", ccb));
+      call.timeout = setTimeout(() => {
+        if (call && call.id === id && !call.answered) { db.ref("calls/" + id).update({ status: "missed" }).catch(() => {}); finishCall("No answer"); }
+      }, 45000);
+    }
+
+    function bindCalls() {
+      if (callsBound || !currentUser) return;
+      callsBound = true;
+      db.ref("calls").orderByChild("to").equalTo(currentUser.id).on("child_added", snap => {
+        const c = snap.val(), id = snap.key;
+        if (!c) return;
+        if (srvNow() - (c.ts || 0) > 60000) { db.ref("calls/" + id).remove().catch(() => {}); return; }
+        if (c.status !== "ringing") return;
+        if (call) { db.ref("calls/" + id).update({ status: "busy" }).catch(() => {}); return; }
+        incomingCall(id, c);
+      });
+    }
+    function incomingCall(id, c) {
+      call = { id, role: "callee", peerId: c.from, offer: c.offer, unsub: [], pending: [] };
+      callUi("in", c.from, "Incoming call…"); startRing(560);
+      const ref = db.ref("calls/" + id);
+      const cb = ref.on("value", snap => {
+        if (!call || call.id !== id) return;
+        const v = snap.val();
+        if (!call.accepted && (!v || v.status === "missed" || v.status === "ended")) {
+          const who = (usersMap[c.from] || {}).name || c.fromName || "someone";
+          finishCall(`Missed call from ${who}`, true);
+        } else if (call.accepted && (!v || v.status === "ended")) finishCall("Call ended", true);
+      });
+      call.unsub.push(() => ref.off("value", cb));
+    }
+    async function acceptCall() {
+      if (!call || call.role !== "callee" || call.accepted) return;
+      const id = call.id; call.accepted = true; stopRing();
+      const stream = await micStream();
+      if (!stream) { declineCall(); return; }
+      if (!call || call.id !== id) { stream.getTracks().forEach(t => t.stop()); return; }
+      call.stream = stream; callUi("live", call.peerId, "Connecting…");
+      const pc = newPeer(stream); call.pc = pc;
+      pc.onicecandidate = e => { if (e.candidate) db.ref(`calls/${id}/calleeCandidates`).push(e.candidate.toJSON()); };
+      try {
+        await pc.setRemoteDescription(call.offer); flushCand();
+        const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
+        await db.ref("calls/" + id).update({ answer: { type: ans.type, sdp: ans.sdp }, status: "accepted" });
+      } catch (_) { finishCall("Couldn’t connect the call"); return; }
+      const cref = db.ref(`calls/${id}/callerCandidates`);
+      const ccb = cref.on("child_added", s => addCand(s.val()));
+      call.unsub.push(() => cref.off("child_added", ccb));
+    }
+    function declineCall() {
+      if (!call) return;
+      db.ref("calls/" + call.id).update({ status: "declined" }).catch(() => {});
+      finishCall("");
+    }
+    function endCall() {
+      if (!call) return;
+      db.ref("calls/" + call.id).update({ status: "ended" }).catch(() => {});
+      finishCall("Call ended");
+    }
+    function toggleMute() {
+      if (!call || !call.stream) return;
+      call.muted = !call.muted;
+      call.stream.getAudioTracks().forEach(t => { t.enabled = !call.muted; });
+      const b = document.getElementById("muteBtn");
+      if (b) { b.classList.toggle("on", call.muted); b.lastChild.textContent = call.muted ? "Unmute" : "Mute"; }
+    }
+    function finishCall(msg, ping) {
+      if (!call) return;
+      const c = call; call = null;
+      stopRing(); clearTimeout(c.timeout); clearTimeout(c.discTimer); clearInterval(c.tick);
+      c.unsub.forEach(f => { try { f(); } catch (_) {} });
+      try { c.pc && c.pc.close(); } catch (_) {}
+      if (c.stream) c.stream.getTracks().forEach(t => t.stop());
+      const a = document.getElementById("remoteAudio"); if (a) a.srcObject = null;
+      document.getElementById("callView").classList.add("hidden");
+      if (msg) toast(msg);
+      setTimeout(() => db.ref("calls/" + c.id).remove().catch(() => {}), 3000);
+    }
+
+    /* ---------- Online presence ---------- */
+    let presenceData = {}, presenceBound = false;
+    const presenceTS = () => firebase.database.ServerValue.TIMESTAMP;
+
+    function lastSeenText(ts) {
+      const now = srvNow(), sec = (now - ts) / 1000;
+      if (sec < 60) return "just now";
+      if (sec < 3600) return Math.floor(sec / 60) + " min ago";
+      const d = new Date(ts), n = new Date(now);
+      const hm = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+      const diff = Math.round((day(n) - day(d)) / 86400000);
+      if (diff === 0) return "today at " + hm;
+      if (diff === 1) return "yesterday at " + hm;
+      return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " at " + hm;
+    }
+    function presenceInfo(uid) {
+      if (currentUser && uid === currentUser.id) return { online: true };
+      return presenceData[uid] || null;
+    }
+    const isOnline = uid => { const p = presenceInfo(uid); return !!(p && p.online); };
+    function presenceLine(uid) {
+      const p = presenceInfo(uid);
+      if (!p) return "";
+      if (p.online) return `<span class="pres on">Online</span>`;
+      return p.lastSeen ? `<span class="pres">Last seen ${escapeHtml(lastSeenText(p.lastSeen))}</span>` : "";
+    }
+    function avatarPresence(uid, name, size = "") {
+      return `<span class="av-wrap">${avatarHtml(name, size)}${isOnline(uid) ? `<i class="on-dot"></i>` : ""}</span>`;
+    }
+    function renderOnlineCard() {
+      const el = document.getElementById("homeOnline");
+      if (!el || !currentUser) return;
+      const ids = Object.keys(usersMap).filter(id => usersMap[id].status !== "deceased" && isOnline(id))
+        .sort((a, b) => (a === currentUser.id ? -1 : b === currentUser.id ? 1 : (usersMap[a].name || "").localeCompare(usersMap[b].name || "")));
+      const others = ids.filter(id => id !== currentUser.id).length;
+      el.innerHTML = `<div class="card online-card">
+        <div class="card-header"><h2><span class="live-dot2"></span>Online now</h2><span class="badge">${ids.length}</span></div>
+        ${ids.length ? `<div class="oc-row">${ids.map(id => `<button type="button" class="oc-item" onclick="openProfile('${escapeHtml(id)}')">${avatarPresence(id, usersMap[id].name)}<span class="nm">${escapeHtml(id === currentUser.id ? "You" : (usersMap[id].name || "").split(" ")[0])}</span></button>`).join("")}</div>`
+          : `<p class="empty" style="margin:0">Nobody is online right now.</p>`}
+        ${others === 0 && ids.length ? `<p class="item-meta" style="margin-top:8px">No one else is online right now.</p>` : ""}
+      </div>`;
+    }
+    function renderPresenceUi() {
+      renderOnlineCard();
+      if (document.getElementById("membersList") && treePage === "members") renderMembers();
+      const pp = document.getElementById("profilePresence");
+      if (pp) pp.innerHTML = presenceLine(profileViewId || (currentUser && currentUser.id));
+    }
+    function writePresence(online) {
+      if (!currentUser) return;
+      const me = db.ref("presence/" + currentUser.id);
+      me.set({ online: !!online, lastSeen: presenceTS() }).catch(() => {});
+    }
+    function goOnline() {
+      if (!currentUser) return;
+      const me = db.ref("presence/" + currentUser.id);
+      me.onDisconnect().set({ online: false, lastSeen: presenceTS() }).then(() => writePresence(true)).catch(() => {});
+    }
+    function bindPresence() {
+      if (presenceBound || !currentUser) return;
+      presenceBound = true;
+      db.ref(".info/connected").on("value", sn => { if (sn.val() === true && !document.hidden) goOnline(); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) writePresence(false); else goOnline(); });
+      window.addEventListener("pagehide", () => writePresence(false));
+      db.ref("presence").on("value", sn => { presenceData = sn.val() || {}; renderPresenceUi(); });
+      setInterval(renderPresenceUi, 60000);
+    }
+
     /* App Entry & Session */
     function enterApp(user) {
       currentUser = user;
@@ -1979,6 +2290,8 @@
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
       activePin = null;
+      bindCalls();
+      bindPresence();
 
       const admin = isSuperAdmin(user);
       document.getElementById("welcomeHeading").textContent = `Hello, ${(user.name || "").split(" ")[0]}`;
@@ -2120,6 +2433,8 @@
 
     async function signOut() {
       try { await Promise.race([forgetPushForUser(false), new Promise(r => setTimeout(r, 1500))]); } catch (_) {}
+      try { if (currentUser) await db.ref("presence/" + currentUser.id).set({ online: false, lastSeen: presenceTS() }); } catch (_) {}
+      try { if (currentUser) await db.ref("presence/" + currentUser.id).onDisconnect().cancel(); } catch (_) {}
       localStorage.removeItem("our_family_user");
       currentUser = null;
       location.reload();
@@ -3235,12 +3550,15 @@
       });
       const row = id => {
         const u = usersMap[id];
-        return `<button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
-          ${avatarHtml(u.name)}
+        const appCall = id !== me && u.status !== "deceased" ? `<button type="button" class="call-btn app" title="Call in app" aria-label="Call ${escapeHtml(u.name || "")} in app" onclick="startCall('${escapeHtml(id)}')"><svg class="ic"><use href="#i-wave"/></svg></button>` : "";
+        const call = appCall + (u.phone && id !== me ? `<a class="call-btn" title="Phone call" href="tel:${escapeHtml(telHref(u.phone))}" aria-label="Phone ${escapeHtml(u.name || "")}"><svg class="ic"><use href="#i-phone"/></svg></a>` : "");
+        return `<div class="fam-wrap"><button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
+          ${avatarPresence(id, u.name)}
           <span class="li-text"><strong>${escapeHtml(u.name || "")}</strong>
-            <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span></span>
+            <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span>
+            ${presenceLine(id)}</span>
           <span class="row-end">${relOf[id] ? `<span class="rel-chip${id === me ? " me" : ""}">${escapeHtml(relOf[id])}</span>` : ""}<svg class="ic sm" style="color:var(--muted)"><use href="#i-right"/></svg></span>
-        </button>`;
+        </button>${call}</div>`;
       };
       el.innerHTML = list.map(g => {
         const sorted = sortChildrenByBirthOrder(g.ids.map(userId => ({ userId }))).map(x => x.userId);
@@ -3432,7 +3750,12 @@
           ${avatarHtml(u.name, "xl")}
           <h1>${escapeHtml(u.name || "")}</h1>
           <div class="item-meta">@${escapeHtml(u.username || "")}</div>
+          <div id="profilePresence">${presenceLine(uid)}</div>
           ${u.phone ? `<div class="phone-line"><a href="tel:${escapeHtml(telHref(u.phone))}"><svg class="ic sm"><use href="#i-phone"/></svg>${escapeHtml(u.phone)}</a></div>` : ""}
+          ${!isMe && u.status !== "deceased" ? `<div class="call-row">
+            <button type="button" class="btn-primary call-big app" onclick="startCall('${escapeHtml(uid)}')"><svg class="ic"><use href="#i-wave"/></svg>Call in app</button>
+            ${u.phone ? `<a class="btn-primary call-big" href="tel:${escapeHtml(telHref(u.phone))}"><svg class="ic"><use href="#i-phone"/></svg>Phone call</a>` : ""}
+          </div>` : ""}
           <div class="badges">
             <span class="badge ${u.role === "super_admin" ? "admin" : ""}">${u.role === "super_admin" ? "Super Admin" : "Family Member"}</span>
             ${isMe ? `<span class="badge purple">You</span>` : ""}
