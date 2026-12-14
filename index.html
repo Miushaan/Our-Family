@@ -13,7 +13,8 @@
     (function () {
       try {
         var t = localStorage.getItem("our_family_theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", (t === "dark" || t === "system") ? (t === "dark" ? "dark" : "") : "light");
+        if (t === "system") document.documentElement.removeAttribute("data-theme");
         var z = parseFloat(localStorage.getItem("our_family_ui_scale"));
         if (!(z >= 0.7 && z <= 1.4)) z = 0.9;
         document.documentElement.style.setProperty("--ui-zoom", String(z));
@@ -420,7 +421,7 @@
       aside.sidebar { display: none; }
       header.mobile-bar { display: block; }
       nav.bottom-nav { display: grid; }
-      main { padding: 18px 16px calc(var(--nav-h) + var(--safe-bottom) + 28px); }
+      main { padding: 18px 16px calc(var(--nav-h) + var(--safe-bottom) * .45 + 20px); }
       .page-head h1 { font-size: 24px; }
       .page-head > .badge { display: none; }
       .hero { padding: 22px; border-radius: 24px; }
@@ -621,7 +622,21 @@
     .li-text strong.done { text-decoration: line-through; color: var(--muted); font-weight: 600; }
     .reason-box { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 9px 12px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
     .reason-box.small { font-size: 12.5px; padding: 6px 10px; }
-    .rsvp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rsvp-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    /* Uniform status pills: same height everywhere, fixed width where they sit beside content */
+    .badge.st { justify-content: center; text-align: center; height: 28px; padding: 0 10px; box-sizing: border-box; font-size: 12px; line-height: 1; }
+    .rsvp-chips .badge.st { width: 100%; min-width: 0; }
+    .row-top > .badge.st, .list-item > .badge.st { width: 92px; flex-shrink: 0; align-self: flex-start; }
+    .list-item > .badge.st { align-self: center; }
+    .poll-head { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px !important; }
+    .poll-head .badge.st { width: 100%; min-width: 0; }
+    .task-badges { gap: 8px; }
+    .task-badges .badge.st { min-width: 96px; }
+    .actions-row:has(> .rsvp-actions) { width: 100%; flex: 1 1 100%; }
+    .rsvp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; align-items: stretch; }
+    .rsvp-actions > * { height: 36px; min-height: 36px; width: 100%; box-sizing: border-box; justify-content: center; display: inline-flex; align-items: center; text-align: center; padding-top: 0; padding-bottom: 0; white-space: nowrap; }
+    .rsvp-actions > .badge.st { height: 36px; font-size: 13px; border-radius: 10px; }
+    .rsvp-item .badge.st { width: 84px; margin-left: 6px; vertical-align: middle; height: 24px; }
     .rsvp-list { margin-top: 4px; }
     .rsvp-list summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--primary); list-style: none; }
     .rsvp-list summary::-webkit-details-marker { display: none; }
@@ -710,10 +725,11 @@
     input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
 
     /* Bigger bottom-navigation icons */
-    :root { --nav-h: 74px; }
-    nav.bottom-nav button { font-size: 11.5px; gap: 4px; }
-    nav.bottom-nav button .pill { width: 60px; height: 36px; }
-    nav.bottom-nav button .pill .ic { width: 26px; height: 26px; }
+    :root { --nav-h: 58px; }
+    nav.bottom-nav { padding: 3px 8px calc(2px + var(--safe-bottom) * .45); }
+    nav.bottom-nav button { font-size: 11px; gap: 1px; padding: 3px 2px; }
+    nav.bottom-nav button .pill { width: 58px; height: 32px; }
+    nav.bottom-nav button .pill .ic { width: 25px; height: 25px; }
     nav.bottom-nav button .pill .nbadge { top: -2px; right: 8px; }
     .dot-badge { right: 14px; }
 
@@ -1694,7 +1710,7 @@
       const v = lsGet("our_family_theme");
       if (v === "light" || v === "dark" || v === "system") return v;
       if (v === "black") return "dark";
-      return "system";
+      return "light";
     }
     function getAccent() {
       const a = lsGet("our_family_accent");
@@ -4289,8 +4305,8 @@
       const active = st === "open" || st === "assigned";
       const overdue = active && t.dueDate && t.dueDate < todayStr();
       const badges = [];
-      if (t.dueDate) badges.push(`<span class="badge ${overdue ? "no" : "slate"}">${overdue ? "Overdue · " : "Due "}${escapeHtml(fmtDate(t.dueDate))}</span>`);
-      if (t.onCalendar && t.dueDate) badges.push(`<span class="badge teal">On calendar</span>`);
+      if (t.dueDate) badges.push(`<span class="badge st ${overdue ? "no" : "slate"}">${overdue ? "Overdue · " : "Due "}${escapeHtml(fmtDate(t.dueDate))}</span>`);
+      if (t.onCalendar && t.dueDate) badges.push(`<span class="badge st teal">On calendar</span>`);
       const doneBy = st === "completed" && (t.completedBy || t.respondedBy) ? `<div class="item-meta">Completed by ${escapeHtml(t.completedBy || t.respondedBy)}</div>` : "";
       const cancelReason = t.cancelReason || t.rejectReason;
       const cancelBox = st === "cancelled"
@@ -4305,7 +4321,7 @@
           <div class="li-text"><strong class="${st === "completed" ? "done" : ""}">${escapeHtml(t.title || "")}</strong>
             <div class="item-meta">${meta}</div>${doneBy}
             ${badges.length ? `<div class="task-badges">${badges.join("")}</div>` : ""}</div>
-          <span class="badge ${STATUS_BADGE[st]}">${STATUS_LABEL[st]}</span>
+          <span class="badge st ${STATUS_BADGE[st]}">${STATUS_LABEL[st]}</span>
         </div>
         ${notes}
         ${cancelBox}
@@ -4393,13 +4409,13 @@
       const my = myRsvp(ev);
       const k = escapeHtml(key);
       if (!my) {
-        return `<button class="btn-sm btn-success" onclick="respondEvent('${k}','accepted')"><svg class="ic sm"><use href="#i-tick"/></svg>Accept</button>
-                <button class="btn-sm btn-danger" onclick="respondEvent('${k}','rejected')"><svg class="ic sm"><use href="#i-x"/></svg>Decline</button>`;
+        return `<div class="rsvp-actions"><button class="btn-sm btn-success" onclick="respondEvent('${k}','accepted')"><svg class="ic sm"><use href="#i-tick"/></svg>Accept</button>
+                <button class="btn-sm btn-danger" onclick="respondEvent('${k}','rejected')"><svg class="ic sm"><use href="#i-x"/></svg>Decline</button></div>`;
       }
       if (my.status === "accepted") {
-        return `<span class="badge ok">You accepted</span><button class="btn-sm" onclick="respondEvent('${k}','rejected')">Change to decline</button>`;
+        return `<div class="rsvp-actions"><span class="badge st ok">You accepted</span><button class="btn-sm" onclick="respondEvent('${k}','rejected')">Change to decline</button></div>`;
       }
-      return `<span class="badge no">You declined</span><button class="btn-sm" onclick="respondEvent('${k}','accepted')">Accept instead</button>`;
+      return `<div class="rsvp-actions"><span class="badge st no">You declined</span><button class="btn-sm" onclick="respondEvent('${k}','accepted')">Accept instead</button></div>`;
     }
 
     function eventCardHtml(key, v) {
@@ -4408,7 +4424,7 @@
       const resp = Object.values(v.responses || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
       const respList = resp.length ? `<details class="rsvp-list"><summary>See who replied (${resp.length})</summary>
         ${resp.map(r => `<div class="rsvp-item">${avatarHtml(r.name, "xs")}
-          <div class="li-text"><strong style="font-size:14px">${escapeHtml(r.name || "")} <span class="badge ${r.status === "accepted" ? "ok" : "no"}" style="margin-left:4px">${r.status === "accepted" ? "Accepted" : "Declined"}</span></strong>
+          <div class="li-text"><strong style="font-size:14px">${escapeHtml(r.name || "")} <span class="badge st ${r.status === "accepted" ? "ok" : "no"}">${r.status === "accepted" ? "Accepted" : "Declined"}</span></strong>
           ${r.reason ? `<div class="item-meta">“${escapeHtml(r.reason)}”</div>` : ""}</div></div>`).join("")}
       </details>` : "";
       const myReason = my && my.status === "rejected" && my.reason ? `<div class="reason-box small">Your reason: ${escapeHtml(my.reason)}</div>` : "";
@@ -4421,7 +4437,7 @@
             ${v.createdBy ? `<div class="item-meta">Requested by ${escapeHtml(v.createdBy)}</div>` : ""}</div>
         </div>
         <div class="rsvp-chips">
-          <span class="badge ok">${s.acc} accepted</span><span class="badge no">${s.rej} declined</span><span class="badge wait">${s.wait} waiting</span>
+          <span class="badge st ok">${s.acc} accepted</span><span class="badge st no">${s.rej} declined</span><span class="badge st wait">${s.wait} waiting</span>
         </div>
         <div class="actions-row">${rsvpButtons(key, v)}</div>
         ${myReason}
@@ -4440,7 +4456,7 @@
           ${dateTile(date)}
           <div class="li-text"><strong>${escapeHtml(u.name || "")}’s birthday</strong>
             <div class="item-meta">${meta}</div></div>
-          <span class="badge pink">Birthday</span>
+          <span class="badge st pink">Birthday</span>
         </div>
         <div class="actions-row"><button class="btn-sm" onclick="openProfile('${escapeHtml(id)}')"><svg class="ic sm"><use href="#i-user"/></svg>View profile</button></div>
       </div>`;
@@ -4529,7 +4545,7 @@
 
       document.getElementById("homeEventsPreview").innerHTML = upcoming.slice(0, 4).map(([key, ev]) => {
         const my = myRsvp(ev);
-        const tag = !my ? `<span class="badge wait">Reply</span>` : my.status === "accepted" ? `<span class="badge ok">Going</span>` : `<span class="badge no">Declined</span>`;
+        const tag = !my ? `<span class="badge st wait">Reply</span>` : my.status === "accepted" ? `<span class="badge st ok">Going</span>` : `<span class="badge st no">Declined</span>`;
         return `<div class="list-item">
           <div class="li-main">${dateTile(ev.date)}<div class="li-text"><strong>${escapeHtml(ev.title || "")}</strong><div class="item-meta">${escapeHtml(ev.notes || ev.date || "")}</div></div></div>
           ${tag}
@@ -4657,9 +4673,9 @@
           <div class="row-top">
             <div class="li-text"><strong>${escapeHtml(p.question || "")}</strong>
               <div class="poll-head">
-                <span class="badge ${closed ? "no" : "ok"}">${closed ? "Closed" : "Open"}</span>
-                <span class="badge slate">${escapeHtml(pollDueText(p))}</span>
-                ${myVote ? `<span class="badge">You voted</span>` : canVote ? `<span class="badge wait">Your vote needed</span>` : ""}
+                <span class="badge st ${closed ? "no" : "ok"}">${closed ? "Closed" : "Open"}</span>
+                <span class="badge st slate">${escapeHtml(pollDueText(p))}</span>
+                ${myVote ? `<span class="badge st">You voted</span>` : canVote ? `<span class="badge st wait">Your vote needed</span>` : ""}
               </div></div>
           </div>
           <div class="poll-opts" style="margin-top:0">${optsHtml}</div>
