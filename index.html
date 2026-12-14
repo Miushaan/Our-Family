@@ -15,7 +15,8 @@
         var t = localStorage.getItem("our_family_theme");
         if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
         var z = parseFloat(localStorage.getItem("our_family_ui_scale"));
-        if (z >= 0.8 && z <= 1.4) document.documentElement.style.setProperty("--ui-zoom", String(z));
+        if (!(z >= 0.7 && z <= 1.4)) z = 0.9;
+        document.documentElement.style.setProperty("--ui-zoom", String(z));
       } catch (e) {}
     })();
   </script>
@@ -666,6 +667,7 @@
     .nbadge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; margin-left: auto; }
     nav.bottom-nav button .pill .nbadge { position: absolute; top: -3px; right: 5px; margin: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; box-shadow: 0 0 0 2px var(--surface); }
     .segmented.four { grid-template-columns: repeat(4, 1fr); }
+    #uiScaleOptions button small { font-weight: 600; opacity: .7; font-size: 11.5px; }
     .segmented.four button { padding: 10px 2px; font-size: 13px; }
     .cal-dots { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; }
     .cal-dot.bday { background: var(--pink-soft); color: var(--pink); }
@@ -860,6 +862,17 @@
 
     .call-btn.app { background: var(--primary-soft); color: var(--primary); border: 0; padding: 0; min-height: 0; }
     .fam-wrap { gap: 8px; }
+    #membersList .fam-wrap { flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 10px; border-bottom: 1px solid var(--border); }
+    #membersList .fam-wrap:last-child { border-bottom: 0; }
+    #membersList .fam-wrap button.fam-row { align-items: flex-start; flex: none; }
+    #membersList .fam-row .li-text { flex: 1; }
+    #membersList .fam-row .li-text strong, #membersList .fam-row .item-meta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+    #membersList .fam-row .row-end { align-self: center; }
+    #homeOnline .online-card { margin-bottom: 14px; }
+    .fam-actions { display: flex; align-items: center; gap: 8px; padding: 0 14px 0 74px; flex-wrap: wrap; }
+    .fam-actions .fa-spacer { flex: 1; }
+    .fam-actions .rel-chip { max-width: none; white-space: normal; }
+    .fam-actions .call-btn { width: 38px; height: 38px; }
     .call-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
     .call-row .call-big { margin-top: 0; }
     button.call-big, a.call-big { border: 0; font-size: 15px; font-family: inherit; cursor: pointer; }
@@ -1146,8 +1159,6 @@
             <p>Your family's schedule, tasks, budget and family feed — live in one place.</p>
           </div>
 
-          <div id="homeOnline"></div>
-
           <div class="stats-row">
             <div class="stat-box tap" role="button" tabindex="0" onclick="switchTab('tree');showTreePage('members')">
               <div class="stat-top"><div class="stat-ic pink"><svg class="ic"><use href="#i-users"/></svg></div><div class="stat-label">Members</div></div>
@@ -1201,6 +1212,7 @@
         <section id="tab-tree" class="tab-panel hidden">
           <div id="treeHub">
             <div class="page-head"><h1>Family</h1></div>
+            <div id="homeOnline"></div>
             <div class="hub-grid">
               <button type="button" class="hub-btn" onclick="showTreePage('tree')">
                 <span class="hub-ic c1"><svg class="ic lg"><use href="#i-tree"/></svg></span>
@@ -1430,11 +1442,13 @@
           <div class="card">
             <div class="card-header"><h2>App size</h2><span id="uiScaleBadge" class="badge">100%</span></div>
             <p class="muted">Make everything in the app smaller or larger on this device.</p>
-            <div class="segmented four" id="uiScaleOptions">
-              <button type="button" data-scale="0.9" onclick="setUiScale(0.9)">Small</button>
-              <button type="button" data-scale="1" onclick="setUiScale(1)">Default</button>
-              <button type="button" data-scale="1.1" onclick="setUiScale(1.1)">Large</button>
-              <button type="button" data-scale="1.25" onclick="setUiScale(1.25)">Extra large</button>
+            <div class="segmented three" id="uiScaleOptions">
+              <button type="button" data-scale="0.7" onclick="setUiScale(0.7)">Tiny<br><small>70%</small></button>
+              <button type="button" data-scale="0.8" onclick="setUiScale(0.8)">Smaller<br><small>80%</small></button>
+              <button type="button" data-scale="0.9" onclick="setUiScale(0.9)">Small<br><small>90%</small></button>
+              <button type="button" data-scale="1" onclick="setUiScale(1)">Normal<br><small>100%</small></button>
+              <button type="button" data-scale="1.1" onclick="setUiScale(1.1)">Large<br><small>110%</small></button>
+              <button type="button" data-scale="1.25" onclick="setUiScale(1.25)">Extra large<br><small>125%</small></button>
             </div>
           </div>
           <div class="card">
@@ -1766,7 +1780,7 @@
     /* ---------- App size ---------- */
     const UI_SCALE_KEY = "our_family_ui_scale";
     function getUiScale() {
-      try { const v = parseFloat(localStorage.getItem(UI_SCALE_KEY)); return v >= 0.8 && v <= 1.4 ? v : 1; } catch (_) { return 1; }
+      try { const v = parseFloat(localStorage.getItem(UI_SCALE_KEY)); return v >= 0.7 && v <= 1.4 ? v : 0.9; } catch (_) { return 0.9; }
     }
     function applyUiScale(v) {
       document.documentElement.style.setProperty("--ui-zoom", String(v));
@@ -3651,13 +3665,15 @@
         const u = usersMap[id];
         const appCall = id !== me && u.status !== "deceased" ? `<button type="button" class="call-btn app" title="Call in app" aria-label="Call ${escapeHtml(u.name || "")} in app" onclick="startCall('${escapeHtml(id)}')"><svg class="ic"><use href="#i-wave"/></svg></button>` : "";
         const call = appCall + (u.phone && id !== me ? `<a class="call-btn" title="Phone call" href="tel:${escapeHtml(telHref(u.phone))}" aria-label="Phone ${escapeHtml(u.name || "")}"><svg class="ic"><use href="#i-phone"/></svg></a>` : "");
+        const chip = relOf[id] ? `<span class="rel-chip${id === me ? " me" : ""}">${escapeHtml(relOf[id])}</span>` : "";
+        const actions = (chip || call) ? `<div class="fam-actions">${chip}<span class="fa-spacer"></span>${call}</div>` : "";
         return `<div class="fam-wrap"><button type="button" class="fam-row" onclick="openProfile('${escapeHtml(id)}')">
           ${avatarPresence(id, u.name)}
           <span class="li-text"><strong>${escapeHtml(u.name || "")}</strong>
             <span class="item-meta" style="display:block">@${escapeHtml(u.username || "")}${ageText(u) ? " · " + escapeHtml(ageText(u)) : ""}</span>
             ${presenceLine(id)}</span>
-          <span class="row-end">${relOf[id] ? `<span class="rel-chip${id === me ? " me" : ""}">${escapeHtml(relOf[id])}</span>` : ""}<svg class="ic sm" style="color:var(--muted)"><use href="#i-right"/></svg></span>
-        </button>${call}</div>`;
+          <span class="row-end"><svg class="ic sm" style="color:var(--muted)"><use href="#i-right"/></svg></span>
+        </button>${actions}</div>`;
       };
       el.innerHTML = list.map(g => {
         const sorted = sortChildrenByBirthOrder(g.ids.map(userId => ({ userId }))).map(x => x.userId);
